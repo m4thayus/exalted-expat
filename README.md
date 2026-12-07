@@ -35,6 +35,9 @@ To check QuestieDB loaded: `/run print(QuestDB and QuestDB.name(938))` should pr
 | `/expat <zone>` | Every quest left in that zone: level, ID, rep, who starts it, and any unfinished prerequisite |
 | `/expat <zone> all` | Same, plus the hidden quests and why each is hidden |
 | `/expat here` | `/expat <zone>` for the zone you're standing in |
+| `/expat next [n]` | Where to go next: zones ranked by the rep you can collect there at your level (top 5 by default) |
+| `/expat expiring [levels]` | Zones other than yours whose quests will lose rep within the next few levels (default 3), ranked by rep lost |
+| `/expat penalty [levels, off, on, reset]` | Show or change the out-leveled rep rule (see below) |
 | `/expat faction <name>` | Track a faction. Prefix match, shortest name wins (`storm` → Stormwind) |
 | `/expat quest <id>` | Why one quest is or isn't listed |
 | `/expat skip <id>` / `unskip <id>` / `skips` | Your own skip list, for anything the data gets wrong |
@@ -54,8 +57,18 @@ is true:
 Quests whose required level is above yours are counted separately as "later". Quests whose
 prerequisites aren't done are still listed, with the missing prerequisite named.
 
-Reputation numbers are the listed values. Quests you've out-leveled give less, and the
-addon doesn't try to model that.
+## Out-leveled quests
+
+In Classic, a quest gives full reputation while you're at most 5 levels above it. Each level
+past that costs 20% of the listed value, down to a floor of 10% (so 6 over gives 80%, 9 over
+20%, 10 or more 10%). `next`, `expiring`, the per-quest lines in `/expat <zone>` and the
+"at your level" total in the summary all use this rule. The zone lines in the plain `/expat`
+summary are still listed values.
+
+Nobody has documented Forever's exact behavior yet, and some Classic Era players reported the
+penalty starting earlier after patch 1.14. Treat the rule as an estimate. If a turn-in gives
+less than expected, `/expat penalty 3` (or whatever gap matches) adjusts it for that
+character; `/expat penalty off` ignores the reduction entirely.
 
 ## Project layout
 
@@ -89,8 +102,8 @@ the current one in game with `/run print((select(4,GetBuildInfo())))`.
 ### Testing offline
 
 `tools/emulator_test.lua` loads QuestieDB (Forever, Source mode) in QuestieDB's own client
-emulator, stubs the few WoW APIs used here, and runs the commands for a level 13 Skyborne
-Hunter. `tools/fixture_completed.txt` marks the Teldrassil and Darnassus quests done.
+emulator, stubs the few WoW APIs used here, and runs the commands for a Skyborne Hunter at
+level 13, then at 18, 22 and 60 to exercise `next` and `expiring`. `tools/fixture_completed.txt` marks the Teldrassil and Darnassus quests done.
 Run it from a QuestieDB checkout:
 
 ```sh
