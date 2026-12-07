@@ -118,8 +118,8 @@ When you change behavior:
    `ExaltedExpat-v0.3.0.zip` (the addon files only, inside an `ExaltedExpat` folder) and
    publishes the release with the changelog section as notes.
 
-For a tag that predates the workflow, run **Release** by hand from the Actions tab and enter
-the tag.
+You can also run **Release** by hand from the Actions tab: enter the tag and the commit (full
+SHA) or branch to release. If the tag doesn't exist yet, the workflow creates it there.
 
 If Blizzard bumps Forever's interface number, update `## Interface` in the TOC. You can read
 the current one in game with `/run print((select(4,GetBuildInfo())))`.

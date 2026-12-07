@@ -1,15 +1,19 @@
 name: Release
 
-# Push a tag like v0.3.0 to publish a release. For a tag created before this workflow
-# existed, run it by hand from the Actions tab and enter the tag.
+# Push a tag like v0.3.0 to publish a release. Or run it by hand from the Actions tab:
+# enter the tag and the commit (or branch) to release; the tag is created if it doesn't exist.
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing tag to release (e.g. v0.1.0)"
+        description: "Tag to release, e.g. v0.2.1 (created if missing)"
         required: true
+      ref:
+        description: "Commit SHA or branch to release when the tag doesn't exist yet"
+        required: false
+        default: main
 
 permissions:
   contents: write
@@ -23,7 +27,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.tag || github.ref }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.ref }}
+          fetch-depth: 0
+
+      - name: Use the existing tag if there is one
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            git checkout -q "refs/tags/$TAG"
+            echo "Releasing existing tag $TAG at $(git rev-parse --short HEAD)"
+          else
+            echo "Tag $TAG doesn't exist; it will be created at $(git rev-parse --short HEAD)"
+          fi
+          echo "TARGET=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
 
       - name: Check the TOC version matches the tag
         run: |
@@ -46,7 +62,7 @@ jobs:
           fi
           if [ ! -s notes.md ]; then
             # Tags older than CHANGELOG.md: read it from main.
-            git fetch --depth=1 origin main
+            git fetch -q origin main
             git show origin/main:CHANGELOG.md 2>/dev/null \
               | awk -v v="$version" '$0 == "## " v {on=1; next} /^## / {on=0} on' > notes.md || true
           fi
@@ -60,5 +76,6 @@ jobs:
             gh release edit "$TAG" --notes-file notes.md
           else
             gh release create "$TAG" "dist/ExaltedExpat-$TAG.zip" \
-              --title "Exalted Expat ${TAG#v}" --notes-file notes.md --verify-tag
+              --title "Exalted Expat ${TAG#v}" --notes-file notes.md \
+              --target "${TARGET:-$GITHUB_SHA}"
           fi
