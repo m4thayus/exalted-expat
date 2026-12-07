@@ -239,6 +239,7 @@ end
 local function help()
   say("commands")
   out("  /expat — summary by zone for your tracked faction")
+  out("  /expat ui — open or close the window")
   out("  /expat <zone> [all] — quests left in a zone (all: also hidden ones and why)")
   out("  /expat here — same, for the zone you're in")
   out("  /expat next [n] — zones ranked by the rep you can get there at your level")
@@ -266,6 +267,8 @@ local function handle(msg)
 
   if cmd == "help" or cmd == "?" then
     help()
+  elseif cmd == "ui" or cmd == "window" then
+    if ns.UI and ns.UI.Toggle then ns.UI.Toggle() else say("the window isn't available.") end
   elseif cmd == "faction" then
     if rest == "" then
       if db.faction then say("tracking " .. factionDisplayName(db.faction) .. ".") else needFaction() end

@@ -11,3 +11,4 @@
 Blacklist.lua
 ExaltedExpat.lua
 Chat.lua
+UI.lua

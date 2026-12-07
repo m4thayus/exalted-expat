@@ -107,3 +107,6 @@ run("expiring")
 level = 13
 run("faction storm")
 run("faction")
+
+-- The window, with stand-in frames (layout is only checkable in game).
+dofile(addonDir .. "/tools/ui_smoke.lua")(ns, run)
