@@ -2,7 +2,7 @@
 ## Title: Exalted Expat
 ## Notes: Lists the reputation quests you still have left for a faction, filtered to your race and class, and suggests where to go next. Data from QuestieDB.
 ## Author: Matt
-## Version: 0.2.1
+## Version: 0.3.0
 ## Dependencies: QuestieDB
 ## SavedVariables: ExaltedExpatDB
 ## SavedVariablesPerCharacter: ExaltedExpatCharDB

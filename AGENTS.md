@@ -33,8 +33,8 @@ Notes for coding agents (and humans) changing this addon. User-facing docs are i
 - Quest data comes from **QuestieDB at runtime** (Forever build). Don't vendor its data.
   `Blacklist.lua` is the only vendored piece; regenerate it with `tools/gen_blacklist.lua`.
 - Saved variables: `ExaltedExpatCharDB` (per character: tracked faction, skip list) and
-  `ExaltedExpatDB` (account: settings that reflect game rules, like the out-level penalty).
-  Game-wide rules belong in the account table.
+  `ExaltedExpatDB` (account: settings that reflect game rules, like the out-level penalty,
+  and display preferences like `coords`). Game-wide rules belong in the account table.
 
 ## Scope decisions
 

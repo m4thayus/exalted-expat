@@ -5,7 +5,8 @@ filtered to that character's race and class. Built for getting another race's mo
 (Darnassus sabers on a Skyborne, Stormwind horses on someone else, and so on) in
 World of Warcraft: Forever.
 
-It's not a quest guide: no map pins, no arrows, no tracker. You quest on your own and run
+It's not a quest guide: no map pins, no arrows, no tracker. It does print where each quest
+starts as plain coordinates, which you can turn off with `/expat coords off`. You quest on your own and run
 `/expat` when you think you've finished an area.
 
 ## Install
@@ -37,11 +38,12 @@ To check QuestieDB loaded: `/run print(QuestDB and QuestDB.name(938))` should pr
 | Command | What it does |
 | --- | --- |
 | `/expat` | Summary by zone: quests left now, quests that unlock at a higher level, zones complete, listed rep vs. what you need for Exalted |
-| `/expat <zone>` | Every quest left in that zone: level, ID, rep, who starts it, and any unfinished prerequisite |
+| `/expat <zone>` | Every quest left in that zone: level, ID, rep, who starts it and where (coordinates), and any unfinished prerequisite |
 | `/expat <zone> all` | Same, plus the hidden quests and why each is hidden |
 | `/expat here` | `/expat <zone>` for the zone you're standing in |
 | `/expat next [n]` | Where to go next: zones ranked by the rep you can collect there at your level (top 5 by default) |
 | `/expat expiring [levels]` | Zones other than yours whose quests will lose rep within the next few levels (default 3), ranked by rep lost |
+| `/expat coords [on, off]` | Show or hide quest-giver coordinates in the lists (on by default; no arg toggles) |
 | `/expat penalty [levels, off, on, reset]` | Show or change the out-leveled rep rule (see below) |
 | `/expat faction <name>` | Track a faction. Prefix match, shortest name wins (`storm` → Stormwind) |
 | `/expat quest <id>` | Why one quest is or isn't listed |

@@ -2,6 +2,15 @@
 
 Each `## X.Y.Z` section becomes the notes of the GitHub release tagged `vX.Y.Z`.
 
+## 0.3.0
+
+- Quest lists and `/expat quest` show where each quest starts, from QuestieDB's spawn data:
+  `Sentinel Tysha Moonblade (40.3, 59.7)`. The zone is named when the quest giver is in a
+  different zone from the list (`Delgren the Purifier (Ashenvale 26.2, 38.7)`), and objects
+  with several locations note how many.
+- New `/expat coords [on, off]` to hide or show them (on by default, account-wide).
+  Coordinates are text only; there are still no map pins or arrows.
+
 ## 0.2.1
 
 - `/expat penalty` is now account-wide (it reflects a game rule, not a character choice).

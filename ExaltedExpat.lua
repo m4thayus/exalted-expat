@@ -36,7 +36,7 @@ local factionIdByKey = {}   -- normalized enum key -> id
 local parentZone = {}       -- subzone AreaID -> parent AreaID
 local indexCache = {}       -- factionId -> { {id=, rep=}, ... }
 local db                    -- per-character saved variables (faction, skip list)
-local gdb                   -- account-wide saved variables (out-level rule)
+local gdb                   -- account-wide saved variables (out-level rule, coords)
 
 local function isDone(id) return C_QuestLog.IsQuestFlaggedCompleted(id) == true end
 
@@ -228,7 +228,7 @@ local function evaluate(factionId)
       z = { id = zoneId, name = zoneName(zoneId), left = {}, later = {}, done = 0, ineligible = {}, leftRep = 0, laterRep = 0, minLevel = 999 }
       zones[zoneId] = z
     end
-    local row = { id = entry.id, rep = entry.rep, status = status, detail = detail, level = Q.questLevel(entry.id), req = Q.requiredLevel(entry.id) }
+    local row = { id = entry.id, rep = entry.rep, status = status, detail = detail, level = Q.questLevel(entry.id), req = Q.requiredLevel(entry.id), zone = zoneId }
     if status == "done" then
       z.done = z.done + 1; totals.done = totals.done + 1
     elseif status == "later" then
@@ -260,12 +260,48 @@ local function standingLine(factionId)
   return string.format("%s, %s to Exalted", label, fmtRep(toExalted)), toExalted
 end
 
-local function starterText(id)
+local function showCoords() return gdb.coords ~= false end -- on unless turned off
+
+local function fmtCoord(n) return (string.format("%.1f", n):gsub("%.0$", "")) end
+
+-- "(40.3, 59.7)" for a spawn list from QuestieDB ({[areaId] = {{x, y}, ...}}). Uses the
+-- entity's main zone, adds the zone name when that isn't the row's zone, and notes extra spots.
+local function spawnText(spawns, mainZone, homeZone)
+  if type(spawns) ~= "table" then return nil end
+  local zone = mainZone and spawns[mainZone] and mainZone
+  if not zone then
+    local most
+    for z, list in pairs(spawns) do
+      if z > 0 and (not most or #list > most) then zone, most = z, #list end
+    end
+  end
+  local list = zone and spawns[zone]
+  local p = list and list[1]
+  if not (p and p[1] and p[2]) or p[1] < 0 or p[2] < 0 then return nil end
+  local text = fmtCoord(p[1]) .. ", " .. fmtCoord(p[2])
+  if #list > 1 then text = text .. "; " .. #list .. " spots" end
+  if homeZone and rollUp(zone) ~= homeZone then text = zoneName(zone) .. " " .. text end
+  return "(" .. text .. ")"
+end
+
+local function starterText(id, homeZone)
   local s = Q.startedBy(id)
-  if s[1] and s[1][1] then return (NpcDB.name(s[1][1]) or "?") end
-  if s[2] and s[2][1] then return (ObjectDB.name(s[2][1]) or "?") .. " (object)" end
-  if s[3] and s[3][1] then return (ItemDB.name(s[3][1]) or "?") .. " (item drop)" end
-  return "unknown starter"
+  local name, where
+  if s[1] and s[1][1] then
+    local npc = s[1][1]
+    name = NpcDB.name(npc) or "?"
+    if showCoords() and NpcDB.spawns then where = spawnText(NpcDB.spawns(npc), NpcDB.zoneID and NpcDB.zoneID(npc), homeZone) end
+  elseif s[2] and s[2][1] then
+    local obj = s[2][1]
+    name = (ObjectDB.name(obj) or "?") .. " (object)"
+    if showCoords() and ObjectDB.spawns then where = spawnText(ObjectDB.spawns(obj), ObjectDB.zoneID and ObjectDB.zoneID(obj), homeZone) end
+  elseif s[3] and s[3][1] then
+    return (ItemDB.name(s[3][1]) or "?") .. " (item drop)"
+  else
+    return "unknown starter"
+  end
+  if where then return name .. " " .. C.dim .. where .. C.r end
+  return name
 end
 
 local function sortedZones(zones)
@@ -315,7 +351,7 @@ local function printRow(row)
   local tag = ""
   if row.status == "inlog" then tag = " " .. C.ok .. "[in log]" .. C.r end
   out(string.format("  [%d] %s %s(%d)%s %s+%s%s — %s%s", row.level, questName(row.id), C.dim, row.id, C.r,
-    C.rep, fmtRep(row.rep), C.r, starterText(row.id), tag))
+    C.rep, fmtRep(row.rep), C.r, starterText(row.id, row.zone), tag))
   if row.status == "blocked" then
     local names = {}
     for _, pre in ipairs(row.detail) do names[#names + 1] = questName(pre) .. " (" .. pre .. ")" end
@@ -545,7 +581,7 @@ local function printQuest(id)
   end
   say(string.format("%s (%d): %s%s", questName(id), id, status, detail and (" — " .. detail) or ""))
   out(string.format("  level %d (requires %d), %s, from %s", Q.questLevel(id), Q.requiredLevel(id),
-    zoneName(rollUp(Q.zoneOrSort(id))), starterText(id)))
+    zoneName(rollUp(Q.zoneOrSort(id))), starterText(id, rollUp(Q.zoneOrSort(id)))))
   if #reps > 0 then out("  rewards: " .. table.concat(reps, ", ")) end
 end
 
@@ -579,6 +615,7 @@ local function help()
   out("  /expat here — same, for the zone you're in")
   out("  /expat next [n] — zones ranked by the rep you can get there at your level")
   out("  /expat expiring [levels] — quests elsewhere that lose rep within the next few levels (default 3)")
+  out("  /expat coords [on, off] — show where each quest starts (on by default)")
   out("  /expat penalty [levels, off, on, reset] — how out-leveled quests are reduced")
   out("  /expat faction <name> — track a faction (e.g. darnassus, stormwind)")
   out("  /expat quest <id> — why a quest is or isn't listed")
@@ -620,6 +657,14 @@ local function handle(msg)
     if not id then say("usage: /expat " .. cmd .. " <id>"); return end
     db.skip[id] = (cmd == "skip") or nil
     say(string.format("%s %s (%d).", cmd == "skip" and "skipping" or "no longer skipping", questName(id), id))
+  elseif cmd == "coords" then
+    local arg = rest:lower()
+    if arg == "on" then gdb.coords = nil
+    elseif arg == "off" then gdb.coords = false
+    elseif arg == "" then
+      if showCoords() then gdb.coords = false else gdb.coords = nil end
+    else say("usage: /expat coords [on, off]"); return end
+    say(showCoords() and "showing quest-giver coordinates." or "hiding quest-giver coordinates.")
   elseif cmd == "penalty" then
     local arg = rest:lower()
     if arg == "off" then gdb.penaltyOff = true
