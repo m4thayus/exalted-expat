@@ -7,7 +7,10 @@ Notes for coding agents (and humans) changing this addon. User-facing docs are i
 - One logical change per commit, with a body that says what changed and why.
 - Credit the agent with a `Co-Authored-By:` trailer. Do **not** add session links or other
   tool-run URLs (`Claude-Session:` and similar) to commit messages.
-- Bump `## Version` in `ExaltedExpat.toc` for any change meant to be installed.
+- Bump `## Version` in `ExaltedExpat.toc` for any change meant to be installed, and add a
+  matching `## X.Y.Z` section to `CHANGELOG.md` (it becomes the release notes).
+- Releases: push an annotated tag `vX.Y.Z` that matches the TOC version; the Release
+  workflow builds the zip and publishes it. Don't tag without the owner's go-ahead.
 - Don't rewrite pushed history unless the owner asks.
 
 ## Runtime constraints

@@ -12,9 +12,14 @@ It's not a quest guide: no map pins, no arrows, no tracker. You quest on your ow
 
 1. Install **QuestieDB** (the data library Questie uses; it has no UI of its own). Get the
    **Forever** build, not "All Flavors". You only need the `QuestieDB` folder, not `Questie`.
-2. Put this addon in your Forever install's `Interface/AddOns` folder, next to `QuestieDB`,
-   in a folder named exactly **`ExaltedExpat`**. WoW only loads an addon whose folder name
-   matches its `.toc`, so a clone named `exalted-expat` won't load:
+2. Download `ExaltedExpat-vX.Y.Z.zip` from the
+   [latest release](https://github.com/m4thayus/exalted-expat/releases/latest) and unzip it
+   into your Forever install's `Interface/AddOns` folder, next to `QuestieDB`. You should end
+   up with `Interface/AddOns/ExaltedExpat/ExaltedExpat.toc`.
+
+   To run from source instead, clone into a folder named exactly **`ExaltedExpat`**. WoW only
+   loads an addon whose folder name matches its `.toc`, so a clone named `exalted-expat`
+   won't load:
 
    ```sh
    git clone https://github.com/m4thayus/exalted-expat.git ExaltedExpat
@@ -82,6 +87,8 @@ character.
 | `tools/emulator_test.lua` | Offline smoke test that runs the slash commands against real QuestieDB data |
 | `tools/fixture_completed.txt` | Completed-quest IDs used by the offline test |
 | `tools/gen_blacklist.lua` | Regenerates `Blacklist.lua` from a Questie checkout |
+| `CHANGELOG.md` | One section per version; each becomes that release's notes |
+| `.github/workflows/release.yml` | Builds the release zip and publishes the GitHub release for a version tag |
 
 Only the `.toc`, the two addon `.lua` files and `LICENSE` matter in game; `tools/` is ignored
 by the client because the TOC doesn't list it.
@@ -100,6 +107,19 @@ When you change behavior:
 2. Check the same commands in game, especially anything that calls a client API the test stubs
    (`C_Map.GetAreaInfo`, `C_Reputation.GetFactionDataByID`, `C_QuestLog.GetLogIndexForQuestID`).
 3. Bump `## Version` in the TOC for anything you'll actually install.
+
+### Releasing
+
+1. Bump `## Version` in `ExaltedExpat.toc` and add a matching `## X.Y.Z` section to
+   `CHANGELOG.md`.
+2. Commit, then tag and push: `git tag -a v0.3.0 -m "Exalted Expat 0.3.0"` and
+   `git push origin v0.3.0`.
+3. The Release workflow checks the tag matches the TOC version, builds
+   `ExaltedExpat-v0.3.0.zip` (the addon files only, inside an `ExaltedExpat` folder) and
+   publishes the release with the changelog section as notes.
+
+For a tag that predates the workflow, run **Release** by hand from the Actions tab and enter
+the tag.
 
 If Blizzard bumps Forever's interface number, update `## Interface` in the TOC. You can read
 the current one in game with `/run print((select(4,GetBuildInfo())))`.
