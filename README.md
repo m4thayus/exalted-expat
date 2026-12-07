@@ -88,6 +88,9 @@ by the client because the TOC doesn't list it.
 
 ## Development
 
+Conventions for contributors and coding agents (commits, Lua 5.1 limits, chat escape codes,
+scope decisions) are in `AGENTS.md`.
+
 The addon has no build step. Edit the Lua, copy (or symlink) the folder into
 `Interface/AddOns/ExaltedExpat`, and `/reload` in game.
 
