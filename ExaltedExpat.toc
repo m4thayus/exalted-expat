@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: Exalted Expat
+## Notes: Lists the reputation quests you still have left for a faction, filtered to your race and class. Data from QuestieDB.
+## Author: Matt
+## Version: 0.1.0
+## Dependencies: QuestieDB
+## SavedVariablesPerCharacter: ExaltedExpatCharDB
+## X-License: GPL-3.0-or-later
+
+Blacklist.lua
+ExaltedExpat.lua
