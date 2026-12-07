@@ -28,7 +28,7 @@ local areaNames = {
   [51] = "Searing Gorge", [141] = "Teldrassil", [148] = "Darkshore", [331] = "Ashenvale",
   [357] = "Feralas", [361] = "Felwood", [400] = "Thousand Needles", [405] = "Desolace",
   [406] = "Stonetalon Mountains", [440] = "Tanaris", [618] = "Winterspring", [1519] = "Stormwind City",
-  [1537] = "Ironforge", [1657] = "Darnassus",
+  [719] = "Blackfathom Deeps", [1537] = "Ironforge", [1657] = "Darnassus",
 }
 C_Map = { GetAreaInfo = function(id) return areaNames[id] end }
 C_Reputation = { GetFactionDataByID = function(id)
@@ -83,6 +83,16 @@ run("penalty off")
 run("next 3")
 run("penalty reset")
 run("penalty bogus")
+level, zoneText = 18, "Ashenvale"
+run("expiring")
+run("expiring 6")
 level, zoneText = 13, "Teldrassil"
+run("expiring")
+run("penalty off")
+run("expiring")
+run("penalty reset")
+level = 60
+run("expiring")
+level = 13
 run("faction storm")
 run("faction")

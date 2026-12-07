@@ -456,6 +456,71 @@ local function printNext(factionId, count)
   out(C.dim .. "  Rep shown at your level (" .. rule .. "; /expat penalty). /expat <zone> for the quests." .. C.r)
 end
 
+-- Zones elsewhere whose quests lose rep within the next `window` levels.
+local function printExpiring(factionId, window)
+  local zones = evaluate(factionId)
+  local future = math.min(player.level + window, MAX_LEVEL)
+  local list, hereEntry = {}, nil
+  for _, z in pairs(zones) do
+    if z.id > 0 then
+      local e = { z = z, n = 0, now = 0, after = 0, already = 0, firstDrop = nil }
+      for _, row in ipairs(z.left) do
+        local after = repMultiplier(row.level, future)
+        if after < row.mult then
+          e.n = e.n + 1
+          e.now = e.now + row.rep * row.mult
+          e.after = e.after + row.rep * after
+          if row.mult < 1 then e.already = e.already + 1 end
+          local drop = row.mult < 1 and player.level + 1 or lastFullLevel(row.level) + 1
+          if not e.firstDrop or drop < e.firstDrop then e.firstDrop = drop end
+        end
+      end
+      if e.n > 0 then
+        if isHere(z) then hereEntry = e else list[#list + 1] = e end
+      end
+    end
+  end
+
+  local function lost(e) return e.now - e.after end
+  table.sort(list, function(a, b)
+    if lost(a) ~= lost(b) then return lost(a) > lost(b) end
+    return a.z.name < b.z.name
+  end)
+
+  if db.penaltyOff then
+    say("the out-level reduction is off (/expat penalty on), so nothing expires.")
+    return
+  end
+  if future <= player.level then
+    say("you're at the level cap; rep from quests won't drop any further.")
+    return
+  end
+
+  local hereName = GetZoneText and GetZoneText() or ""
+  if #list == 0 then
+    say(string.format("nothing outside %s loses %s rep by level %d.", hereName ~= "" and hereName or "this zone",
+      factionDisplayName(factionId), future))
+  else
+    say(string.format("%s rep that drops by level %d, outside %s", factionDisplayName(factionId), future,
+      hereName ~= "" and hereName or "this zone"))
+    for i, e in ipairs(list) do
+      if i > 8 then
+        out(string.format("  %s%d more zones.%s", C.dim, #list - 8, C.r)); break
+      end
+      local extra = e.already > 0 and string.format("; %s%d already reduced%s", C.warn, e.already, C.r) or ""
+      out(string.format("  %s: %d quest%s, %s+%s%s now, %s+%s%s at %d %s(-%s)%s; first drop at level %d%s",
+        e.z.name, e.n, e.n == 1 and "" or "s", C.rep, fmtRep(e.now), C.r, C.rep, fmtRep(e.after), C.r, future,
+        C.bad, fmtRep(lost(e)), C.r, e.firstDrop, extra))
+    end
+  end
+  if hereEntry then
+    out(string.format("  %sAlso here in %s: %d quest%s, -%s by level %d.%s", C.dim, hereEntry.z.name, hereEntry.n,
+      hereEntry.n == 1 and "" or "s", fmtRep(lost(hereEntry)), future, C.r))
+  end
+  out(string.format("  %sFull rep up to %d levels over a quest (/expat penalty). /expat <zone> shows each quest's last full-rep level.%s",
+    C.dim, repGap(), C.r))
+end
+
 local function printPenalty()
   if db.penaltyOff then
     say("out-level reduction is off; all figures are listed values. /expat penalty on to turn it back on.")
@@ -512,6 +577,7 @@ local function help()
   out("  /expat <zone> [all] — quests left in a zone (all: also hidden ones and why)")
   out("  /expat here — same, for the zone you're in")
   out("  /expat next [n] — zones ranked by the rep you can get there at your level")
+  out("  /expat expiring [levels] — quests elsewhere that lose rep within the next few levels (default 3)")
   out("  /expat penalty [levels, off, on, reset] — how out-leveled quests are reduced")
   out("  /expat faction <name> — track a faction (e.g. darnassus, stormwind)")
   out("  /expat quest <id> — why a quest is or isn't listed")
@@ -568,6 +634,10 @@ local function handle(msg)
     local factionId = needFaction()
     if not factionId then return end
     printNext(factionId, math.max(1, math.floor(tonumber(rest) or 5)))
+  elseif cmd == "expiring" and (rest == "" or tonumber(rest)) then
+    local factionId = needFaction()
+    if not factionId then return end
+    printExpiring(factionId, math.max(1, math.floor(tonumber(rest) or 3)))
   elseif cmd == "skips" then
     local ids = {}
     for id in pairs(db.skip) do ids[#ids + 1] = id end
