@@ -5,6 +5,11 @@ Notes for coding agents (and humans) changing this addon. User-facing docs are i
 ## Commits
 
 - One logical change per commit, with a body that says what changed and why.
+- Use [Conventional Commits](https://www.conventionalcommits.org/) for commit subjects and PR
+  titles: `type(scope): summary`, lowercase, imperative, no trailing period. Types: `feat`,
+  `fix`, `refactor`, `docs`, `test`, `ci`, `chore`. Scopes are optional; use the area touched
+  (`ui`, `chat`, `core`, `data`, `release`). Mark breaking changes with `!` (`feat!:`) and a
+  `BREAKING CHANGE:` footer, e.g. for saved-variable changes that drop old settings.
 - Credit the agent with a `Co-Authored-By:` trailer. Do **not** add session links or other
   tool-run URLs (`Claude-Session:` and similar) to commit messages.
 - Bump `## Version` in `ExaltedExpat.toc` for any change meant to be installed, and add a
