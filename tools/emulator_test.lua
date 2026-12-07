@@ -21,7 +21,15 @@ local lines = {}
 DEFAULT_CHAT_FRAME = { AddMessage = function(_, m) lines[#lines + 1] = (m:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end }
 C_QuestLog = { IsQuestFlaggedCompleted = function(id) return completed[id] == true end,
                GetLogIndexForQuestID = function() return nil end }
-local areaNames = { [141] = "Teldrassil", [1657] = "Darnassus", [148] = "Darkshore", [331] = "Ashenvale" }
+local areaNames = {
+  [1] = "Dun Morogh", [11] = "Wetlands", [12] = "Elwynn Forest", [15] = "Dustwallow Marsh",
+  [16] = "Azshara", [17] = "The Barrens", [28] = "Western Plaguelands", [33] = "Stranglethorn Vale",
+  [36] = "Alterac Mountains", [38] = "Loch Modan", [44] = "Redridge Mountains", [46] = "Burning Steppes",
+  [51] = "Searing Gorge", [141] = "Teldrassil", [148] = "Darkshore", [331] = "Ashenvale",
+  [357] = "Feralas", [361] = "Felwood", [400] = "Thousand Needles", [405] = "Desolace",
+  [406] = "Stonetalon Mountains", [440] = "Tanaris", [618] = "Winterspring", [1519] = "Stormwind City",
+  [1537] = "Ironforge", [1657] = "Darnassus",
+}
 C_Map = { GetAreaInfo = function(id) return areaNames[id] end }
 C_Reputation = { GetFactionDataByID = function(id)
   return { name = id == 69 and "Darnassus" or nil, currentStanding = 5260, reaction = 5 } end }
@@ -29,7 +37,8 @@ FACTION_STANDING_LABEL5 = "Friendly"
 UnitRace = function() return "Skyborne", "Skyborne", 95 end
 UnitClass = function() return "Hunter", "HUNTER", 3 end
 UnitLevel = function() return level end
-GetZoneText = function() return "Teldrassil" end
+local zoneText = "Teldrassil"
+GetZoneText = function() return zoneText end
 SlashCmdList = {}
 local handlers = {}
 CreateFrame = function()
@@ -63,5 +72,17 @@ run("skip 938")
 run("skips")
 run("darnassus")
 run("here")
+run("next")
+run("penalty")
+level, zoneText = 22, "Darkshore"
+run("next 3")
+run("darkshore")
+run("penalty 3")
+run("next 3")
+run("penalty off")
+run("next 3")
+run("penalty reset")
+run("penalty bogus")
+level, zoneText = 13, "Teldrassil"
 run("faction storm")
 run("faction")

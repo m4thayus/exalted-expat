@@ -186,8 +186,39 @@ local function classify(id)
   return "available"
 end
 
+------------------------------------------------------------------------------------------
+-- Out-leveled reputation
+--
+-- Classic rule: full rep while you're at most FULL_REP_GAP levels above the quest; each
+-- level past that costs 20% of the listed value, down to a floor of 10%. Forever's exact
+-- behavior is unconfirmed, so the gap is a per-character setting (/expat penalty).
+
+local FULL_REP_GAP = 5
+local MAX_LEVEL = 60
+
+local function repGap() return db.fullRepGap or FULL_REP_GAP end
+
+local function repMultiplier(questLevel, level)
+  if not questLevel or questLevel <= 0 or db.penaltyOff then return 1 end
+  local over = level - questLevel - repGap()
+  if over <= 0 then return 1 end
+  return math.max(0.1, 1 - 0.2 * over)
+end
+
+-- Last character level that still earns full rep for a quest of this level.
+local function lastFullLevel(questLevel) return questLevel + repGap() end
+
+-- A blocked quest whose missing prerequisite is above your level can't be done yet either.
+local function blockedByLevel(row)
+  if row.status ~= "blocked" then return false end
+  for _, pre in ipairs(row.detail) do
+    if Q.requiredLevel(pre) > player.level then return true end
+  end
+  return false
+end
+
 local function evaluate(factionId)
-  local zones, totals = {}, { left = 0, leftRep = 0, later = 0, laterRep = 0, done = 0, ineligible = 0 }
+  local zones, totals = {}, { left = 0, leftRep = 0, leftEff = 0, later = 0, laterRep = 0, done = 0, ineligible = 0 }
   for _, entry in ipairs(factionIndex(factionId)) do
     local status, detail = classify(entry.id)
     local zoneId = rollUp(Q.zoneOrSort(entry.id))
@@ -205,8 +236,10 @@ local function evaluate(factionId)
     elseif status == "ineligible" or status == "skipped" then
       z.ineligible[#z.ineligible + 1] = row; totals.ineligible = totals.ineligible + 1
     else
+      row.mult = repMultiplier(row.level, player.level)
       z.left[#z.left + 1] = row; z.leftRep = z.leftRep + entry.rep
       totals.left = totals.left + 1; totals.leftRep = totals.leftRep + entry.rep
+      totals.leftEff = totals.leftEff + entry.rep * row.mult
     end
     if status ~= "ineligible" and status ~= "skipped" and row.req < z.minLevel then z.minLevel = row.req end
   end
@@ -267,12 +300,14 @@ local function printSummary(factionId)
     table.sort(complete)
     out("  " .. C.ok .. "Complete:" .. C.r .. " " .. table.concat(complete, ", "))
   end
-  local line = string.format("  Now: %d quests, +%s listed. Later: %d, +%s.", t.left, fmtRep(t.leftRep), t.later, fmtRep(t.laterRep))
+  local nowText = "+" .. fmtRep(t.leftRep) .. " listed"
+  if t.leftEff < t.leftRep - 0.001 then nowText = nowText .. ", +" .. fmtRep(t.leftEff) .. " at your level" end
+  local line = string.format("  Now: %d quests, %s. Later: %d, +%s.", t.left, nowText, t.later, fmtRep(t.laterRep))
   if toExalted then
     line = line .. string.format(" Listed total %s of %s needed.", fmtRep(t.leftRep + t.laterRep), fmtRep(toExalted))
   end
   out(line)
-  out(C.dim .. "  Listed values are before any reduction for out-leveled quests. /expat <zone> for details." .. C.r)
+  out(C.dim .. "  Zone figures are listed values; out-leveled quests give less. /expat next ranks zones, /expat <zone> for details." .. C.r)
 end
 
 local function printRow(row)
@@ -284,6 +319,14 @@ local function printRow(row)
     local names = {}
     for _, pre in ipairs(row.detail) do names[#names + 1] = questName(pre) .. " (" .. pre .. ")" end
     out("      " .. C.warn .. "needs: " .. C.r .. table.concat(names, ", "))
+  end
+  if row.mult and row.level > 0 then
+    if row.mult < 1 then
+      out(string.format("      %sout-leveled: +%s now (%d%%)%s", C.warn, fmtRep(row.rep * row.mult),
+        math.floor(row.mult * 100 + 0.5), C.r))
+    elseif lastFullLevel(row.level) - player.level <= 3 and player.level < MAX_LEVEL then
+      out(string.format("      %sfull rep until level %d%s", C.dim, lastFullLevel(row.level), C.r))
+    end
   end
   local skill = Q.requiredSkill(row.id)
   if skill then out(string.format("      %sneeds profession skill %d at %d%s", C.warn, skill[1], skill[2], C.r)) end
@@ -337,6 +380,91 @@ local function printZone(factionId, query, showAll)
   end
 end
 
+local SOON_LEVELS = 2 -- "later" quests this close to your level count toward a zone's pool as "soon"
+
+local function isHere(z) return normalize(z.name) == normalize(GetZoneText and GetZoneText() or "") end
+
+local function levelRange(lo, hi)
+  if lo == hi then return "level " .. lo end
+  return string.format("levels %d-%d", lo, hi)
+end
+
+-- Ranks zones by the rep you can collect there now, after the out-level reduction.
+local function printNext(factionId, count)
+  local zones = evaluate(factionId)
+  local ranked, other = {}, nil
+  for _, z in pairs(zones) do
+    local e = { z = z, now = 0, n = 0, soon = 0, soonN = 0, reduced = 0, lo = 999, hi = 0 }
+    for _, row in ipairs(z.left) do
+      if blockedByLevel(row) then
+        e.soon = e.soon + row.rep; e.soonN = e.soonN + 1
+      else
+        e.now = e.now + row.rep * row.mult; e.n = e.n + 1
+        if row.mult < 1 then e.reduced = e.reduced + 1 end
+        if row.level > 0 then
+          if row.level < e.lo then e.lo = row.level end
+          if row.level > e.hi then e.hi = row.level end
+        end
+      end
+    end
+    for _, row in ipairs(z.later) do
+      if row.req <= player.level + SOON_LEVELS then
+        e.soon = e.soon + row.rep; e.soonN = e.soonN + 1
+      end
+    end
+    if e.n + e.soonN > 0 then
+      if z.id > 0 then ranked[#ranked + 1] = e else other = e end
+    end
+  end
+
+  if #ranked == 0 then
+    say("no " .. factionDisplayName(factionId) .. " quests in reach at level " .. player.level .. ". /expat shows what unlocks later.")
+    return
+  end
+  table.sort(ranked, function(a, b)
+    if a.now ~= b.now then return a.now > b.now end
+    if a.soon ~= b.soon then return a.soon > b.soon end
+    return a.z.name < b.z.name
+  end)
+
+  say(string.format("where to go next for %s%s%s at level %d", C.rep, factionDisplayName(factionId), C.r, player.level))
+  for i = 1, math.min(count, #ranked) do
+    local e = ranked[i]
+    local parts = {}
+    if e.n > 0 then
+      local range = e.hi > 0 and (", " .. levelRange(e.lo, e.hi)) or ""
+      parts[#parts + 1] = string.format("%s+%s%s from %d quest%s%s", C.rep, fmtRep(e.now), C.r, e.n, e.n == 1 and "" or "s", range)
+    end
+    if e.soonN > 0 then
+      parts[#parts + 1] = string.format("%s+%s more within %d levels%s", C.dim, fmtRep(e.soon), SOON_LEVELS, C.r)
+    end
+    if e.reduced > 0 then
+      parts[#parts + 1] = string.format("%s%d already reduced%s", C.warn, e.reduced, C.r)
+    end
+    local here = isHere(e.z) and (" " .. C.ok .. "[you're here]" .. C.r) or ""
+    out(string.format("  %d. %s%s: %s", i, e.z.name, here, table.concat(parts, "; ")))
+  end
+  if #ranked > count then
+    out(string.format("  %s%d more zone%s. /expat next %d to see them.%s", C.dim, #ranked - count,
+      #ranked - count == 1 and "" or "s", #ranked, C.r))
+  end
+  if other and other.n > 0 then
+    out(string.format("  %sPlus +%s from class, profession and other quests (/expat class).%s", C.dim, fmtRep(other.now), C.r))
+  end
+  local rule = db.penaltyOff and "out-level reduction off"
+    or string.format("full rep up to %d levels over a quest", repGap())
+  out(C.dim .. "  Rep shown at your level (" .. rule .. "; /expat penalty). /expat <zone> for the quests." .. C.r)
+end
+
+local function printPenalty()
+  if db.penaltyOff then
+    say("out-level reduction is off; all figures are listed values. /expat penalty on to turn it back on.")
+  else
+    say(string.format("full rep while you're up to %d levels above a quest, then -20%% per level down to 10%%.", repGap()))
+    out(C.dim .. "  /expat penalty <levels> to change, /expat penalty off to ignore it, /expat penalty reset for 5." .. C.r)
+  end
+end
+
 local function printQuest(id)
   if not Q.Exists(id) then say("QuestieDB has no quest " .. id .. "."); return end
   local status, detail = classify(id)
@@ -383,6 +511,8 @@ local function help()
   out("  /expat — summary by zone for your tracked faction")
   out("  /expat <zone> [all] — quests left in a zone (all: also hidden ones and why)")
   out("  /expat here — same, for the zone you're in")
+  out("  /expat next [n] — zones ranked by the rep you can get there at your level")
+  out("  /expat penalty [levels, off, on, reset] — how out-leveled quests are reduced")
   out("  /expat faction <name> — track a faction (e.g. darnassus, stormwind)")
   out("  /expat quest <id> — why a quest is or isn't listed")
   out("  /expat skip <id> | unskip <id> | skips — your manual skip list")
@@ -423,6 +553,21 @@ local function handle(msg)
     if not id then say("usage: /expat " .. cmd .. " <id>"); return end
     db.skip[id] = (cmd == "skip") or nil
     say(string.format("%s %s (%d).", cmd == "skip" and "skipping" or "no longer skipping", questName(id), id))
+  elseif cmd == "penalty" then
+    local arg = rest:lower()
+    if arg == "off" then db.penaltyOff = true
+    elseif arg == "on" then db.penaltyOff = nil
+    elseif arg == "reset" then db.penaltyOff, db.fullRepGap = nil, nil
+    elseif tonumber(arg) and tonumber(arg) >= 0 and tonumber(arg) <= 60 then
+      db.penaltyOff, db.fullRepGap = nil, math.floor(tonumber(arg))
+    elseif arg ~= "" then
+      say("usage: /expat penalty <levels>, off, on or reset"); return
+    end
+    printPenalty()
+  elseif cmd == "next" and (rest == "" or tonumber(rest)) then
+    local factionId = needFaction()
+    if not factionId then return end
+    printNext(factionId, math.max(1, math.floor(tonumber(rest) or 5)))
   elseif cmd == "skips" then
     local ids = {}
     for id in pairs(db.skip) do ids[#ids + 1] = id end
