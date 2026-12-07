@@ -92,6 +92,8 @@ character.
 | `tools/gen_blacklist.lua` | Regenerates `Blacklist.lua` from a Questie checkout |
 | `CHANGELOG.md` | One section per version; each becomes that release's notes |
 | `.github/workflows/release.yml` | Builds the release zip and publishes the GitHub release for a version tag |
+| `.github/labels.json` | Conventional Commits labels; `.github/workflows/labels.yml` syncs them to GitHub |
+| `.github/workflows/pr-labels.yml` | Labels each PR from its Conventional Commits title |
 
 Only the `.toc`, the addon `.lua` files it lists and `LICENSE` matter in game; `tools/` is ignored
 by the client because the TOC doesn't list it.
