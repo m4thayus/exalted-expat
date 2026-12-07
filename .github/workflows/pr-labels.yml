@@ -1,0 +1,44 @@
+name: PR labels
+
+# Labels a pull request from its Conventional Commits title: "feat(ui): ..." gets "feat",
+# "fix!: ..." gets "fix" and "breaking". Re-runs when the title is edited. It only reads the
+# PR title through the API and never checks out PR code, so pull_request_target is safe here.
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  pull-requests: write
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      TITLE: ${{ github.event.pull_request.title }}
+    steps:
+      - name: Apply type label
+        run: |
+          types="feat fix refactor docs test ci chore"
+          re='^([a-z]+)(\([^)]*\))?(!)?: .+'
+          if [[ ! "$TITLE" =~ $re ]]; then
+            echo "::warning::PR title isn't a Conventional Commit (type(scope): summary): $TITLE"
+            exit 0
+          fi
+          type="${BASH_REMATCH[1]}"; bang="${BASH_REMATCH[3]}"
+          if [[ " $types " != *" $type "* ]]; then
+            echo "::warning::Unknown type '$type'; expected one of: $types"
+            exit 0
+          fi
+          current=$(gh pr view "$PR" --json labels --jq '.labels[].name')
+          for t in $types breaking; do
+            want=no
+            [[ "$t" == "$type" ]] && want=yes
+            [[ "$t" == breaking && -n "$bang" ]] && want=yes
+            has=no; grep -qx "$t" <<<"$current" && has=yes
+            if [[ $want == yes && $has == no ]]; then gh pr edit "$PR" --add-label "$t"; fi
+            if [[ $want == no && $has == yes ]]; then gh pr edit "$PR" --remove-label "$t"; fi
+          done
