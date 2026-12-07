@@ -47,8 +47,10 @@ end
 if not loadstring then loadstring = load end
 
 local ns = {}
-for _, file in ipairs({ "Blacklist.lua", "ExaltedExpat.lua" }) do
-  assert(loadfile(addonDir .. "/" .. file))("ExaltedExpat", ns)
+-- Load the addon's files in TOC order.
+for line in io.lines(addonDir .. "/ExaltedExpat.toc") do
+  local file = line:match("^%s*([^#%s][^%s]*%.lua)%s*$")
+  if file then assert(loadfile(addonDir .. "/" .. file))("ExaltedExpat", ns) end
 end
 ExaltedExpatCharDB = { fullRepGap = 4 } -- 0.2.0 per-character setting, should move to the account
 handlers[1](nil, "ADDON_LOADED", "ExaltedExpat")

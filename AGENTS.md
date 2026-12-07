@@ -28,6 +28,15 @@ Notes for coding agents (and humans) changing this addon. User-facing docs are i
 - Changing `## SavedVariables*` or other TOC lines needs a full client restart, not `/reload`.
   Say so when handing over such a change.
 
+## Code layout
+
+- `ExaltedExpat.lua` is the core (`ns.E`): state, QuestieDB access, classification and model
+  functions that return plain tables. It never formats output.
+- `Chat.lua` turns model results into chat lines and owns the slash commands.
+- New views (the window) read the same model functions; don't duplicate quest logic in them.
+- Call `E.changed(reason)` after changing saved state so open views refresh.
+- Files load in TOC order; the offline test reads the TOC, so new files only need a TOC line.
+
 ## Data
 
 - Quest data comes from **QuestieDB at runtime** (Forever build). Don't vendor its data.

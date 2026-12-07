@@ -84,7 +84,8 @@ character.
 | Path | Purpose |
 | --- | --- |
 | `ExaltedExpat.toc` | Addon manifest: interface version, dependency on QuestieDB, saved variables, load order |
-| `ExaltedExpat.lua` | All addon logic: quest classification, zone roll-up, chat output, slash commands |
+| `ExaltedExpat.lua` | Core: saved variables, QuestieDB access, quest classification and the model functions (`ns.E`) that return plain tables |
+| `Chat.lua` | Slash commands and chat output, built on the core |
 | `Blacklist.lua` | Generated subset of Questie's quest blacklist (see below) |
 | `tools/emulator_test.lua` | Offline smoke test that runs the slash commands against real QuestieDB data |
 | `tools/fixture_completed.txt` | Completed-quest IDs used by the offline test |
@@ -92,7 +93,7 @@ character.
 | `CHANGELOG.md` | One section per version; each becomes that release's notes |
 | `.github/workflows/release.yml` | Builds the release zip and publishes the GitHub release for a version tag |
 
-Only the `.toc`, the two addon `.lua` files and `LICENSE` matter in game; `tools/` is ignored
+Only the `.toc`, the addon `.lua` files it lists and `LICENSE` matter in game; `tools/` is ignored
 by the client because the TOC doesn't list it.
 
 ## Development
