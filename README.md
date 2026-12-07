@@ -67,8 +67,10 @@ summary are still listed values.
 
 Nobody has documented Forever's exact behavior yet, and some Classic Era players reported the
 penalty starting earlier after patch 1.14. Treat the rule as an estimate. If a turn-in gives
-less than expected, `/expat penalty 3` (or whatever gap matches) adjusts it for that
-character; `/expat penalty off` ignores the reduction entirely.
+less than expected, `/expat penalty 3` (or whatever gap matches) adjusts it;
+`/expat penalty off` ignores the reduction entirely. The setting is account-wide, since the
+game's rule is the same for every character. The tracked faction and skip list stay per
+character.
 
 ## Project layout
 

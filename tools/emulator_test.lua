@@ -50,7 +50,10 @@ local ns = {}
 for _, file in ipairs({ "Blacklist.lua", "ExaltedExpat.lua" }) do
   assert(loadfile(addonDir .. "/" .. file))("ExaltedExpat", ns)
 end
+ExaltedExpatCharDB = { fullRepGap = 4 } -- 0.2.0 per-character setting, should move to the account
 handlers[1](nil, "ADDON_LOADED", "ExaltedExpat")
+assert(ExaltedExpatDB.fullRepGap == 4 and ExaltedExpatCharDB.fullRepGap == nil, "penalty setting not migrated")
+ExaltedExpatDB.fullRepGap = nil
 handlers[1](nil, "PLAYER_LOGIN")
 
 local function run(cmd)
@@ -78,6 +81,7 @@ level, zoneText = 22, "Darkshore"
 run("next 3")
 run("darkshore")
 run("penalty 3")
+assert(ExaltedExpatDB.fullRepGap == 3 and ExaltedExpatCharDB.fullRepGap == nil, "penalty not account-wide")
 run("next 3")
 run("penalty off")
 run("next 3")

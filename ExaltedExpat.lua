@@ -35,7 +35,8 @@ local factionNameById = {}  -- [69] = "Darnassus"
 local factionIdByKey = {}   -- normalized enum key -> id
 local parentZone = {}       -- subzone AreaID -> parent AreaID
 local indexCache = {}       -- factionId -> { {id=, rep=}, ... }
-local db                    -- per-character saved variables
+local db                    -- per-character saved variables (faction, skip list)
+local gdb                   -- account-wide saved variables (out-level rule)
 
 local function isDone(id) return C_QuestLog.IsQuestFlaggedCompleted(id) == true end
 
@@ -196,10 +197,10 @@ end
 local FULL_REP_GAP = 5
 local MAX_LEVEL = 60
 
-local function repGap() return db.fullRepGap or FULL_REP_GAP end
+local function repGap() return gdb.fullRepGap or FULL_REP_GAP end
 
 local function repMultiplier(questLevel, level)
-  if not questLevel or questLevel <= 0 or db.penaltyOff then return 1 end
+  if not questLevel or questLevel <= 0 or gdb.penaltyOff then return 1 end
   local over = level - questLevel - repGap()
   if over <= 0 then return 1 end
   return math.max(0.1, 1 - 0.2 * over)
@@ -451,7 +452,7 @@ local function printNext(factionId, count)
   if other and other.n > 0 then
     out(string.format("  %sPlus +%s from class, profession and other quests (/expat class).%s", C.dim, fmtRep(other.now), C.r))
   end
-  local rule = db.penaltyOff and "out-level reduction off"
+  local rule = gdb.penaltyOff and "out-level reduction off"
     or string.format("full rep up to %d levels over a quest", repGap())
   out(C.dim .. "  Rep shown at your level (" .. rule .. "; /expat penalty). /expat <zone> for the quests." .. C.r)
 end
@@ -487,7 +488,7 @@ local function printExpiring(factionId, window)
     return a.z.name < b.z.name
   end)
 
-  if db.penaltyOff then
+  if gdb.penaltyOff then
     say("the out-level reduction is off (/expat penalty on), so nothing expires.")
     return
   end
@@ -522,7 +523,7 @@ local function printExpiring(factionId, window)
 end
 
 local function printPenalty()
-  if db.penaltyOff then
+  if gdb.penaltyOff then
     say("out-level reduction is off; all figures are listed values. /expat penalty on to turn it back on.")
   else
     say(string.format("full rep while you're up to %d levels above a quest, then -20%% per level down to 10%%.", repGap()))
@@ -621,11 +622,11 @@ local function handle(msg)
     say(string.format("%s %s (%d).", cmd == "skip" and "skipping" or "no longer skipping", questName(id), id))
   elseif cmd == "penalty" then
     local arg = rest:lower()
-    if arg == "off" then db.penaltyOff = true
-    elseif arg == "on" then db.penaltyOff = nil
-    elseif arg == "reset" then db.penaltyOff, db.fullRepGap = nil, nil
+    if arg == "off" then gdb.penaltyOff = true
+    elseif arg == "on" then gdb.penaltyOff = nil
+    elseif arg == "reset" then gdb.penaltyOff, gdb.fullRepGap = nil, nil
     elseif tonumber(arg) and tonumber(arg) >= 0 and tonumber(arg) <= 60 then
-      db.penaltyOff, db.fullRepGap = nil, math.floor(tonumber(arg))
+      gdb.penaltyOff, gdb.fullRepGap = nil, math.floor(tonumber(arg))
     elseif arg ~= "" then
       say("usage: /expat penalty <levels>, off, on or reset"); return
     end
@@ -671,6 +672,15 @@ frame:SetScript("OnEvent", function(_, event, arg1)
   if event == "ADDON_LOADED" and arg1 == ADDON then
     ExaltedExpatCharDB = ExaltedExpatCharDB or {}
     db = ExaltedExpatCharDB
+    ExaltedExpatDB = ExaltedExpatDB or {}
+    gdb = ExaltedExpatDB
+    -- 0.2.0 briefly stored the out-level rule per character; move it to the account.
+    if db.fullRepGap ~= nil or db.penaltyOff ~= nil then
+      if gdb.fullRepGap == nil and gdb.penaltyOff == nil then
+        gdb.fullRepGap, gdb.penaltyOff = db.fullRepGap, db.penaltyOff
+      end
+      db.fullRepGap, db.penaltyOff = nil, nil
+    end
     db.skip = db.skip or {}
   elseif event == "PLAYER_LOGIN" then
     Lib = LibQuestieDB
