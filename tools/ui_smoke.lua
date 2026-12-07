@@ -149,4 +149,10 @@ return function(ns, run)
   run("coords on")
   run("ui")
   print("> ui: window shown after second /expat ui: " .. tostring(_G.ExaltedExpatFrame:IsShown()))
+  tooltip = {}
+  ExaltedExpat_OnAddonCompartmentEnter("ExaltedExpat", stub("CompartmentButton"))
+  print("> ui: addon compartment tooltip")
+  for _, l in ipairs(tooltip) do print("  tip: " .. tostring(l)) end
+  ExaltedExpat_OnAddonCompartmentClick()
+  print("> ui: window shown after compartment click: " .. tostring(_G.ExaltedExpatFrame:IsShown()))
 end

@@ -496,3 +496,36 @@ E.onChange(function(reason)
   if reason == "zone" and state.tab == 2 then state.zoneId = nil end
   UI.Refresh()
 end)
+
+------------------------------------------------------------------------------------------
+-- Addon Compartment (the minimap's addon menu). Wired up by the AddonCompartmentFunc lines
+-- in the TOC, so there's no library and no extra minimap button.
+
+function ExaltedExpat_OnAddonCompartmentClick()
+  UI.Toggle()
+end
+
+function ExaltedExpat_OnAddonCompartmentEnter(_, owner)
+  GameTooltip:SetOwner(owner or UIParent, "ANCHOR_LEFT")
+  GameTooltip:SetText("Exalted Expat")
+  local factionId = E.ready() and E.db() and E.db().faction
+  if not factionId then
+    GameTooltip:AddLine("No faction tracked yet.", 0.8, 0.8, 0.8)
+  else
+    E.refreshLevel()
+    local s = E.standing(factionId)
+    local standing = s and (s.toExalted > 0 and string.format("%s, %s to Exalted", s.label, fmtRep(s.toExalted))
+      or (s.label .. ", done!")) or ""
+    GameTooltip:AddDoubleLine(E.factionDisplayName(factionId), standing, 1, 0.82, 0, 1, 1, 1)
+    local ranked = E.nextZones(factionId)
+    if ranked[1] then
+      GameTooltip:AddLine(string.format("Next: %s, +%s", ranked[1].z.name, fmtRep(ranked[1].now)), 1, 1, 1)
+    end
+  end
+  GameTooltip:AddLine("Click to open or close the window.", 0.5, 0.5, 0.5)
+  GameTooltip:Show()
+end
+
+function ExaltedExpat_OnAddonCompartmentLeave()
+  GameTooltip:Hide()
+end
