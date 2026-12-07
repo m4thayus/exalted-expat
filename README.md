@@ -10,14 +10,22 @@ It's not a quest guide: no map pins, no arrows, no tracker. You quest on your ow
 
 ## Install
 
-1. Install **QuestieDB** (the data library Questie uses; it has no UI of its own). You only
-   need the `QuestieDB` folder, not `Questie`.
-2. Copy this `ExaltedExpat` folder into your Forever install's `Interface/AddOns` folder,
-   next to `QuestieDB`.
+1. Install **QuestieDB** (the data library Questie uses; it has no UI of its own). Get the
+   **Forever** build, not "All Flavors". You only need the `QuestieDB` folder, not `Questie`.
+2. Put this addon in your Forever install's `Interface/AddOns` folder, next to `QuestieDB`,
+   in a folder named exactly **`ExaltedExpat`**. WoW only loads an addon whose folder name
+   matches its `.toc`, so a clone named `exalted-expat` won't load:
+
+   ```sh
+   git clone https://github.com/m4thayus/exalted-expat.git ExaltedExpat
+   ```
+
 3. In game: `/expat faction darnassus`. The setting is saved per character.
 
 If the addon list says "out of date", tick *Load out of date AddOns*. The TOC declares
 Forever's interface `16001`.
+
+To check QuestieDB loaded: `/run print(QuestDB and QuestDB.name(938))` should print `Mist`.
 
 ## Commands
 
@@ -49,18 +57,36 @@ prerequisites aren't done are still listed, with the missing prerequisite named.
 Reputation numbers are the listed values. Quests you've out-leveled give less, and the
 addon doesn't try to model that.
 
-## Data and licensing
+## Project layout
 
-- Quest data is read from QuestieDB at runtime. Nothing is copied here, so updating the data
-  means updating QuestieDB. Its Forever layer is derived from Wowhead's Forever data by the
-  QuestieDB maintainers.
-- `Blacklist.lua` is the only vendored data: the entries of Questie's quest blacklist, evaluated
-  with Questie's Forever rules, that reward capital-city reputation. Regenerate it with
-  `tools/gen_blacklist.lua` (instructions in the file).
-- Questie and QuestieDB ask for GPLv3 on contributions and allow GPLv3 forks, so this addon is
-  GPL-3.0-or-later. See `LICENSE`.
+| Path | Purpose |
+| --- | --- |
+| `ExaltedExpat.toc` | Addon manifest: interface version, dependency on QuestieDB, saved variables, load order |
+| `ExaltedExpat.lua` | All addon logic: quest classification, zone roll-up, chat output, slash commands |
+| `Blacklist.lua` | Generated subset of Questie's quest blacklist (see below) |
+| `tools/emulator_test.lua` | Offline smoke test that runs the slash commands against real QuestieDB data |
+| `tools/fixture_completed.txt` | Completed-quest IDs used by the offline test |
+| `tools/gen_blacklist.lua` | Regenerates `Blacklist.lua` from a Questie checkout |
 
-## Testing offline
+Only the `.toc`, the two addon `.lua` files and `LICENSE` matter in game; `tools/` is ignored
+by the client because the TOC doesn't list it.
+
+## Development
+
+The addon has no build step. Edit the Lua, copy (or symlink) the folder into
+`Interface/AddOns/ExaltedExpat`, and `/reload` in game.
+
+When you change behavior:
+
+1. Run the offline test (below) and read the output for the commands you touched.
+2. Check the same commands in game, especially anything that calls a client API the test stubs
+   (`C_Map.GetAreaInfo`, `C_Reputation.GetFactionDataByID`, `C_QuestLog.GetLogIndexForQuestID`).
+3. Bump `## Version` in the TOC for anything you'll actually install.
+
+If Blizzard bumps Forever's interface number, update `## Interface` in the TOC. You can read
+the current one in game with `/run print((select(4,GetBuildInfo())))`.
+
+### Testing offline
 
 `tools/emulator_test.lua` loads QuestieDB (Forever, Source mode) in QuestieDB's own client
 emulator, stubs the few WoW APIs used here, and runs the commands for a level 13 Skyborne
@@ -71,3 +97,16 @@ Run it from a QuestieDB checkout:
 ./tools/lua-binary/linux-x64/lua /path/to/ExaltedExpat/tools/emulator_test.lua \
   /path/to/ExaltedExpat /path/to/ExaltedExpat/tools/fixture_completed.txt 13
 ```
+
+The last argument is the character level to simulate.
+
+## Data and licensing
+
+- Quest data is read from QuestieDB at runtime. Nothing is copied here, so updating the data
+  means updating QuestieDB. Its Forever layer is derived from Wowhead's Forever data by the
+  QuestieDB maintainers.
+- `Blacklist.lua` is the only vendored data: the entries of Questie's quest blacklist, evaluated
+  with Questie's Forever rules, that reward capital-city reputation. Regenerate it with
+  `tools/gen_blacklist.lua` (instructions in the file).
+- Questie and QuestieDB ask for GPLv3 on contributions and allow GPLv3 forks, so this addon is
+  GPL-3.0-or-later. See `LICENSE`.

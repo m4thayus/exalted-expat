@@ -1,0 +1,36 @@
+# OS cruft
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.bak
+
+# Release packaging (BigWigs packager / manual zips)
+.release/
+*.zip
+
+# Lua tooling output
+luacov.*.out
+*.luac
+
+# Local test checkouts and binaries (QuestieDB is a runtime dependency, not vendored)
+QuestieDB/
+tools/lua-binary/
+tools/*.out
+
+# WoW client state, if a client folder is ever opened here by mistake
+WTF/
+SavedVariables/
+*.lua.bak
+
+# Local environment
+.env
+.env.*
