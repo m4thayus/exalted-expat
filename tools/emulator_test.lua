@@ -7,7 +7,7 @@ local client = dofile("emulator/client.lua")
 local emulator = dofile("emulator/metadata.lua")
 local config = dofile("src/config.lua")
 client.reset()
-client.install({ expansion = "Forever", gameType = "camelot" })
+client.install({ expansion = "Forever", gameType = "forever" })
 emulator.loadAddon("QuestieDB.toc", config.addonName)
 assert(LibQuestieDB and QuestDB, "QuestieDB did not load")
 
