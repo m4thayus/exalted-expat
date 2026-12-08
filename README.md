@@ -17,8 +17,8 @@ restyles it. Right-click the minimap button for the settings page.
 
 - The header shows the tracked faction and a bar with one segment per rank, Neutral through
   Revered, each as wide as its share of the rep to Exalted. The solid fill and the white
-  mark are your standing. The gold fill is where every quest left would take you. Hover the
-  bar for the numbers.
+  mark are your standing. The blue fill, in the rested XP color, is where every quest left
+  would take you. Hover the bar for the numbers.
 - The outlook line says at which level you'd reach Exalted if you did each quest as it
   unlocks. When every quest left isn't enough, it says how far short you'd be and how many
   repeatable Runecloth turn-ins (20 Runecloth each, from level 50) would cover the gap.

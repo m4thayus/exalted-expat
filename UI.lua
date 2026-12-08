@@ -13,7 +13,8 @@ UI.ICON = ICON
 local ROW_HEIGHT, HEADER_HEIGHT, NOTE_HEIGHT, OUTLOOK_HEIGHT = 38, 26, 34, 62
 local RANK_GAP = 2
 local PROJECTED_ALPHA = 0.7
-local PROJECTED_COLOR = { r = 1, g = 0.82, b = 0 }
+local STANDING_TEXTURE = "Interface\\TargetingFrame\\UI-StatusBar"
+local RESTED_XP_ATLAS = "UI-HUD-ExperienceBar-Fill-Rested"
 
 local DIM = "|cff888888"
 local WARN = "|cffffaa33"
@@ -330,17 +331,17 @@ local function zoneElements(factionId)
   return list
 end
 
-local function fillBar(bar, rank, value, color)
+local function fillBar(bar, rank, value)
   bar:SetMinMaxValues(rank.min, rank.max)
   bar:SetValue(math.max(rank.min, math.min(value, rank.max)))
-  bar:SetStatusBarColor(color.r, color.g, color.b)
 end
 
 local function fillRankSegment(segment, current, projected, reachedReaction)
   local rank = E.RANKS[segment.index]
   local color = FACTION_BAR_COLORS and FACTION_BAR_COLORS[rank.reaction] or { r = 0, g = 0.6, b = 0.1 }
-  fillBar(segment.Current, rank, current, color)
-  fillBar(segment.Projected, rank, projected, PROJECTED_COLOR)
+  fillBar(segment.Current, rank, current)
+  segment.Current:SetStatusBarColor(color.r, color.g, color.b)
+  fillBar(segment.Projected, rank, projected)
   local currentIsHere = current > rank.min and current < rank.max
   segment.CurrentMark:SetShown(currentIsHere)
   if currentIsHere then
@@ -393,7 +394,7 @@ function UI.ShowStandingTooltip(owner)
   if outlook and not outlook.exalted then
     GameTooltip:AddLine " "
     GameTooltip:AddLine("Solid: your standing now.", 0.8, 0.8, 0.8)
-    GameTooltip:AddLine(string.format("Gold: after every quest left, +%s.", fmtRep(outlook.available)), 0.8, 0.8, 0.8, true)
+    GameTooltip:AddLine(string.format("Blue: after every quest left, +%s.", fmtRep(outlook.available)), 0.8, 0.8, 0.8, true)
     GameTooltip:AddLine(UI.prospectusText(factionId), 1, 1, 1, true)
   end
   GameTooltip:Show()
@@ -506,11 +507,11 @@ local function closeOnEscape()
   tinsert(UISpecialFrames, FRAME_NAME)
 end
 
-local function newBar(parent, level)
+local function newBar(parent, level, texture)
   local bar = CreateFrame("StatusBar", nil, parent)
   bar:SetAllPoints()
   bar:SetFrameLevel(parent:GetFrameLevel() + level)
-  bar:SetStatusBarTexture "Interface\\TargetingFrame\\UI-StatusBar"
+  bar:SetStatusBarTexture(texture)
   return bar
 end
 
@@ -520,9 +521,9 @@ local function buildRankSegment(header, index)
   local background = segment:CreateTexture(nil, "BACKGROUND")
   background:SetAllPoints()
   background:SetColorTexture(0, 0, 0, 0.5)
-  segment.Projected = newBar(segment, 1)
+  segment.Projected = newBar(segment, 1, RESTED_XP_ATLAS)
   segment.Projected:SetAlpha(PROJECTED_ALPHA)
-  segment.Current = newBar(segment, 2)
+  segment.Current = newBar(segment, 2, STANDING_TEXTURE)
   segment.CurrentMark = segment.Current:CreateTexture(nil, "OVERLAY")
   segment.CurrentMark:SetColorTexture(1, 1, 1, 0.9)
   segment.CurrentMark:SetWidth(2)
