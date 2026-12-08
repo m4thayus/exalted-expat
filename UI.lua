@@ -10,7 +10,7 @@ ns.UI = UI
 local FRAME_NAME = "ExaltedExpatFrame"
 local ICON = "Interface\\Icons\\INV_Misc_Map_01"
 UI.ICON = ICON
-local ROW_HEIGHT, HEADER_HEIGHT, NOTE_HEIGHT = 38, 26, 34
+local ROW_HEIGHT, HEADER_HEIGHT, NOTE_HEIGHT, OUTLOOK_HEIGHT = 38, 26, 34, 48
 
 local DIM = "|cff888888"
 local WARN = "|cffffaa33"
@@ -255,7 +255,14 @@ function UI.prospectusText(factionId)
   elseif p.level then
     return string.format("%sOn track:|r Exalted around level %d if you do each quest as it unlocks.", OK, p.level)
   end
-  return string.format("%sShort:|r every quest left adds +%s, %s short of Exalted. Cloth donations cover the rest.", WARN, fmtRep(p.available), fmtRep(p.short))
+  return string.format(
+    "%sShort:|r every quest left adds about +%s (+%s direct, about +%s shared from other cities' quests), %s short of Exalted. Cloth donations cover the rest.",
+    WARN,
+    fmtRep(p.available),
+    fmtRep(p.direct),
+    fmtRep(p.shared),
+    fmtRep(p.short)
+  )
 end
 
 local function nextElements(factionId)
@@ -268,7 +275,7 @@ local function nextElements(factionId)
   end
   local outlook = UI.prospectusText(factionId)
   if outlook then
-    list[#list + 1] = { kind = "note", height = NOTE_HEIGHT, text = outlook }
+    list[#list + 1] = { kind = "note", height = OUTLOOK_HEIGHT, text = outlook }
   end
   list[#list + 1] = { kind = "header", height = HEADER_HEIGHT, text = "Where to go next at level " .. E.player.level, value = DIM .. "rep at your level|r" }
   for i, e in ipairs(ranked) do
@@ -338,18 +345,20 @@ local function zoneElements(factionId)
   return list
 end
 
-local function fillRankSegment(segment, current, reachedReaction)
+local function fillBar(bar, rank, value, color)
+  bar:SetMinMaxValues(rank.min, rank.max)
+  bar:SetValue(math.max(rank.min, math.min(value, rank.max)))
+  bar:SetStatusBarColor(color.r, color.g, color.b)
+end
+
+local function fillRankSegment(segment, current, projected, reachedReaction)
   local rank = E.RANKS[segment.index]
-  segment:SetMinMaxValues(rank.min, rank.max)
-  segment:SetValue(math.max(rank.min, math.min(current, rank.max)))
-  local color = FACTION_BAR_COLORS and FACTION_BAR_COLORS[rank.reaction]
-  if color then
-    segment:SetStatusBarColor(color.r, color.g, color.b)
-  else
-    segment:SetStatusBarColor(0, 0.6, 0.1)
-  end
+  local color = FACTION_BAR_COLORS and FACTION_BAR_COLORS[rank.reaction] or { r = 0, g = 0.6, b = 0.1 }
+  fillBar(segment.Current, rank, current, color)
+  fillBar(segment.Projected, rank, projected, color)
   local label = E.rankLabel(rank.reaction)
   segment.Label:SetText(rank.reaction <= reachedReaction and label or (DIM .. label .. "|r"))
+  segment.Label:SetShown(segment.Label:GetStringWidth() + 4 <= (segment.width or 0))
 end
 
 local function updateHeader(factionId)
@@ -363,14 +372,49 @@ local function updateHeader(factionId)
     header.Standing:SetText ""
     return
   end
+  local outlook = E.prospectus(factionId)
+  local projected = standing.current + (outlook and outlook.available or 0)
   for _, segment in ipairs(header.Segments) do
-    fillRankSegment(segment, standing.current, standing.reaction or 0)
+    fillRankSegment(segment, standing.current, projected, standing.reaction or 0)
   end
   if standing.toExalted <= 0 then
     header.Standing:SetText(OK .. "Exalted|r")
   else
     header.Standing:SetText(string.format("%s, %s to Exalted", standing.label, fmtRep(standing.toExalted)))
   end
+end
+
+function UI.ShowStandingTooltip(owner)
+  local factionId = E.charDB().faction
+  local standing = factionId and E.standing(factionId)
+  if not standing then
+    return
+  end
+  GameTooltip:SetOwner(owner, "ANCHOR_BOTTOM")
+  GameTooltip:SetText(E.factionDisplayName(factionId))
+  for _, rank in ipairs(E.RANKS) do
+    local into = math.max(0, math.min(standing.current, rank.max) - rank.min)
+    GameTooltip:AddDoubleLine(E.rankLabel(rank.reaction), string.format("%s / %s", fmtRep(into), fmtRep(rank.max - rank.min)), 1, 0.82, 0, 1, 1, 1)
+  end
+  local outlook = E.prospectus(factionId)
+  if outlook and not outlook.exalted then
+    GameTooltip:AddLine " "
+    GameTooltip:AddLine("Solid: your standing now.", 0.8, 0.8, 0.8)
+    GameTooltip:AddLine(
+      string.format(
+        "Light: after every quest left, about +%s (+%s direct, about +%s shared).",
+        fmtRep(outlook.available),
+        fmtRep(outlook.direct),
+        fmtRep(outlook.shared)
+      ),
+      0.8,
+      0.8,
+      0.8,
+      true
+    )
+    GameTooltip:AddLine(UI.prospectusText(factionId), 1, 1, 1, true)
+  end
+  GameTooltip:Show()
 end
 
 local function zonePickerEntries()
@@ -480,27 +524,51 @@ local function closeOnEscape()
   tinsert(UISpecialFrames, FRAME_NAME)
 end
 
+local RANK_GAP = 2
+local PROJECTED_ALPHA = 0.35
+
+local function newBar(parent, level)
+  local bar = CreateFrame("StatusBar", nil, parent)
+  bar:SetAllPoints()
+  bar:SetFrameLevel(parent:GetFrameLevel() + level)
+  bar:SetStatusBarTexture "Interface\\TargetingFrame\\UI-StatusBar"
+  return bar
+end
+
 local function buildRankSegment(header, index)
-  local segment = CreateFrame("StatusBar", nil, header)
+  local segment = CreateFrame("Frame", nil, header)
   segment:SetHeight(14)
-  segment:SetStatusBarTexture "Interface\\TargetingFrame\\UI-StatusBar"
   local background = segment:CreateTexture(nil, "BACKGROUND")
   background:SetAllPoints()
   background:SetColorTexture(0, 0, 0, 0.5)
-  segment.Label = segment:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  segment.Projected = newBar(segment, 1)
+  segment.Projected:SetAlpha(PROJECTED_ALPHA)
+  segment.Current = newBar(segment, 2)
+  segment.Label = segment.Current:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   segment.Label:SetPoint "CENTER"
   segment.index = index
+  segment:SetScript("OnEnter", function(self)
+    UI.ShowStandingTooltip(self)
+  end)
+  segment:SetScript("OnLeave", function()
+    GameTooltip:Hide()
+  end)
   return segment
 end
 
 local function layOutRankSegments(header)
-  local gap = 3
-  local count = #header.Segments
-  local width = (header:GetWidth() - gap * (count - 1)) / count
+  local span = E.RANKS[#E.RANKS].max - E.RANKS[1].min
+  local usable = header:GetWidth() - RANK_GAP * (#header.Segments - 1)
+  local x = 0
   for i, segment in ipairs(header.Segments) do
+    local rank = E.RANKS[i]
+    local width = usable * (rank.max - rank.min) / span
     segment:ClearAllPoints()
-    segment:SetPoint("TOPLEFT", header.Faction, "BOTTOMLEFT", (i - 1) * (width + gap), -8)
+    segment:SetPoint("TOPLEFT", header.Faction, "BOTTOMLEFT", x, -8)
     segment:SetWidth(width)
+    segment.width = width
+    segment.Label:SetShown(segment.Label:GetStringWidth() + 4 <= width)
+    x = x + width + RANK_GAP
   end
 end
 

@@ -459,6 +459,76 @@ function E.standing(factionId)
   }
 end
 
+local CAPITALS_BY_SIDE = {
+  Alliance = { 72, 47, 54, 69 },
+  Horde = { 76, 81, 68, 530 },
+}
+local SHARED_REP_FRACTION = 0.25
+
+local function sameSideCapitals(factionId)
+  local side = UnitFactionGroup and UnitFactionGroup "player"
+  for _, id in ipairs(CAPITALS_BY_SIDE[side] or {}) do
+    if id == factionId then
+      return CAPITALS_BY_SIDE[side]
+    end
+  end
+  return {}
+end
+
+local function unlockLevel(status, questId)
+  if status == "later" then
+    return quests.requiredLevel(questId)
+  elseif status == "available" or status == "blocked" or status == "inlog" then
+    return player.level
+  end
+  return nil
+end
+
+local function addAt(byLevel, level, rep)
+  byLevel[level] = (byLevel[level] or 0) + rep
+end
+
+local function directRepByUnlockLevel(factionId)
+  local byLevel, total = {}, 0
+  for _, z in pairs(evaluate(factionId)) do
+    for _, row in ipairs(z.left) do
+      addAt(byLevel, player.level, row.rep)
+      total = total + row.rep
+    end
+    for _, row in ipairs(z.later) do
+      addAt(byLevel, row.req, row.rep)
+      total = total + row.rep
+    end
+  end
+  return byLevel, total
+end
+
+local function sharedRepByUnlockLevel(factionId, byLevel)
+  local direct = {}
+  for _, entry in ipairs(factionIndex(factionId)) do
+    direct[entry.id] = true
+  end
+  local bestOtherCapitalRep = {}
+  for _, capital in ipairs(sameSideCapitals(factionId)) do
+    if capital ~= factionId then
+      for _, entry in ipairs(factionIndex(capital)) do
+        if not direct[entry.id] and entry.rep > (bestOtherCapitalRep[entry.id] or 0) then
+          bestOtherCapitalRep[entry.id] = entry.rep
+        end
+      end
+    end
+  end
+  local total = 0
+  for questId, rep in pairs(bestOtherCapitalRep) do
+    local level = unlockLevel(classify(questId), questId)
+    if level then
+      addAt(byLevel, level, rep * SHARED_REP_FRACTION)
+      total = total + rep * SHARED_REP_FRACTION
+    end
+  end
+  return total
+end
+
 function E.prospectus(factionId)
   local standing = E.standing(factionId)
   if not standing then
@@ -467,33 +537,25 @@ function E.prospectus(factionId)
   if standing.toExalted <= 0 then
     return { exalted = true }
   end
-  local repByUnlockLevel = {}
-  local available = 0
-  local function add(level, rep)
-    repByUnlockLevel[level] = (repByUnlockLevel[level] or 0) + rep
-    available = available + rep
-  end
-  for _, z in pairs(evaluate(factionId)) do
-    for _, row in ipairs(z.left) do
-      add(player.level, row.rep)
-    end
-    for _, row in ipairs(z.later) do
-      add(row.req, row.rep)
-    end
-  end
+  local byLevel, direct = directRepByUnlockLevel(factionId)
+  local shared = sharedRepByUnlockLevel(factionId, byLevel)
+  local outlook = { needed = standing.toExalted, current = standing.current, direct = direct, shared = shared, available = direct + shared }
   local levels = {}
-  for level in pairs(repByUnlockLevel) do
+  for level in pairs(byLevel) do
     levels[#levels + 1] = level
   end
   table.sort(levels)
   local cumulative = 0
   for _, level in ipairs(levels) do
-    cumulative = cumulative + repByUnlockLevel[level]
+    cumulative = cumulative + byLevel[level]
     if cumulative >= standing.toExalted then
-      return { needed = standing.toExalted, available = available, level = level, now = level <= player.level }
+      outlook.level = level
+      outlook.now = level <= player.level
+      return outlook
     end
   end
-  return { needed = standing.toExalted, available = available, short = standing.toExalted - available }
+  outlook.short = standing.toExalted - outlook.available
+  return outlook
 end
 
 function E.isHere(z)

@@ -8,8 +8,10 @@ ns.MinimapButton = MinimapButton
 
 local DEFAULT_ANGLE = 225
 local RIM_OFFSET = 10
+local FADE_SECONDS = 0.2
 
 local button
+local dragging = false
 
 local function settings()
   local accountDB = E.accountDB()
@@ -34,6 +36,28 @@ end
 local function followCursor()
   settings().angle = cursorAngle()
   placeAtAngle(settings().angle)
+end
+
+local function fadeTo(alpha)
+  local from = button:GetAlpha()
+  if alpha > from and UIFrameFadeIn then
+    UIFrameFadeIn(button, FADE_SECONDS, from, alpha)
+  elseif alpha < from and UIFrameFadeOut then
+    UIFrameFadeOut(button, FADE_SECONDS, from, alpha)
+  else
+    button:SetAlpha(alpha)
+  end
+end
+
+local function showWithMinimapControls()
+  fadeTo(1)
+end
+
+local function hideWithMinimapControls()
+  if dragging or Minimap:IsMouseOver() or button:IsMouseOver() then
+    return
+  end
+  fadeTo(0)
 end
 
 local function build()
@@ -66,17 +90,25 @@ local function build()
     end
   end)
   button:SetScript("OnDragStart", function(self)
+    dragging = true
     self:SetScript("OnUpdate", followCursor)
   end)
   button:SetScript("OnDragStop", function(self)
+    dragging = false
     self:SetScript("OnUpdate", nil)
+    hideWithMinimapControls()
   end)
   button:SetScript("OnEnter", function(self)
+    showWithMinimapControls()
     ns.UI.ShowLauncherTooltip(self, "ANCHOR_LEFT")
   end)
   button:SetScript("OnLeave", function()
     GameTooltip:Hide()
+    hideWithMinimapControls()
   end)
+  Minimap:HookScript("OnEnter", showWithMinimapControls)
+  Minimap:HookScript("OnLeave", hideWithMinimapControls)
+  button:SetAlpha(0)
   placeAtAngle(settings().angle or DEFAULT_ANGLE)
 end
 

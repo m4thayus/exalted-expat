@@ -60,6 +60,14 @@ return function(ns, run)
           return function()
             return 320
           end
+        elseif k == "GetFrameLevel" then
+          return function()
+            return 1
+          end
+        elseif k == "GetStringWidth" then
+          return function(self)
+            return #(rawget(self, "__text") or "") * 5
+          end
         elseif k == "GetPoint" then
           return function()
             return "CENTER", nil, "CENTER", 0, 0
@@ -212,7 +220,13 @@ return function(ns, run)
     print("  header: " .. tostring(f.Header.Faction.__text) .. " / " .. strip(f.Header.Standing.__text))
     local segments = {}
     for _, segment in ipairs(f.Header.Segments) do
-      segments[#segments + 1] = string.format("%s %s/%s", strip(segment.Label.__text), tostring(segment.__value), tostring(segment.__max))
+      segments[#segments + 1] = string.format(
+        "%s now %s, projected %s, of %s",
+        strip(segment.Label.__text),
+        tostring(segment.Current.__value),
+        tostring(segment.Projected.__value),
+        tostring(segment.Current.__max)
+      )
     end
     print("  ranks: " .. table.concat(segments, " | "))
     print("  caption: " .. tostring(f.Caption.__text))
