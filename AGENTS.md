@@ -126,10 +126,10 @@ comments, issue replies) before it's posted.
   same-side capital's quest rep), because leaving it out understates the outlook by
   thousands of rep.
 - Rep figures are a planning aid, not an exact count.
-- Open question: whether Forever reduces rep for out-leveled quests. Classic does (full up
-  to 5 levels over, then -20%/level to 10%). Player reports suggest Forever gives full rep.
-  `/expat penalty` and `/expat expiring` depend on the answer, so check before building
-  more on that rule.
+- Forever gives full rep for out-leveled quests. The owner turned in A Threat Within (level 1,
+  +50 Stormwind) far above level 10 and got the full 50, where Classic's rule would pay 5.
+  Classic's rule stays as an opt-in setting, off by default. `/expat expiring` depends on it,
+  so it only reports anything while the rule is on.
 
 ## Testing
 

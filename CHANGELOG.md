@@ -21,6 +21,9 @@ Each `## X.Y.Z` section becomes the notes of the GitHub release tagged `vX.Y.Z`.
 - New settings page under Options → AddOns (`/expat options`): tracked faction, coordinates,
   minimap button, and the out-level rep rule.
 - The `/expat` summary ends with the same outlook line.
+- Rep figures are listed values by default, because Forever gives full rep for out-leveled
+  quests. Classic's out-level rule is an opt-in (`/expat penalty on` or the settings page).
+  An earlier `/expat penalty off` choice is dropped, since off is the default.
 - Needs a full game restart after updating (new files and TOC lines), not just `/reload`.
 
 ## 0.3.0

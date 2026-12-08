@@ -97,18 +97,15 @@ prerequisites aren't done are still listed, with the missing prerequisite named.
 
 ## Out-leveled quests
 
-In Classic, a quest gives full reputation while you're at most 5 levels above it. Each level
-past that costs 20% of the listed value, down to a floor of 10% (so 6 over gives 80%, 9 over
-20%, 10 or more 10%). `next`, `expiring`, the per-quest lines in `/expat <zone>` and the
-"at your level" total in the summary all use this rule. The zone lines in the plain `/expat`
-summary are still listed values.
+Forever gives full reputation for quests you've out-leveled. A level 1 Stormwind quest, A
+Threat Within, paid its full 50 rep to a character far above level 10. So every rep figure
+is the quest's listed value.
 
-Nobody has documented Forever's exact behavior yet, and some Classic Era players reported the
-penalty starting earlier after patch 1.14. Treat the rule as an estimate. If a turn-in gives
-less than expected, `/expat penalty 3` (or whatever gap matches) adjusts it;
-`/expat penalty off` ignores the reduction entirely. The setting is account-wide, since the
-game's rule is the same for every character. The tracked faction and skip list stay per
-character.
+Classic used a different rule: full rep up to 5 levels over a quest, then 20% less per
+level, down to 10% of the listed value. `/expat penalty on`, or the settings page, applies
+that rule in case Forever adopts it. `/expat penalty <levels>` changes the gap, and
+`/expat penalty off` or `reset` goes back to listed rep. `/expat expiring` only reports
+anything while the rule is on. The setting is account-wide.
 
 ## Project layout
 
