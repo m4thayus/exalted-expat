@@ -89,6 +89,8 @@ character.
 | `tools/emulator_test.lua` | Offline smoke test that runs the slash commands against real QuestieDB data |
 | `tools/fixture_completed.txt` | Completed-quest IDs used by the offline test |
 | `tools/gen_blacklist.lua` | Regenerates `Blacklist.lua` from a Questie checkout |
+| `tools/test.sh` | Runs the offline tests against `tools/expected.txt` |
+| `Makefile` | `make check` (lint, format check, tests), `make format` |
 | `CHANGELOG.md` | One section per version; each becomes that release's notes |
 | `.github/workflows/release.yml` | Builds the release zip and publishes the GitHub release for a version tag |
 | `.github/labels.json` | Conventional Commits labels; `.github/workflows/labels.yml` syncs them to GitHub |
@@ -128,19 +130,25 @@ SHA) or branch to release. If the tag doesn't exist yet, the workflow creates it
 If Blizzard bumps Forever's interface number, update `## Interface` in the TOC. You can read
 the current one in game with `/run print((select(4,GetBuildInfo())))`.
 
-### Testing offline
+### Checks
+
+`make check` runs everything CI runs:
+
+- `make lint`: [luacheck](https://github.com/lunarmodules/luacheck) with `.luacheckrc`, which
+  lists every WoW and QuestieDB global the addon uses.
+- `make format-check`: [StyLua](https://github.com/JohnnyMorganz/StyLua) with `.stylua.toml`.
+  `make format` rewrites the files.
+- `make test`: `tools/test.sh` runs the offline tests and compares their output with
+  `tools/expected.txt`. After an intended output change, run `tools/test.sh --update` and
+  commit the new `expected.txt` with the change.
+
+The tests need Lua 5.1 (`brew install lua@5.1` on macOS, `apt install lua5.1` on Linux).
+`tools/test.sh` fetches the pinned QuestieDB commit into `.cache/questiedb` on first run.
 
 `tools/emulator_test.lua` loads QuestieDB (Forever, Source mode) in QuestieDB's own client
-emulator, stubs the few WoW APIs used here, and runs the commands for a Skyborne Hunter at
-level 13, then at 18, 22 and 60 to exercise `next` and `expiring`. `tools/fixture_completed.txt` marks the Teldrassil and Darnassus quests done.
-Run it from a QuestieDB checkout:
-
-```sh
-./tools/lua-binary/linux-x64/lua /path/to/ExaltedExpat/tools/emulator_test.lua \
-  /path/to/ExaltedExpat /path/to/ExaltedExpat/tools/fixture_completed.txt 13
-```
-
-The last argument is the character level to simulate.
+emulator, stubs the WoW APIs the addon uses, and runs the commands for a Skyborne Hunter at
+levels 13, 18, 22 and 60. `tools/fixture_completed.txt` marks the Teldrassil and Darnassus
+quests done.
 
 ## Data and licensing
 

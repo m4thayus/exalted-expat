@@ -34,3 +34,5 @@ SavedVariables/
 # Local environment
 .env
 .env.*
+
+.cache/

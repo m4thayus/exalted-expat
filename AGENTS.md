@@ -54,22 +54,16 @@ Notes for coding agents (and humans) changing this addon. User-facing docs are i
 
 ## Testing
 
-There's no build step. Before committing behavior changes:
+There's no build step. `make check` runs lint, the format check and the tests, and CI runs
+the same target on every PR.
 
-1. Clone QuestieDB (`git clone --depth 1 https://github.com/Questie/QuestieDB`) and run from its
-   root:
-
-   ```sh
-   ./tools/lua-binary/linux-x64/lua /path/to/ExaltedExpat/tools/emulator_test.lua \
-     /path/to/ExaltedExpat /path/to/ExaltedExpat/tools/fixture_completed.txt 13
-   ```
-
-   The emulator persona is `forever` (it was `camelot` in older QuestieDB).
+1. Run `make format` and `make check` before committing.
 2. Add `run(...)` lines to `tools/emulator_test.lua` for new commands, including edge cases
    (bad arguments, level 60, settings off).
-3. Diff the output of existing commands against the previous run; unrelated output should
-   not change.
-4. The test stubs `C_Map.GetAreaInfo`, `C_Reputation.GetFactionDataByID` and
+3. An intended output change means `tools/test.sh --update`. Read the diff of
+   `tools/expected.txt` first: unrelated lines must not change.
+4. A new client global goes in `.luacheckrc`, so luacheck still catches typos in the rest.
+5. The test stubs `C_Map.GetAreaInfo`, `C_Reputation.GetFactionDataByID` and
    `C_QuestLog.GetLogIndexForQuestID`, so anything relying on them still needs an in-game check.
 
 ## Installing a change
