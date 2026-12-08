@@ -47,6 +47,19 @@ return function(ns, run)
               rawset(self, "__onshow", f)
             end
           end
+        elseif k == "SetMinMaxValues" then
+          return function(self, low, high)
+            rawset(self, "__min", low)
+            rawset(self, "__max", high)
+          end
+        elseif k == "SetValue" then
+          return function(self, value)
+            rawset(self, "__value", value)
+          end
+        elseif k == "GetWidth" then
+          return function()
+            return 320
+          end
         elseif k == "GetPoint" then
           return function()
             return "CENTER", nil, "CENTER", 0, 0
@@ -118,6 +131,56 @@ return function(ns, run)
   GameTooltip.SetText = function(_, s)
     tooltip[#tooltip + 1] = s
   end
+  local settingNames = {}
+  Settings = {
+    VarType = { Boolean = "boolean", Number = "number" },
+    RegisterVerticalLayoutCategory = function(name)
+      return {
+        name = name,
+        GetID = function()
+          return name
+        end,
+      }
+    end,
+    RegisterProxySetting = function(_, variable, _, name, _, get, set)
+      settingNames[#settingNames + 1] = name
+      return { variable = variable, get = get, set = set }
+    end,
+    RegisterAddOnCategory = function() end,
+    CreateCheckbox = function() end,
+    CreateDropdown = function() end,
+    CreateSlider = function() end,
+    CreateSliderOptions = function()
+      return {}
+    end,
+    CreateControlTextContainer = function()
+      local data = {}
+      return {
+        Add = function(_, value, label)
+          data[#data + 1] = value .. "=" .. label
+        end,
+        GetData = function()
+          return data
+        end,
+      }
+    end,
+    OpenToCategory = function(id)
+      print("> ui: settings opened at " .. tostring(id))
+    end,
+  }
+  Minimap = stub "Minimap"
+  Minimap.GetCenter = function()
+    return 100, 100
+  end
+  Minimap.GetFrameLevel = function()
+    return 1
+  end
+  Minimap.GetEffectiveScale = function()
+    return 1
+  end
+  GetCursorPosition = function()
+    return 100, 200
+  end
   local menuTitles = {}
   MenuUtil = {
     CreateContextMenu = function(owner, gen)
@@ -134,6 +197,9 @@ return function(ns, run)
   }
 
   local UI = ns.UI
+  local function strip(text)
+    return (tostring(text or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
+  end
   local function rows()
     local f = _G.ExaltedExpatFrame
     return f.ScrollBox and f.ScrollBox.__rows or {}
@@ -143,15 +209,17 @@ return function(ns, run)
     local f = _G.ExaltedExpatFrame
     f.ScrollBox.__rows = nil
     UI.Refresh()
-    print("  header: " .. tostring(f.Header.Faction.__text) .. " / " .. tostring(f.Header.Bar.Text.__text))
+    print("  header: " .. tostring(f.Header.Faction.__text) .. " / " .. strip(f.Header.Standing.__text))
+    local segments = {}
+    for _, segment in ipairs(f.Header.Segments) do
+      segments[#segments + 1] = string.format("%s %s/%s", strip(segment.Label.__text), tostring(segment.__value), tostring(segment.__max))
+    end
+    print("  ranks: " .. table.concat(segments, " | "))
     print("  caption: " .. tostring(f.Caption.__text))
     for i, b in ipairs(rows()) do
       if i > 8 then
         print("  ... " .. (#rows() - 8) .. " more rows")
         break
-      end
-      local strip = function(s)
-        return (tostring(s or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
       end
       print(string.format("  [%s] %s | %s | %s", b.__data.kind, strip(b.Title.__text), strip(b.Value.__text), strip(b.Sub.__text)))
     end
@@ -225,4 +293,12 @@ return function(ns, run)
   end
   ExaltedExpat_OnAddonCompartmentClick()
   print("> ui: window shown after compartment click: " .. tostring(_G.ExaltedExpatFrame:IsShown()))
+
+  ns.E.changed "login"
+  print("> ui: settings registered: " .. table.concat(settingNames, "; "))
+  run "options"
+  print("> ui: minimap button built: " .. tostring(_G.ExaltedExpatMinimapButton ~= nil))
+  ns.MinimapButton.setShown(false)
+  print("> ui: minimap setting after hiding: " .. tostring(ns.MinimapButton.isShown()))
+  ns.MinimapButton.setShown(true)
 end

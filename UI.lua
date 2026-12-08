@@ -9,6 +9,7 @@ ns.UI = UI
 
 local FRAME_NAME = "ExaltedExpatFrame"
 local ICON = "Interface\\Icons\\INV_Misc_Map_01"
+UI.ICON = ICON
 local ROW_HEIGHT, HEADER_HEIGHT, NOTE_HEIGHT = 38, 26, 34
 
 local DIM = "|cff888888"
@@ -243,6 +244,20 @@ local function initRow(button, data)
   end
 end
 
+function UI.prospectusText(factionId)
+  local p = E.prospectus(factionId)
+  if not p then
+    return nil
+  elseif p.exalted then
+    return OK .. "Exalted." .. "|r"
+  elseif p.now then
+    return OK .. "On track:|r the quests you can do now cover the rest of the way to Exalted."
+  elseif p.level then
+    return string.format("%sOn track:|r Exalted around level %d if you do each quest as it unlocks.", OK, p.level)
+  end
+  return string.format("%sShort:|r every quest left adds +%s, %s short of Exalted. Cloth donations cover the rest.", WARN, fmtRep(p.available), fmtRep(p.short))
+end
+
 local function nextElements(factionId)
   local list = {}
   local ranked, other = E.nextZones(factionId)
@@ -250,6 +265,10 @@ local function nextElements(factionId)
     list[#list + 1] =
       { kind = "note", height = NOTE_HEIGHT, text = "Nothing in reach at level " .. E.player.level .. ". Type /expat to see what unlocks later." }
     return list
+  end
+  local outlook = UI.prospectusText(factionId)
+  if outlook then
+    list[#list + 1] = { kind = "note", height = NOTE_HEIGHT, text = outlook }
   end
   list[#list + 1] = { kind = "header", height = HEADER_HEIGHT, text = "Where to go next at level " .. E.player.level, value = DIM .. "rep at your level|r" }
   for i, e in ipairs(ranked) do
@@ -319,32 +338,38 @@ local function zoneElements(factionId)
   return list
 end
 
-local function updateHeader(factionId)
-  local h = window.Header
-  if not factionId then
-    h.Faction:SetText "No faction tracked"
-    h.Bar:Hide()
-    return
-  end
-  h.Faction:SetText(E.factionDisplayName(factionId))
-  local s = E.standing(factionId)
-  if not s then
-    h.Bar:Hide()
-    return
-  end
-  h.Bar:Show()
-  h.Bar:SetMinMaxValues(0, s.exalted)
-  h.Bar:SetValue(math.max(0, math.min(s.current, s.exalted)))
-  local color = FACTION_BAR_COLORS and s.reaction and FACTION_BAR_COLORS[s.reaction]
+local function fillRankSegment(segment, current, reachedReaction)
+  local rank = E.RANKS[segment.index]
+  segment:SetMinMaxValues(rank.min, rank.max)
+  segment:SetValue(math.max(rank.min, math.min(current, rank.max)))
+  local color = FACTION_BAR_COLORS and FACTION_BAR_COLORS[rank.reaction]
   if color then
-    h.Bar:SetStatusBarColor(color.r, color.g, color.b)
+    segment:SetStatusBarColor(color.r, color.g, color.b)
   else
-    h.Bar:SetStatusBarColor(0, 0.6, 0.1)
+    segment:SetStatusBarColor(0, 0.6, 0.1)
   end
-  if s.toExalted <= 0 then
-    h.Bar.Text:SetText(s.label .. " — done!")
+  local label = E.rankLabel(rank.reaction)
+  segment.Label:SetText(rank.reaction <= reachedReaction and label or (DIM .. label .. "|r"))
+end
+
+local function updateHeader(factionId)
+  local header = window.Header
+  local standing = factionId and E.standing(factionId)
+  header.Faction:SetText(factionId and E.factionDisplayName(factionId) or "No faction tracked")
+  for _, segment in ipairs(header.Segments) do
+    segment:SetShown(standing ~= nil)
+  end
+  if not standing then
+    header.Standing:SetText ""
+    return
+  end
+  for _, segment in ipairs(header.Segments) do
+    fillRankSegment(segment, standing.current, standing.reaction or 0)
+  end
+  if standing.toExalted <= 0 then
+    header.Standing:SetText(OK .. "Exalted|r")
   else
-    h.Bar.Text:SetText(string.format("%s — %s to Exalted", s.label, fmtRep(s.toExalted)))
+    header.Standing:SetText(string.format("%s, %s to Exalted", standing.label, fmtRep(standing.toExalted)))
   end
 end
 
@@ -455,6 +480,30 @@ local function closeOnEscape()
   tinsert(UISpecialFrames, FRAME_NAME)
 end
 
+local function buildRankSegment(header, index)
+  local segment = CreateFrame("StatusBar", nil, header)
+  segment:SetHeight(14)
+  segment:SetStatusBarTexture "Interface\\TargetingFrame\\UI-StatusBar"
+  local background = segment:CreateTexture(nil, "BACKGROUND")
+  background:SetAllPoints()
+  background:SetColorTexture(0, 0, 0, 0.5)
+  segment.Label = segment:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  segment.Label:SetPoint "CENTER"
+  segment.index = index
+  return segment
+end
+
+local function layOutRankSegments(header)
+  local gap = 3
+  local count = #header.Segments
+  local width = (header:GetWidth() - gap * (count - 1)) / count
+  for i, segment in ipairs(header.Segments) do
+    segment:ClearAllPoints()
+    segment:SetPoint("TOPLEFT", header.Faction, "BOTTOMLEFT", (i - 1) * (width + gap), -8)
+    segment:SetWidth(width)
+  end
+end
+
 local function buildStandingHeader()
   local header = CreateFrame("Frame", nil, window)
   header:SetPoint("TOPLEFT", 64, -30)
@@ -462,16 +511,15 @@ local function buildStandingHeader()
   header:SetHeight(44)
   header.Faction = header:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
   header.Faction:SetPoint("TOPLEFT", 0, -2)
-  header.Bar = CreateFrame("StatusBar", nil, header)
-  header.Bar:SetPoint("TOPLEFT", header.Faction, "BOTTOMLEFT", 0, -6)
-  header.Bar:SetPoint("RIGHT", header, "RIGHT", -4, 0)
-  header.Bar:SetHeight(14)
-  header.Bar:SetStatusBarTexture "Interface\\TargetingFrame\\UI-StatusBar"
-  local background = header.Bar:CreateTexture(nil, "BACKGROUND")
-  background:SetAllPoints()
-  background:SetColorTexture(0, 0, 0, 0.5)
-  header.Bar.Text = header.Bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  header.Bar.Text:SetPoint "CENTER"
+  header.Standing = header:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  header.Standing:SetPoint("TOPRIGHT", header, "TOPRIGHT", -4, -6)
+  header.Standing:SetJustifyH "RIGHT"
+  header.Segments = {}
+  for i in ipairs(E.RANKS) do
+    header.Segments[i] = buildRankSegment(header, i)
+  end
+  header:SetScript("OnSizeChanged", layOutRankSegments)
+  layOutRankSegments(header)
   window.Header = header
 end
 
@@ -631,12 +679,16 @@ E.onChange(function(reason)
   UI.Refresh()
 end)
 
-function ExaltedExpat_OnAddonCompartmentClick()
-  UI.Toggle()
+function ExaltedExpat_OnAddonCompartmentClick(_, mouseButton)
+  if mouseButton == "RightButton" and ns.Options then
+    ns.Options.Open()
+  else
+    UI.Toggle()
+  end
 end
 
-function ExaltedExpat_OnAddonCompartmentEnter(_, owner)
-  GameTooltip:SetOwner(owner or UIParent, "ANCHOR_LEFT")
+function UI.ShowLauncherTooltip(owner, anchor)
+  GameTooltip:SetOwner(owner or UIParent, anchor or "ANCHOR_LEFT")
   GameTooltip:SetText "Exalted Expat"
   local factionId = E.ready() and E.charDB() and E.charDB().faction
   if not factionId then
@@ -650,9 +702,17 @@ function ExaltedExpat_OnAddonCompartmentEnter(_, owner)
     if ranked[1] then
       GameTooltip:AddLine(string.format("Next: %s, +%s", ranked[1].z.name, fmtRep(ranked[1].now)), 1, 1, 1)
     end
+    local outlook = UI.prospectusText(factionId)
+    if outlook then
+      GameTooltip:AddLine(outlook, 1, 1, 1, true)
+    end
   end
-  GameTooltip:AddLine("Click to open or close the window.", 0.5, 0.5, 0.5)
+  GameTooltip:AddLine("Click to open or close the window. Right-click for settings.", 0.5, 0.5, 0.5, true)
   GameTooltip:Show()
+end
+
+function ExaltedExpat_OnAddonCompartmentEnter(_, owner)
+  UI.ShowLauncherTooltip(owner)
 end
 
 function ExaltedExpat_OnAddonCompartmentLeave()

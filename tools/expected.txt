@@ -46,6 +46,7 @@ Exalted Expat: Darnassus — Friendly, 36,740 to Exalted
   Area 1583: 1 at higher level (+100)
   Area 16667: 1 at higher level (+50)
   Now: 69 quests, +5,447 listed, +5,400.95 at your level. Later: 188, +13,543.5. Listed total 18,990.5 of 36,740 needed.
+  Short: every quest left adds +18,990.5, 17,749.5 short of Exalted. Cloth donations cover the rest.
   Zone figures are listed values; out-leveled quests give less. /expat next ranks zones, /expat <zone> for details.
 
 > /expat teldrassil all
@@ -445,6 +446,96 @@ Exalted Expat: full rep while you're up to 5 levels above a quest, then -20% per
 > /expat expiring
 Exalted Expat: you're at the level cap; rep from quests won't drop any further.
 
+> /expat 
+Exalted Expat: Darnassus — Friendly, 12,000 to Exalted
+  Class, profession and other: 4 left (+400)
+  Darnassus: 1 left (+150), 9 at higher level (+690)
+  Elwynn Forest: 1 left (+12.5)
+  Teldrassil: 4 at higher level (+260)
+  Dun Morogh: 1 left (+37)
+  Darkshore: 55 left (+4,535), 5 at higher level (+650)
+  Stormwind City: 1 left (+175), 9 at higher level (+637.5)
+  Loch Modan: 5 left (+112.5), 1 at higher level (+25)
+  Redridge Mountains: 1 left (+25), 3 at higher level (+87.5)
+  Ashenvale: 43 at higher level (+3,800)
+  The Barrens: 3 at higher level (+287.5)
+  Stonetalon Mountains: 6 at higher level (+475)
+  Blackfathom Deeps: 4 at higher level (+650)
+  Wetlands: 11 at higher level (+283.75)
+  Unsorted: 1 at higher level (+100)
+  Area 16732: 1 at higher level (+12.5)
+  Ironforge: 4 at higher level (+46)
+  Thousand Needles: 2 at higher level (+50)
+  Alterac Mountains: 1 at higher level (+18.75)
+  Area 16550: 3 at higher level (+87.5)
+  Desolace: 5 at higher level (+500)
+  Stranglethorn Vale: 2 at higher level (+50)
+  Area 722: 1 at higher level (+37.5)
+  Area 16591: 3 at higher level (+81.25)
+  Dustwallow Marsh: 4 at higher level (+75)
+  Tanaris: 4 at higher level (+243.75)
+  Feralas: 30 at higher level (+2,250)
+  Searing Gorge: 1 at higher level (+150)
+  Area 16554: 2 at higher level (+300)
+  Azshara: 11 at higher level (+710)
+  Area 16620: 4 at higher level (+143.75)
+  Area 1584: 1 at higher level (+150)
+  Burning Steppes: 2 at higher level (+175)
+  Felwood: 2 at higher level (+160)
+  Western Plaguelands: 1 at higher level (+100)
+  Winterspring: 1 at higher level (+75)
+  Area 616: 2 at higher level (+31.25)
+  Area 1583: 1 at higher level (+100)
+  Area 16667: 1 at higher level (+50)
+  Now: 69 quests, +5,447 listed, +5,400.95 at your level. Later: 188, +13,543.5. Listed total 18,990.5 of 12,000 needed.
+  On track: Exalted around level 26 if you do each quest as it unlocks.
+  Zone figures are listed values; out-leveled quests give less. /expat next ranks zones, /expat <zone> for details.
+
+> /expat 
+Exalted Expat: Darnassus — Friendly (done!)
+  Class, profession and other: 4 left (+400)
+  Darnassus: 1 left (+150), 9 at higher level (+690)
+  Elwynn Forest: 1 left (+12.5)
+  Teldrassil: 4 at higher level (+260)
+  Dun Morogh: 1 left (+37)
+  Darkshore: 55 left (+4,535), 5 at higher level (+650)
+  Stormwind City: 1 left (+175), 9 at higher level (+637.5)
+  Loch Modan: 5 left (+112.5), 1 at higher level (+25)
+  Redridge Mountains: 1 left (+25), 3 at higher level (+87.5)
+  Ashenvale: 43 at higher level (+3,800)
+  The Barrens: 3 at higher level (+287.5)
+  Stonetalon Mountains: 6 at higher level (+475)
+  Blackfathom Deeps: 4 at higher level (+650)
+  Wetlands: 11 at higher level (+283.75)
+  Unsorted: 1 at higher level (+100)
+  Area 16732: 1 at higher level (+12.5)
+  Ironforge: 4 at higher level (+46)
+  Thousand Needles: 2 at higher level (+50)
+  Alterac Mountains: 1 at higher level (+18.75)
+  Area 16550: 3 at higher level (+87.5)
+  Desolace: 5 at higher level (+500)
+  Stranglethorn Vale: 2 at higher level (+50)
+  Area 722: 1 at higher level (+37.5)
+  Area 16591: 3 at higher level (+81.25)
+  Dustwallow Marsh: 4 at higher level (+75)
+  Tanaris: 4 at higher level (+243.75)
+  Feralas: 30 at higher level (+2,250)
+  Searing Gorge: 1 at higher level (+150)
+  Area 16554: 2 at higher level (+300)
+  Azshara: 11 at higher level (+710)
+  Area 16620: 4 at higher level (+143.75)
+  Area 1584: 1 at higher level (+150)
+  Burning Steppes: 2 at higher level (+175)
+  Felwood: 2 at higher level (+160)
+  Western Plaguelands: 1 at higher level (+100)
+  Winterspring: 1 at higher level (+75)
+  Area 616: 2 at higher level (+31.25)
+  Area 1583: 1 at higher level (+100)
+  Area 16667: 1 at higher level (+50)
+  Now: 69 quests, +5,447 listed, +5,400.95 at your level. Later: 188, +13,543.5.
+  Exalted.
+  Zone figures are listed values; out-leveled quests give less. /expat next ranks zones, /expat <zone> for details.
+
 > /expat faction storm
 Exalted Expat: now tracking Stormwind.
 
@@ -454,8 +545,10 @@ Exalted Expat: tracking Stormwind.
 > /expat ui
 
 > ui: Next tab
-  header: Stormwind / Friendly — 36,740 to Exalted
+  header: Stormwind / Friendly, 36,740 to Exalted
+  ranks: Neutral 3000/3000 | Friendly 5260/9000 | Honored 9000/21000 | Revered 21000/42000
   caption: |cff888888Zones ranked by the rep you can collect there now|r
+  [note]  |  | Short: every quest left adds +32,500.25, 4,239.75 short of Exalted. Cloth donations cover the rest.
   [header] Where to go next at level 13 | rep at your level | 
   [zone] 1. Elwynn Forest | +3,091 | 62 quests, levels 1-12  ·  36 reduced
   [zone] 2. Area 40 | +1,595 | 22 quests, levels 9-18  ·  +475 within 2 levels
@@ -463,12 +556,12 @@ Exalted Expat: tracking Stormwind.
   [zone] 4. Redridge Mountains | +400 | 5 quests, levels 15-17  ·  +1,300 within 2 levels
   [zone] 5. Loch Modan | +112.5 | 5 quests, levels 10-20  ·  +25 within 2 levels
   [zone] 6. Area 1581 | +100 | 1 quest, level 18  ·  +400 within 2 levels
-  [zone] 7. Darkshore | +100 | 3 quests, levels 13-20  ·  +25 within 2 levels
-  ... 3 more rows
+  ... 4 more rows
   footer: Rep at your level: full up to 5 levels over a quest.  /expat help
 
 > ui: Zone tab (current zone)
-  header: Stormwind / Friendly — 36,740 to Exalted
+  header: Stormwind / Friendly, 36,740 to Exalted
+  ranks: Neutral 3000/3000 | Friendly 5260/9000 | Honored 9000/21000 | Revered 21000/42000
   caption: Elwynn Forest
   [header] 0 done, 62 left, 0 later | +4,425 | 
   [quest] [1] A Threat Within | +5 | Deputy Willem  48.2, 42.9
@@ -494,7 +587,8 @@ Exalted Expat: tracking Stormwind.
   menu: Print details to chat
 
 > ui: after clicking zone row 1 (Elwynn Forest)
-  header: Stormwind / Friendly — 36,740 to Exalted
+  header: Stormwind / Friendly, 36,740 to Exalted
+  ranks: Neutral 3000/3000 | Friendly 5260/9000 | Honored 9000/21000 | Revered 21000/42000
   caption: Elwynn Forest
   [header] 0 done, 62 left, 0 later | +4,425 | 
   [quest] [1] A Threat Within | +5 | Deputy Willem  48.2, 42.9
@@ -511,7 +605,8 @@ Exalted Expat: tracking Stormwind.
 Exalted Expat: skipping A Threat Within (783).
 
 > ui: Zone tab after skipping that quest
-  header: Stormwind / Friendly — 36,740 to Exalted
+  header: Stormwind / Friendly, 36,740 to Exalted
+  ranks: Neutral 3000/3000 | Friendly 5260/9000 | Honored 9000/21000 | Revered 21000/42000
   caption: Elwynn Forest
   [header] 0 done, 61 left, 0 later | +4,375 | 
   [quest] [2] Kobold Camp Cleanup | +10 | Needs A Threat Within
@@ -531,7 +626,8 @@ Exalted Expat: no longer skipping A Threat Within (783).
 Exalted Expat: hiding quest-giver coordinates.
 
 > ui: Zone tab with coords off
-  header: Stormwind / Friendly — 36,740 to Exalted
+  header: Stormwind / Friendly, 36,740 to Exalted
+  ranks: Neutral 3000/3000 | Friendly 5260/9000 | Honored 9000/21000 | Revered 21000/42000
   caption: Elwynn Forest
   [header] 0 done, 62 left, 0 later | +4,425 | 
   [quest] [1] A Threat Within | +5 | Deputy Willem
@@ -554,5 +650,12 @@ Exalted Expat: showing quest-giver coordinates.
   tip: Exalted Expat
   tip: Stormwind Friendly, 36,740 to Exalted
   tip: Next: Elwynn Forest, +3,091
-  tip: Click to open or close the window.
+  tip: |cffffaa33Short:|r every quest left adds +32,500.25, 4,239.75 short of Exalted. Cloth donations cover the rest.
+  tip: Click to open or close the window. Right-click for settings.
 > ui: window shown after compartment click: true
+> ui: settings registered: Tracked faction; Show quest-giver coordinates; Show minimap button; Reduce rep for out-leveled quests; Full rep up to this many levels over a quest
+> ui: settings opened at Exalted Expat
+> /expat options
+
+> ui: minimap button built: true
+> ui: minimap setting after hiding: false

@@ -16,3 +16,5 @@ Blacklist.lua
 ExaltedExpat.lua
 Chat.lua
 UI.lua
+Minimap.lua
+Options.lua

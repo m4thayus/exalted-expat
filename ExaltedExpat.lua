@@ -323,6 +323,15 @@ end
 function E.penaltyOff()
   return accountDB.penaltyOff == true
 end
+function E.setPenaltyOff(off)
+  accountDB.penaltyOff = off or nil
+  E.changed "penalty"
+end
+function E.setRepGap(levels)
+  accountDB.penaltyOff = nil
+  accountDB.fullRepGap = levels
+  E.changed "penalty"
+end
 local repGap = E.repGap
 
 function E.repMultiplier(questLevel, level)
@@ -422,6 +431,17 @@ function E.sortedZones(zones)
   return list
 end
 
+E.RANKS = {
+  { reaction = 4, min = 0, max = 3000 },
+  { reaction = 5, min = 3000, max = 9000 },
+  { reaction = 6, min = 9000, max = 21000 },
+  { reaction = 7, min = 21000, max = EXALTED_STANDING },
+}
+
+function E.rankLabel(reaction)
+  return _G["FACTION_STANDING_LABEL" .. reaction] or ("Rank " .. reaction)
+end
+
 function E.standing(factionId)
   if not (C_Reputation and C_Reputation.GetFactionDataByID) then
     return nil
@@ -431,12 +451,49 @@ function E.standing(factionId)
     return nil
   end
   return {
-    label = data.reaction and _G["FACTION_STANDING_LABEL" .. data.reaction] or "",
+    label = data.reaction and E.rankLabel(data.reaction) or "",
     reaction = data.reaction,
     current = data.currentStanding,
     toExalted = EXALTED_STANDING - data.currentStanding,
     exalted = EXALTED_STANDING,
   }
+end
+
+function E.prospectus(factionId)
+  local standing = E.standing(factionId)
+  if not standing then
+    return nil
+  end
+  if standing.toExalted <= 0 then
+    return { exalted = true }
+  end
+  local repByUnlockLevel = {}
+  local available = 0
+  local function add(level, rep)
+    repByUnlockLevel[level] = (repByUnlockLevel[level] or 0) + rep
+    available = available + rep
+  end
+  for _, z in pairs(evaluate(factionId)) do
+    for _, row in ipairs(z.left) do
+      add(player.level, row.rep)
+    end
+    for _, row in ipairs(z.later) do
+      add(row.req, row.rep)
+    end
+  end
+  local levels = {}
+  for level in pairs(repByUnlockLevel) do
+    levels[#levels + 1] = level
+  end
+  table.sort(levels)
+  local cumulative = 0
+  for _, level in ipairs(levels) do
+    cumulative = cumulative + repByUnlockLevel[level]
+    if cumulative >= standing.toExalted then
+      return { needed = standing.toExalted, available = available, level = level, now = level <= player.level }
+    end
+  end
+  return { needed = standing.toExalted, available = available, short = standing.toExalted - available }
 end
 
 function E.isHere(z)

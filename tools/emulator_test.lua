@@ -64,12 +64,17 @@ C_Map = {
     return areaNames[id]
   end,
 }
+local reputation = 5260
 C_Reputation = {
   GetFactionDataByID = function(id)
-    return { name = id == 69 and "Darnassus" or nil, currentStanding = 5260, reaction = 5 }
+    return { name = id == 69 and "Darnassus" or nil, currentStanding = reputation, reaction = 5 }
   end,
 }
+FACTION_STANDING_LABEL4 = "Neutral"
 FACTION_STANDING_LABEL5 = "Friendly"
+FACTION_STANDING_LABEL6 = "Honored"
+FACTION_STANDING_LABEL7 = "Revered"
+FACTION_STANDING_LABEL8 = "Exalted"
 UnitRace = function()
   return "Skyborne", "Skyborne", 95
 end
@@ -163,6 +168,11 @@ run "penalty reset"
 level = 60
 run "expiring"
 level = 13
+reputation = 30000
+run ""
+reputation = 42000
+run ""
+reputation = 5260
 run "faction storm"
 run "faction"
 

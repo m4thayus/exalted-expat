@@ -55,6 +55,26 @@ local function starterText(id, homeZone)
   return name
 end
 
+local function prospectusText(factionId)
+  local p = E.prospectus(factionId)
+  if not p then
+    return nil
+  elseif p.exalted then
+    return C.ok .. "Exalted." .. C.r
+  elseif p.now then
+    return C.ok .. "Quests you can do now cover the rest of the way to Exalted." .. C.r
+  elseif p.level then
+    return string.format("%sOn track:%s Exalted around level %d if you do each quest as it unlocks.", C.ok, C.r, p.level)
+  end
+  return string.format(
+    "%sShort:%s every quest left adds +%s, %s short of Exalted. Cloth donations cover the rest.",
+    C.warn,
+    C.r,
+    fmtRep(p.available),
+    fmtRep(p.short)
+  )
+end
+
 local function printSummary(factionId)
   local zones, t = E.evaluate(factionId)
   local standing, toExalted = standingLine(factionId)
@@ -87,6 +107,10 @@ local function printSummary(factionId)
     line = line .. string.format(" Listed total %s of %s needed.", fmtRep(t.leftRep + t.laterRep), fmtRep(toExalted))
   end
   out(line)
+  local outlook = prospectusText(factionId)
+  if outlook then
+    out("  " .. outlook)
+  end
   out(C.dim .. "  Zone figures are listed values; out-leveled quests give less. /expat next ranks zones, /expat <zone> for details." .. C.r)
 end
 
@@ -308,6 +332,7 @@ local function help()
   say "commands"
   out "  /expat — summary by zone for your tracked faction"
   out "  /expat ui — open or close the window"
+  out "  /expat options — open the settings page (Options > AddOns)"
   out "  /expat <zone> [all] — quests left in a zone (all: also hidden ones and why)"
   out "  /expat here — same, for the zone you're in"
   out "  /expat next [n] — zones ranked by the rep you can get there at your level"
@@ -334,7 +359,7 @@ local function handle(msg)
     return
   end
   E.refreshLevel()
-  local charDB, accountDB = E.charDB(), E.accountDB()
+  local charDB = E.charDB()
   local cmd, rest = (msg or ""):match "^%s*(%S*)%s*(.-)%s*$"
   cmd = cmd:lower()
 
@@ -346,6 +371,11 @@ local function handle(msg)
     else
       say "the window isn't available."
     end
+  elseif cmd == "options" or cmd == "settings" then
+    if ns.Options and ns.Options.Open() then
+      return
+    end
+    say "the settings page isn't available in this client."
   elseif cmd == "faction" then
     if rest == "" then
       if charDB.faction then
@@ -393,19 +423,16 @@ local function handle(msg)
   elseif cmd == "penalty" then
     local arg = rest:lower()
     if arg == "off" then
-      accountDB.penaltyOff = true
+      E.setPenaltyOff(true)
     elseif arg == "on" then
-      accountDB.penaltyOff = nil
+      E.setPenaltyOff(false)
     elseif arg == "reset" then
-      accountDB.penaltyOff, accountDB.fullRepGap = nil, nil
+      E.setRepGap(nil)
     elseif tonumber(arg) and tonumber(arg) >= 0 and tonumber(arg) <= 60 then
-      accountDB.penaltyOff, accountDB.fullRepGap = nil, math.floor(tonumber(arg))
+      E.setRepGap(math.floor(tonumber(arg)))
     elseif arg ~= "" then
       say "usage: /expat penalty <levels>, off, on or reset"
       return
-    end
-    if arg ~= "" then
-      E.changed "penalty"
     end
     printPenalty()
   elseif cmd == "next" and (rest == "" or tonumber(rest)) then
