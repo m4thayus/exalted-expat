@@ -1,10 +1,12 @@
 name: PR labels
 
 # Labels a pull request from its Conventional Commits title: "feat(ui): ..." gets "feat",
-# "fix!: ..." gets "fix" and "breaking". Re-runs when the title is edited. It only reads the
-# PR title through the API and never checks out PR code, so pull_request_target is safe here.
+# "fix!: ..." gets "fix" and "breaking". Re-runs when the title is edited or the branch is
+# pushed. Uses pull_request (GitHub restricts pull_request_target on public repos by default):
+# PRs from branches in this repo get a token that can label; PRs from forks get a read-only
+# token, so for those it only warns.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, reopened, synchronize]
 
 permissions:
@@ -39,6 +41,10 @@ jobs:
             [[ "$t" == "$type" ]] && want=yes
             [[ "$t" == breaking && -n "$bang" ]] && want=yes
             has=no; grep -qx "$t" <<<"$current" && has=yes
-            if [[ $want == yes && $has == no ]]; then gh pr edit "$PR" --add-label "$t"; fi
-            if [[ $want == no && $has == yes ]]; then gh pr edit "$PR" --remove-label "$t"; fi
+            if [[ $want == yes && $has == no ]]; then
+              gh pr edit "$PR" --add-label "$t" || echo "::warning::Couldn't add '$t' (read-only token on a fork PR?)"
+            fi
+            if [[ $want == no && $has == yes ]]; then
+              gh pr edit "$PR" --remove-label "$t" || echo "::warning::Couldn't remove '$t' (read-only token on a fork PR?)"
+            fi
           done
