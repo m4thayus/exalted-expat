@@ -1,7 +1,5 @@
 name: Release
 
-# Push a tag like v0.3.0 to publish a release. Or run it by hand from the Actions tab:
-# enter the tag and the commit (or branch) to release; the tag is created if it doesn't exist.
 on:
   push:
     tags: ["v*"]
@@ -54,17 +52,16 @@ jobs:
           cp ExaltedExpat.toc ExaltedExpat.lua Blacklist.lua LICENSE README.md dist/ExaltedExpat/
           (cd dist && zip -r "ExaltedExpat-$TAG.zip" ExaltedExpat)
 
-      - name: Release notes from the changelog
+      - name: Release notes from the tagged changelog, else from main's
         run: |
           version="${TAG#v}"
+          changelog_section() { awk -v v="$version" '$0 == "## " v {on=1; next} /^## / {on=0} on'; }
           if [ -f CHANGELOG.md ]; then
-            awk -v v="$version" '$0 == "## " v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+            changelog_section < CHANGELOG.md > notes.md
           fi
           if [ ! -s notes.md ]; then
-            # Tags older than CHANGELOG.md: read it from main.
             git fetch -q origin main
-            git show origin/main:CHANGELOG.md 2>/dev/null \
-              | awk -v v="$version" '$0 == "## " v {on=1; next} /^## / {on=0} on' > notes.md || true
+            git show origin/main:CHANGELOG.md 2>/dev/null | changelog_section > notes.md || true
           fi
           [ -s notes.md ] || echo "Exalted Expat $version" > notes.md
           printf '\n---\nInstall: unzip into `Interface/AddOns` so you get `Interface/AddOns/ExaltedExpat`. Requires QuestieDB (Forever build).\n' >> notes.md

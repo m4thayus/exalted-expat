@@ -1,7 +1,5 @@
-name: Labels
+name: Sync labels
 
-# Creates or updates the repo's labels from .github/labels.json. Labels not in the file are
-# left alone. Runs when the file changes on main, or by hand from the Actions tab.
 on:
   push:
     branches: [main]
