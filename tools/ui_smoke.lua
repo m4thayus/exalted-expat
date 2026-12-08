@@ -1,18 +1,15 @@
--- UI smoke test: replaces the Blizzard frame API with permissive stand-ins so UI.lua's
--- logic (building the window, both tabs, every row kind, tooltips, menus) runs offline.
--- It can't check layout or looks, only that nothing errors and rows get sensible text.
--- Called from emulator_test.lua after the chat tests: dofile(path)(ns, run)
 return function(ns, run)
   local texts, tooltip = {}, {}
 
-  -- A stand-in object: every method exists and does nothing, SetText/AddLine are recorded,
-  -- and missing fields are created on demand as more stand-ins.
+  local function isDataField(key)
+    return type(key) ~= "string" or key:match "^[%l_]"
+  end
+
   local function stub(name)
     local o = { __name = name }
     return setmetatable(o, {
       __index = function(t, k)
-        -- Plain data fields (lowercase, like `built` or `data`) start out nil, as on a real frame.
-        if type(k) ~= "string" or k:match "^[%l_]" then
+        if isDataField(k) then
           return nil
         end
         if k == "SetText" or k == "SetFormattedText" then
@@ -158,8 +155,18 @@ return function(ns, run)
       end
       print(string.format("  [%s] %s | %s | %s", b.__data.kind, strip(b.Title.__text), strip(b.Value.__text), strip(b.Sub.__text)))
     end
-    print("  footer: " .. tostring(f.Footer.__text))
+    print("  footer: " .. tostring(f.RepRule.__text))
     print()
+  end
+
+  local function rowScripts(row)
+    local scripts = {}
+    row.SetScript = function(_, event, handler)
+      scripts[event] = handler
+    end
+    row.built = nil
+    views[#views].init(row, row.__data)
+    return scripts
   end
 
   run "ui"
@@ -167,7 +174,6 @@ return function(ns, run)
   UI.SelectTab(2)
   dump "Zone tab (current zone)"
 
-  -- Hover and right-click the first quest row, then click the first zone row on Next.
   print "> ui: tooltip and menu for first quest row"
   local first
   for _, b in ipairs(rows()) do
@@ -177,14 +183,7 @@ return function(ns, run)
     end
   end
   if first then
-    -- initRow set these scripts; the stub recorded nothing, so reach them via the UI's own
-    -- handlers by re-initializing with a capturing SetScript.
-    local scripts = {}
-    first.SetScript = function(_, ev, f)
-      scripts[ev] = f
-    end
-    first.built = nil
-    views[#views].init(first, first.__data)
+    local scripts = rowScripts(first)
     scripts.OnEnter(first)
     scripts.OnClick(first, "RightButton")
     for _, l in ipairs(tooltip) do
@@ -205,12 +204,7 @@ return function(ns, run)
     end
   end
   if zoneRow then
-    local scripts = {}
-    zoneRow.SetScript = function(_, ev, f)
-      scripts[ev] = f
-    end
-    zoneRow.built = nil
-    views[#views].init(zoneRow, zoneRow.__data)
+    local scripts = rowScripts(zoneRow)
     scripts.OnClick(zoneRow, "LeftButton")
     dump("after clicking zone row 1 (" .. zoneRow.__data.entry.z.name .. ")")
   end

@@ -1,8 +1,5 @@
--- Offline smoke test: loads QuestieDB (Forever, Source mode) in QuestieDB's own emulator,
--- stubs the handful of WoW APIs Exalted Expat uses, and runs the slash commands.
--- Run from the QuestieDB repo root:
---   lua <path>/emulator_test.lua <path-to-ExaltedExpat> <completed-ids-file> [level]
 local addonDir, completedFile, level = arg[1], arg[2], tonumber(arg[3] or 13)
+assert(addonDir and completedFile, "usage (from a QuestieDB checkout): lua emulator_test.lua <addon-dir> <completed-ids-file> [level]")
 local client = dofile "emulator/client.lua"
 local emulator = dofile "emulator/metadata.lua"
 local config = dofile "src/config.lua"
@@ -101,16 +98,19 @@ if not loadstring then
 end
 
 local ns = {}
--- Load the addon's files in TOC order.
-for line in io.lines(addonDir .. "/ExaltedExpat.toc") do
-  local file = line:match "^%s*([^#%s][^%s]*%.lua)%s*$"
-  if file then
-    assert(loadfile(addonDir .. "/" .. file))("ExaltedExpat", ns)
+local function loadAddonFilesInTocOrder()
+  for line in io.lines(addonDir .. "/ExaltedExpat.toc") do
+    local file = line:match "^%s*([^#%s][^%s]*%.lua)%s*$"
+    if file then
+      assert(loadfile(addonDir .. "/" .. file))("ExaltedExpat", ns)
+    end
   end
 end
-ExaltedExpatCharDB = { fullRepGap = 4 } -- 0.2.0 per-character setting, should move to the account
+loadAddonFilesInTocOrder()
+local characterPenaltySetting = { fullRepGap = 4 }
+ExaltedExpatCharDB = characterPenaltySetting
 handlers[1](nil, "ADDON_LOADED", "ExaltedExpat")
-assert(ExaltedExpatDB.fullRepGap == 4 and ExaltedExpatCharDB.fullRepGap == nil, "penalty setting not migrated")
+assert(ExaltedExpatDB.fullRepGap == 4 and ExaltedExpatCharDB.fullRepGap == nil, "a per-character penalty setting must move to the account")
 ExaltedExpatDB.fullRepGap = nil
 handlers[1](nil, "PLAYER_LOGIN")
 
@@ -166,5 +166,4 @@ level = 13
 run "faction storm"
 run "faction"
 
--- The window, with stand-in frames (layout is only checkable in game).
 dofile(addonDir .. "/tools/ui_smoke.lua")(ns, run)

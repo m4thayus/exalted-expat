@@ -1,11 +1,9 @@
--- Regenerates Blacklist.lua from a Questie checkout and a QuestieDB Forever export.
--- Usage (QuestieDB repo root, after `lua tools/export-forever.lua --include-authored`):
---   lua <path>/gen_blacklist.lua <questie-checkout> <questiedb-checkout> > Blacklist.lua
--- Evaluates QuestieQuestBlacklist the way Questie does on Forever (Expansions.Current = Era,
--- no phase branch), keeps entries that are exactly `true`, and only for quests that reward
--- a capital-city reputation faction.
 local questieDir, qdbDir = arg[1], arg[2]
-assert(questieDir and qdbDir, "usage: gen_blacklist.lua <questie> <questiedb>")
+assert(
+  questieDir and qdbDir,
+  "usage (from a QuestieDB checkout, after `lua tools/export-forever.lua --include-authored`): "
+    .. "lua gen_blacklist.lua <questie-checkout> <questiedb-checkout> > Blacklist.lua"
+)
 local mods = {}
 QuestieLoader = {
   CreateModule = function(_, n)
@@ -26,13 +24,13 @@ dofile(questieDir .. "/Database/Corrections/QuestieQuestBlacklist.lua")
 local blacklist = mods.QuestieQuestBlacklist:Load()
 local quests = dofile(qdbDir .. "/src/corrections/Forever/combined/foreverQuestDB.lua")
 
-local capital = { [47] = 1, [54] = 1, [69] = 1, [72] = 1, [68] = 1, [76] = 1, [81] = 1, [530] = 1 }
+local capitalCityFactionIds = { [47] = 1, [54] = 1, [69] = 1, [72] = 1, [68] = 1, [76] = 1, [81] = 1, [530] = 1 }
 local ids = {}
 for id, flag in pairs(blacklist) do
   local q = quests[id]
   if flag == true and q then
     for _, pair in ipairs(q[26] or {}) do
-      if capital[pair[1]] and pair[2] > 0 then
+      if capitalCityFactionIds[pair[1]] and pair[2] > 0 then
         ids[#ids + 1] = id
         break
       end

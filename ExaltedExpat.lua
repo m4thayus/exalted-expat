@@ -1,19 +1,17 @@
--- Exalted Expat: which reputation quests are left for one faction, for this character.
--- Quest data comes from QuestieDB at runtime; see README.md.
 -- SPDX-License-Identifier: GPL-3.0-or-later
---
--- This file is the core: saved variables, QuestieDB access and the model functions that
--- answer "what's left, where, and how much". They return plain tables; Chat.lua and UI.lua
--- turn those into chat lines and the window. Nothing here prints except boot errors.
 
 local ADDON, ns = ...
 local E = {}
 ns.E = E
 
 local REQUIRED_CONTRACT = 4 -- raceMaskById, factionIDs (3) and classKeys (4)
-local EXALTED = 42000 -- cumulative standing at Exalted (Neutral 0 = start)
+local EXALTED_STANDING = 42000
+local OTHER_ZONE = -1
+local UNSORTED_ZONE = 0
+local MAX_ZONE_NESTING = 5
+local QUEST_FLAG_DELAY_SECONDS = 0.5
 E.MAX_LEVEL = 60
-E.SOON_LEVELS = 2 -- "later" quests this close to your level count toward a zone as "soon"
+E.SOON_WITHIN_LEVELS = 2
 
 function E.fmtRep(n)
   local s = string.format("%.2f", n):gsub("0+$", ""):gsub("%.$", "")
@@ -27,39 +25,33 @@ function E.normalize(s)
 end
 local normalize = E.normalize
 
--- Masks can exceed 32 bits (Skyborne uses bits 32/33), so no bit library here.
 local function hasBit(mask, bitValue)
   return math.floor(mask / bitValue) % 2 == 1
 end
 
-------------------------------------------------------------------------------------------
--- State
-
-local Q, Lib -- QuestDB, LibQuestieDB
-local player = {} -- raceMask, classMask, level
-local factionNameById = {} -- [69] = "Darnassus"
-local factionIdByKey = {} -- normalized enum key -> id
-local parentZone = {} -- subzone AreaID -> parent AreaID
-local indexCache = {} -- factionId -> { {id=, rep=}, ... }
-local db -- per-character saved variables (faction, skip list, window)
-local gdb -- account-wide saved variables (out-level rule, coords)
+local quests, questie
+local player = {}
+local factionNameById = {}
+local factionIdByEnumKey = {}
+local parentZoneById = {}
+local questsByFaction = {}
+local charDB
+local accountDB
 E.player = player
 
 function E.ready()
-  return Q ~= nil
+  return quests ~= nil
 end
-function E.Q()
-  return Q
+function E.quests()
+  return quests
 end
-function E.db()
-  return db
+function E.charDB()
+  return charDB
 end
-function E.gdb()
-  return gdb
+function E.accountDB()
+  return accountDB
 end
 
--- Listeners are told when anything shown might have changed (quest turned in, level up,
--- skip list or setting changed). The window uses this to refresh.
 local listeners = {}
 function E.onChange(fn)
   listeners[#listeners + 1] = fn
@@ -82,15 +74,15 @@ local function inLog(id)
 end
 
 function E.questName(id)
-  return Q.name(id) or ("quest " .. id)
+  return quests.name(id) or ("quest " .. id)
 end
 local questName = E.questName
 
 function E.zoneName(areaId)
-  if areaId < 0 then
+  if areaId == OTHER_ZONE then
     return "Class, profession and other"
   end
-  if areaId == 0 then
+  if areaId == UNSORTED_ZONE then
     return "Unsorted"
   end
   local info = C_Map.GetAreaInfo and C_Map.GetAreaInfo(areaId)
@@ -103,26 +95,23 @@ local zoneName = E.zoneName
 
 function E.rollUp(areaId)
   if areaId < 0 then
-    return -1
-  end -- one bucket for class, profession and other QuestSort categories
-  local seen = 0
-  while parentZone[areaId] and parentZone[areaId] ~= areaId and seen < 5 do
-    areaId = parentZone[areaId]
-    seen = seen + 1
+    return OTHER_ZONE
+  end
+  local depth = 0
+  while parentZoneById[areaId] and parentZoneById[areaId] ~= areaId and depth < MAX_ZONE_NESTING do
+    areaId = parentZoneById[areaId]
+    depth = depth + 1
   end
   return areaId
 end
 local rollUp = E.rollUp
 
 function E.questZone(id)
-  return rollUp(Q.zoneOrSort(id))
+  return rollUp(quests.zoneOrSort(id))
 end
 
-------------------------------------------------------------------------------------------
--- Setup
-
 local function loadZoneParents()
-  local zdb = Lib.Support and Lib.Support.Get and Lib.Support.Get "ZoneDB"
+  local zdb = questie.Support and questie.Support.Get and questie.Support.Get "ZoneDB"
   local private = zdb and zdb.private
   if not private then
     return
@@ -135,7 +124,7 @@ local function loadZoneParents()
     end
     if type(value) == "table" then
       for child, parent in pairs(value) do
-        parentZone[child] = parent
+        parentZoneById[child] = parent
       end
     end
   end
@@ -148,8 +137,8 @@ local function prettyFaction(key)
 end
 
 local function loadFactions()
-  for key, id in pairs(Lib.Enum.factionIDs) do
-    factionIdByKey[normalize(key)] = id
+  for key, id in pairs(questie.Enum.factionIDs) do
+    factionIdByEnumKey[normalize(key)] = id
     factionNameById[id] = factionNameById[id] or prettyFaction(key)
   end
 end
@@ -167,8 +156,8 @@ end
 local function loadPlayer()
   local _, _, raceId = UnitRace "player"
   local _, classFile, classId = UnitClass "player"
-  player.raceMask = Lib.Enum.raceMaskById[raceId]
-  player.classMask = Lib.Enum.classKeys[classFile] or (classId and 2 ^ (classId - 1))
+  player.raceMask = questie.Enum.raceMaskById[raceId]
+  player.classMask = questie.Enum.classKeys[classFile] or (classId and 2 ^ (classId - 1))
   player.level = UnitLevel "player"
   player.raceId = raceId
 end
@@ -177,8 +166,6 @@ function E.refreshLevel()
   player.level = UnitLevel "player"
 end
 
--- Returns id, or nil plus "ambiguous". Prefix match; the shortest name wins
--- ("storm" -> Stormwind, not Stormpike Guard).
 function E.resolveFaction(text)
   local key = normalize(text)
   if key == "" then
@@ -187,11 +174,11 @@ function E.resolveFaction(text)
   if tonumber(key) then
     return tonumber(key)
   end
-  if factionIdByKey[key] then
-    return factionIdByKey[key]
+  if factionIdByEnumKey[key] then
+    return factionIdByEnumKey[key]
   end
   local found, foundLen, tie
-  for k, id in pairs(factionIdByKey) do
+  for k, id in pairs(factionIdByEnumKey) do
     if k:find(key, 1, true) == 1 then
       if not foundLen or #k < foundLen then
         found, foundLen, tie = id, #k, false
@@ -206,41 +193,35 @@ function E.resolveFaction(text)
   return found
 end
 
-------------------------------------------------------------------------------------------
--- Settings and lists the user changes
-
 function E.setFaction(id)
-  db.faction = id
+  charDB.faction = id
   E.changed "faction"
 end
 
 function E.setSkip(id, skip)
-  db.skip[id] = skip or nil
+  charDB.skip[id] = skip or nil
   E.changed "skip"
 end
 
 function E.showCoords()
-  return gdb.coords ~= false
-end -- on unless turned off
+  return accountDB.coords ~= false
+end
 function E.setCoords(on)
   if on then
-    gdb.coords = nil
+    accountDB.coords = nil
   else
-    gdb.coords = false
+    accountDB.coords = false
   end
   E.changed "coords"
 end
 
-------------------------------------------------------------------------------------------
--- Data
-
 local function factionIndex(factionId)
-  if indexCache[factionId] then
-    return indexCache[factionId]
+  if questsByFaction[factionId] then
+    return questsByFaction[factionId]
   end
   local list = {}
-  for _, id in ipairs(Q.GetAllIds()) do
-    local rewards = Q.reputationReward(id)
+  for _, id in ipairs(quests.GetAllIds()) do
+    local rewards = quests.reputationReward(id)
     if rewards then
       for _, pair in ipairs(rewards) do
         if pair[1] == factionId and pair[2] > 0 then
@@ -250,7 +231,7 @@ local function factionIndex(factionId)
       end
     end
   end
-  indexCache[factionId] = list
+  questsByFaction[factionId] = list
   return list
 end
 
@@ -266,45 +247,42 @@ local function anyDone(ids)
   return nil
 end
 
--- Returns status, detail.
--- status: done | skipped | ineligible | later | blocked | inlog | available
--- detail: a reason string, or for "blocked" the list of missing prerequisite IDs.
 function E.classify(id)
   if isDone(id) then
     return "done"
   end
-  if db.skip[id] then
+  if charDB.skip[id] then
     return "skipped"
   end
   if ns.blacklist[id] then
     return "ineligible", "not in the game (Questie blacklist)"
   end
-  if Q.specialFlags(id) % 2 == 1 then
+  if quests.specialFlags(id) % 2 == 1 then
     return "ineligible", "repeatable"
   end
 
-  local races = Q.requiredRaces(id)
+  local races = quests.requiredRaces(id)
   if races ~= 0 and player.raceMask and not hasBit(races, player.raceMask) then
     return "ineligible", "race"
   end
-  local classes = Q.requiredClasses(id)
+  local classes = quests.requiredClasses(id)
   if classes ~= 0 and player.classMask and not hasBit(classes, player.classMask) then
     return "ineligible", "class"
   end
 
-  local exclusive = anyDone(Q.exclusiveTo(id))
+  local exclusive = anyDone(quests.exclusiveTo(id))
   if exclusive then
     return "ineligible", "exclusive with " .. questName(exclusive) .. " (done)"
   end
-  local target = Q.breadcrumbForQuestId(id)
+  local target = quests.breadcrumbForQuestId(id)
   if target ~= 0 and isDone(target) then
     return "ineligible", "breadcrumb; " .. questName(target) .. " done"
   end
-  local untilDone = Q.availableUntilCompleted(id)
+  local untilDone = quests.availableUntilCompleted(id)
   if untilDone ~= 0 and isDone(untilDone) then
     return "ineligible", "closed by " .. questName(untilDone)
   end
-  local maxLevel = Q.requiredMaxLevel(id)
+  local maxLevel = quests.requiredMaxLevel(id)
   if maxLevel ~= 0 and player.level > maxLevel then
     return "ineligible", "missed: max level " .. maxLevel
   end
@@ -313,18 +291,18 @@ function E.classify(id)
     return "inlog"
   end
 
-  local reqLevel = Q.requiredLevel(id)
+  local reqLevel = quests.requiredLevel(id)
   if reqLevel > player.level then
     return "later", "level " .. reqLevel
   end
 
   local missing = {}
-  for _, pre in ipairs(Q.preQuestGroup(id) or {}) do
+  for _, pre in ipairs(quests.preQuestGroup(id) or {}) do
     if not isDone(pre) then
       missing[#missing + 1] = pre
     end
   end
-  local single = Q.preQuestSingle(id)
+  local single = quests.preQuestSingle(id)
   if single and not anyDone(single) then
     missing[#missing + 1] = single[1]
   end
@@ -335,48 +313,41 @@ function E.classify(id)
 end
 local classify = E.classify
 
-------------------------------------------------------------------------------------------
--- Out-leveled reputation
---
--- Classic rule: full rep while you're at most FULL_REP_GAP levels above the quest; each
--- level past that costs 20% of the listed value, down to a floor of 10%. Forever's exact
--- behavior is unconfirmed, so the gap is an account-wide setting (/expat penalty).
-
 local FULL_REP_GAP = 5
+local REP_LOSS_PER_LEVEL = 0.2
+local MIN_REP_SHARE = 0.1
 
 function E.repGap()
-  return gdb.fullRepGap or FULL_REP_GAP
+  return accountDB.fullRepGap or FULL_REP_GAP
 end
 function E.penaltyOff()
-  return gdb.penaltyOff == true
+  return accountDB.penaltyOff == true
 end
 local repGap = E.repGap
 
 function E.repMultiplier(questLevel, level)
-  if not questLevel or questLevel <= 0 or gdb.penaltyOff then
+  if not questLevel or questLevel <= 0 or accountDB.penaltyOff then
     return 1
   end
   local over = level - questLevel - repGap()
   if over <= 0 then
     return 1
   end
-  return math.max(0.1, 1 - 0.2 * over)
+  return math.max(MIN_REP_SHARE, 1 - REP_LOSS_PER_LEVEL * over)
 end
 local repMultiplier = E.repMultiplier
 
--- Last character level that still earns full rep for a quest of this level.
 function E.lastFullLevel(questLevel)
   return questLevel + repGap()
 end
 local lastFullLevel = E.lastFullLevel
 
--- A blocked quest whose missing prerequisite is above your level can't be done yet either.
 function E.blockedByLevel(row)
   if row.status ~= "blocked" then
     return false
   end
   for _, pre in ipairs(row.detail) do
-    if Q.requiredLevel(pre) > player.level then
+    if quests.requiredLevel(pre) > player.level then
       return true
     end
   end
@@ -384,21 +355,25 @@ function E.blockedByLevel(row)
 end
 local blockedByLevel = E.blockedByLevel
 
--- zones[areaId] = { id, name, left = {row}, later = {row}, ineligible = {row}, done,
---                   leftRep, laterRep, minLevel }
--- row = { id, rep, status, detail, level, req, zone, mult (left rows only) }
 function E.evaluate(factionId)
   local zones, totals = {}, { left = 0, leftRep = 0, leftEff = 0, later = 0, laterRep = 0, done = 0, ineligible = 0 }
   for _, entry in ipairs(factionIndex(factionId)) do
     local status, detail = classify(entry.id)
-    local zoneId = rollUp(Q.zoneOrSort(entry.id))
+    local zoneId = rollUp(quests.zoneOrSort(entry.id))
     local z = zones[zoneId]
     if not z then
       z = { id = zoneId, name = zoneName(zoneId), left = {}, later = {}, done = 0, ineligible = {}, leftRep = 0, laterRep = 0, minLevel = 999 }
       zones[zoneId] = z
     end
-    local row =
-      { id = entry.id, rep = entry.rep, status = status, detail = detail, level = Q.questLevel(entry.id), req = Q.requiredLevel(entry.id), zone = zoneId }
+    local row = {
+      id = entry.id,
+      rep = entry.rep,
+      status = status,
+      detail = detail,
+      level = quests.questLevel(entry.id),
+      req = quests.requiredLevel(entry.id),
+      zone = zoneId,
+    }
     if status == "done" then
       z.done = z.done + 1
       totals.done = totals.done + 1
@@ -447,7 +422,6 @@ function E.sortedZones(zones)
   return list
 end
 
--- { label, reaction, current, toExalted } or nil when the client can't tell us.
 function E.standing(factionId)
   if not (C_Reputation and C_Reputation.GetFactionDataByID) then
     return nil
@@ -460,8 +434,8 @@ function E.standing(factionId)
     label = data.reaction and _G["FACTION_STANDING_LABEL" .. data.reaction] or "",
     reaction = data.reaction,
     current = data.currentStanding,
-    toExalted = EXALTED - data.currentStanding,
-    exalted = EXALTED,
+    toExalted = EXALTED_STANDING - data.currentStanding,
+    exalted = EXALTED_STANDING,
   }
 end
 
@@ -470,7 +444,6 @@ function E.isHere(z)
 end
 local isHere = E.isHere
 
--- Zones whose name contains `query`, sorted by name.
 function E.zoneMatches(factionId, query)
   local zones = evaluate(factionId)
   local wanted = normalize(query)
@@ -486,9 +459,6 @@ function E.zoneMatches(factionId, query)
   return matches
 end
 
--- Where the quest's rep is pooled at your level.
--- Returns ranked (sorted best first) and `other` (the class/profession bucket, or nil).
--- entry = { z, now, n, soon, soonN, reduced, lo, hi }
 function E.nextZones(factionId)
   local zones = evaluate(factionId)
   local ranked, other = {}, nil
@@ -515,7 +485,7 @@ function E.nextZones(factionId)
       end
     end
     for _, row in ipairs(z.later) do
-      if row.req <= player.level + E.SOON_LEVELS then
+      if row.req <= player.level + E.SOON_WITHIN_LEVELS then
         e.soon = e.soon + row.rep
         e.soonN = e.soonN + 1
       end
@@ -540,9 +510,6 @@ function E.nextZones(factionId)
   return ranked, other
 end
 
--- Zones whose quests lose rep within `window` levels.
--- Returns { future, list (sorted by rep lost, excludes current zone), here (current zone or nil) }.
--- entry = { z, n, now, after, already, firstDrop, lost }
 function E.expiring(factionId, window)
   local zones = evaluate(factionId)
   local future = math.min(player.level + window, E.MAX_LEVEL)
@@ -584,15 +551,10 @@ function E.expiring(factionId, window)
   return { future = future, list = list, here = hereEntry }
 end
 
-------------------------------------------------------------------------------------------
--- Quest givers
-
 local function fmtCoord(n)
   return (string.format("%.1f", n):gsub("%.0$", ""))
 end
 
--- From a QuestieDB spawn list ({[areaId] = {{x, y}, ...}}): the entity's main zone and its
--- first point. Returns { x, y, text = "40.3, 59.7", zone = name-if-not-homeZone, spots } or nil.
 local function spawnInfo(spawns, mainZone, homeZone)
   if type(spawns) ~= "table" then
     return nil
@@ -621,7 +583,6 @@ local function spawnInfo(spawns, mainZone, homeZone)
   }
 end
 
--- "(Ashenvale 26.2, 38.7; 3 spots)" style text without the parentheses.
 function E.coordsText(c)
   local text = c.text
   if c.spots > 1 then
@@ -633,10 +594,8 @@ function E.coordsText(c)
   return text
 end
 
--- { name, kind = "npc" | "object" | "item" | nil, coords = spawnInfo or nil }.
--- coords is filled regardless of the coords setting; callers decide whether to show it.
 function E.starter(id, homeZone)
-  local s = Q.startedBy(id)
+  local s = quests.startedBy(id)
   if s[1] and s[1][1] then
     local npc = s[1][1]
     return {
@@ -657,74 +616,84 @@ function E.starter(id, homeZone)
   return { name = "unknown starter" }
 end
 
--- Everything about one quest, for /expat quest and tooltips.
 function E.questInfo(id)
-  if not Q.Exists(id) then
+  if not quests.Exists(id) then
     return nil
   end
   local status, detail = classify(id)
   local reps = {}
-  for _, pair in ipairs(Q.reputationReward(id) or {}) do
+  for _, pair in ipairs(quests.reputationReward(id) or {}) do
     reps[#reps + 1] = { faction = pair[1], amount = pair[2] }
   end
-  local zone = rollUp(Q.zoneOrSort(id))
+  local zone = rollUp(quests.zoneOrSort(id))
   return {
     id = id,
     name = questName(id),
     status = status,
     detail = detail,
-    level = Q.questLevel(id),
-    req = Q.requiredLevel(id),
+    level = quests.questLevel(id),
+    req = quests.requiredLevel(id),
     zone = zone,
     zoneName = zoneName(zone),
     starter = E.starter(id, zone),
     reps = reps,
-    skill = Q.requiredSkill(id),
-    minRep = Q.requiredMinRep(id),
+    skill = quests.requiredSkill(id),
+    minRep = quests.requiredMinRep(id),
   }
 end
-
-------------------------------------------------------------------------------------------
--- Boot
 
 local function say(msg)
   DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffExalted Expat:|r " .. msg)
 end
 
-local frame = CreateFrame "Frame"
-frame:RegisterEvent "ADDON_LOADED"
-frame:RegisterEvent "PLAYER_LOGIN"
-frame:RegisterEvent "PLAYER_LEVEL_UP"
-frame:RegisterEvent "QUEST_TURNED_IN"
-frame:RegisterEvent "QUEST_ACCEPTED"
-frame:RegisterEvent "QUEST_REMOVED"
-frame:RegisterEvent "ZONE_CHANGED_NEW_AREA"
-frame:SetScript("OnEvent", function(_, event, arg1)
+local function movePenaltySettingFromCharacterToAccount()
+  if charDB.fullRepGap == nil and charDB.penaltyOff == nil then
+    return
+  end
+  if accountDB.fullRepGap == nil and accountDB.penaltyOff == nil then
+    accountDB.fullRepGap, accountDB.penaltyOff = charDB.fullRepGap, charDB.penaltyOff
+  end
+  charDB.fullRepGap, charDB.penaltyOff = nil, nil
+end
+
+local function changedOnceQuestFlagsUpdate()
+  if C_Timer and C_Timer.After then
+    C_Timer.After(QUEST_FLAG_DELAY_SECONDS, function()
+      E.changed "quest"
+    end)
+  else
+    E.changed "quest"
+  end
+end
+
+local events = CreateFrame "Frame"
+events:RegisterEvent "ADDON_LOADED"
+events:RegisterEvent "PLAYER_LOGIN"
+events:RegisterEvent "PLAYER_LEVEL_UP"
+events:RegisterEvent "QUEST_TURNED_IN"
+events:RegisterEvent "QUEST_ACCEPTED"
+events:RegisterEvent "QUEST_REMOVED"
+events:RegisterEvent "ZONE_CHANGED_NEW_AREA"
+events:SetScript("OnEvent", function(_, event, arg1)
   if event == "ADDON_LOADED" and arg1 == ADDON then
     ExaltedExpatCharDB = ExaltedExpatCharDB or {}
-    db = ExaltedExpatCharDB
+    charDB = ExaltedExpatCharDB
     ExaltedExpatDB = ExaltedExpatDB or {}
-    gdb = ExaltedExpatDB
-    -- 0.2.0 briefly stored the out-level rule per character; move it to the account.
-    if db.fullRepGap ~= nil or db.penaltyOff ~= nil then
-      if gdb.fullRepGap == nil and gdb.penaltyOff == nil then
-        gdb.fullRepGap, gdb.penaltyOff = db.fullRepGap, db.penaltyOff
-      end
-      db.fullRepGap, db.penaltyOff = nil, nil
-    end
-    db.skip = db.skip or {}
+    accountDB = ExaltedExpatDB
+    movePenaltySettingFromCharacterToAccount()
+    charDB.skip = charDB.skip or {}
   elseif event == "PLAYER_LOGIN" then
-    Lib = LibQuestieDB
-    if not Lib then
+    questie = LibQuestieDB
+    if not questie then
       say "QuestieDB isn't loaded."
       return
     end
-    local ok, message = Lib.RequireContract(REQUIRED_CONTRACT)
+    local ok, message = questie.RequireContract(REQUIRED_CONTRACT)
     if not ok then
       say("QuestieDB is too old: " .. tostring(message))
       return
     end
-    Q = Lib.Quest
+    quests = questie.Quest
     loadFactions()
     loadZoneParents()
     loadPlayer()
@@ -732,7 +701,7 @@ frame:SetScript("OnEvent", function(_, event, arg1)
       say("QuestieDB doesn't know race ID " .. tostring(player.raceId) .. "; race filtering is off.")
     end
     E.changed "login"
-  elseif not Q then
+  elseif not quests then
     return
   elseif event == "PLAYER_LEVEL_UP" then
     player.level = tonumber(arg1) or UnitLevel "player"
@@ -740,15 +709,6 @@ frame:SetScript("OnEvent", function(_, event, arg1)
   elseif event == "ZONE_CHANGED_NEW_AREA" then
     E.changed "zone"
   else
-    -- Completion flags update a moment after QUEST_TURNED_IN, so refresh on the next frame.
-    if C_Timer and C_Timer.After then
-      C_Timer.After(0.5, function()
-        E.changed "quest"
-      end)
-    else
-      E.changed "quest"
-    end
+    changedOnceQuestFlagsUpdate()
   end
 end)
-
-ns.classify = E.classify -- exposed for offline tests

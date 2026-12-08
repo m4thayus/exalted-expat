@@ -1,5 +1,3 @@
--- Exalted Expat: chat output and slash commands. Formats what the core (ExaltedExpat.lua)
--- returns; keeps no state of its own.
 -- SPDX-License-Identifier: GPL-3.0-or-later
 
 local _, ns = ...
@@ -93,7 +91,7 @@ local function printSummary(factionId)
 end
 
 local function printRow(row)
-  local Q = E.Q()
+  local quests = E.quests()
   local tag = ""
   if row.status == "inlog" then
     tag = " " .. C.ok .. "[in log]" .. C.r
@@ -127,11 +125,11 @@ local function printRow(row)
       out(string.format("      %sfull rep until level %d%s", C.dim, E.lastFullLevel(row.level), C.r))
     end
   end
-  local skill = Q.requiredSkill(row.id)
+  local skill = quests.requiredSkill(row.id)
   if skill then
     out(string.format("      %sneeds profession skill %d at %d%s", C.warn, skill[1], skill[2], C.r))
   end
-  local minRep = Q.requiredMinRep(row.id)
+  local minRep = quests.requiredMinRep(row.id)
   if minRep then
     out(string.format("      %sneeds %s rep %s%s", C.warn, factionDisplayName(minRep[1]), fmtRep(minRep[2]), C.r))
   end
@@ -191,7 +189,7 @@ local function printNext(factionId, count)
       parts[#parts + 1] = string.format("%s+%s%s from %d quest%s%s", C.rep, fmtRep(e.now), C.r, e.n, e.n == 1 and "" or "s", range)
     end
     if e.soonN > 0 then
-      parts[#parts + 1] = string.format("%s+%s more within %d levels%s", C.dim, fmtRep(e.soon), E.SOON_LEVELS, C.r)
+      parts[#parts + 1] = string.format("%s+%s more within %d levels%s", C.dim, fmtRep(e.soon), E.SOON_WITHIN_LEVELS, C.r)
     end
     if e.reduced > 0 then
       parts[#parts + 1] = string.format("%s%d already reduced%s", C.warn, e.reduced, C.r)
@@ -306,9 +304,6 @@ local function printQuest(id)
   end
 end
 
-------------------------------------------------------------------------------------------
--- Commands
-
 local function help()
   say "commands"
   out "  /expat — summary by zone for your tracked faction"
@@ -325,9 +320,9 @@ local function help()
 end
 
 local function needFaction()
-  local db = E.db()
-  if db.faction then
-    return db.faction
+  local charDB = E.charDB()
+  if charDB.faction then
+    return charDB.faction
   end
   say "no faction set. Use /expat faction <name>, e.g. /expat faction darnassus"
   return nil
@@ -339,7 +334,7 @@ local function handle(msg)
     return
   end
   E.refreshLevel()
-  local db, gdb = E.db(), E.gdb()
+  local charDB, accountDB = E.charDB(), E.accountDB()
   local cmd, rest = (msg or ""):match "^%s*(%S*)%s*(.-)%s*$"
   cmd = cmd:lower()
 
@@ -353,8 +348,8 @@ local function handle(msg)
     end
   elseif cmd == "faction" then
     if rest == "" then
-      if db.faction then
-        say("tracking " .. factionDisplayName(db.faction) .. ".")
+      if charDB.faction then
+        say("tracking " .. factionDisplayName(charDB.faction) .. ".")
       else
         needFaction()
       end
@@ -398,13 +393,13 @@ local function handle(msg)
   elseif cmd == "penalty" then
     local arg = rest:lower()
     if arg == "off" then
-      gdb.penaltyOff = true
+      accountDB.penaltyOff = true
     elseif arg == "on" then
-      gdb.penaltyOff = nil
+      accountDB.penaltyOff = nil
     elseif arg == "reset" then
-      gdb.penaltyOff, gdb.fullRepGap = nil, nil
+      accountDB.penaltyOff, accountDB.fullRepGap = nil, nil
     elseif tonumber(arg) and tonumber(arg) >= 0 and tonumber(arg) <= 60 then
-      gdb.penaltyOff, gdb.fullRepGap = nil, math.floor(tonumber(arg))
+      accountDB.penaltyOff, accountDB.fullRepGap = nil, math.floor(tonumber(arg))
     elseif arg ~= "" then
       say "usage: /expat penalty <levels>, off, on or reset"
       return
@@ -427,7 +422,7 @@ local function handle(msg)
     printExpiring(factionId, math.max(1, math.floor(tonumber(rest) or 3)))
   elseif cmd == "skips" then
     local ids = {}
-    for id in pairs(db.skip) do
+    for id in pairs(charDB.skip) do
       ids[#ids + 1] = id
     end
     table.sort(ids)
@@ -464,4 +459,4 @@ SLASH_EXALTEDEXPAT1 = "/expat"
 SLASH_EXALTEDEXPAT2 = "/exaltedexpat"
 SlashCmdList.EXALTEDEXPAT = handle
 
-ns.handle = handle -- exposed for offline tests
+ns.handle = handle

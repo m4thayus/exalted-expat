@@ -1,6 +1,3 @@
--- Exalted Expat: the window. Built only from Blizzard's own templates (portrait frame, inset,
--- tabs, ScrollBox list, dropdown, context menu) so it matches the stock UI and any skin
--- that restyles it. Reads the model in ExaltedExpat.lua (ns.E); keeps only view state.
 -- SPDX-License-Identifier: GPL-3.0-or-later
 
 local _, ns = ...
@@ -19,11 +16,10 @@ local WARN = "|cffffaa33"
 local OK = "|cff55dd55"
 local GOLD = "|cffffd100"
 
-local frame -- the window, built on first open
-local state = { tab = 1, zoneId = nil, dirty = true }
+local TAB_NEXT, TAB_ZONE = 1, 2
 
-------------------------------------------------------------------------------------------
--- Helpers
+local window
+local state = { tab = TAB_NEXT, zoneId = nil, dirty = true }
 
 local function difficultyColor(level)
   if GetQuestDifficultyColor and level and level > 0 then
@@ -60,9 +56,6 @@ local function prereqNames(ids)
   end
   return table.concat(names, ", ")
 end
-
-------------------------------------------------------------------------------------------
--- Rows
 
 local function showQuestTooltip(owner, row)
   local info = E.questInfo(row.id)
@@ -111,7 +104,7 @@ local function showZoneTooltip(owner, e)
     GameTooltip:AddLine(string.format("+%s from %s you can do now", fmtRep(e.now), plural(e.n, "quest")), 1, 1, 1)
   end
   if e.soonN > 0 then
-    GameTooltip:AddLine(string.format("+%s more within %d levels", fmtRep(e.soon), E.SOON_LEVELS), 0.6, 0.6, 0.6)
+    GameTooltip:AddLine(string.format("+%s more within %d levels", fmtRep(e.soon), E.SOON_WITHIN_LEVELS), 0.6, 0.6, 0.6)
   end
   if e.reduced > 0 then
     GameTooltip:AddLine(plural(e.reduced, "quest") .. " already reduced for your level", 1, 0.67, 0.2)
@@ -143,7 +136,7 @@ local function rowOnClick(self, button)
   end
   if data.kind == "zone" then
     state.zoneId = data.entry.z.id
-    UI.SelectTab(2)
+    UI.SelectTab(TAB_ZONE)
   elseif data.kind == "quest" and button == "RightButton" then
     questMenu(self, data.row)
   end
@@ -219,7 +212,7 @@ local function initRow(button, data)
       parts[#parts + 1] = plural(e.n, "quest") .. range
     end
     if e.soonN > 0 then
-      parts[#parts + 1] = DIM .. "+" .. fmtRep(e.soon) .. " within " .. E.SOON_LEVELS .. " levels|r"
+      parts[#parts + 1] = DIM .. "+" .. fmtRep(e.soon) .. " within " .. E.SOON_WITHIN_LEVELS .. " levels|r"
     end
     if e.reduced > 0 then
       parts[#parts + 1] = WARN .. e.reduced .. " reduced|r"
@@ -249,9 +242,6 @@ local function initRow(button, data)
     end
   end
 end
-
-------------------------------------------------------------------------------------------
--- Tab contents
 
 local function nextElements(factionId)
   local list = {}
@@ -329,11 +319,8 @@ local function zoneElements(factionId)
   return list
 end
 
-------------------------------------------------------------------------------------------
--- Header (faction and standing)
-
 local function updateHeader(factionId)
-  local h = frame.Header
+  local h = window.Header
   if not factionId then
     h.Faction:SetText "No faction tracked"
     h.Bar:Hide()
@@ -361,27 +348,9 @@ local function updateHeader(factionId)
   end
 end
 
-local function updateZoneDropdown(factionId)
-  local dd = frame.ZoneDropdown
-  local picking = state.tab == 2 and factionId ~= nil and dd ~= nil
-  frame.Caption:SetShown(not picking)
-  if state.tab == 1 and factionId then
-    frame.Caption:SetText(DIM .. "Zones ranked by the rep you can collect there now|r")
-  elseif state.tab == 2 and factionId and state.zoneId and state.zones and state.zones[state.zoneId] then
-    frame.Caption:SetText(state.zones[state.zoneId].name) -- only seen when the dropdown is missing
-  else
-    frame.Caption:SetText ""
-  end
-  if not dd then
-    return
-  end
-  dd:SetShown(picking)
-  if not picking then
-    return
-  end
-  local zones = state.zones or {}
+local function zonePickerEntries()
   local list = {}
-  for _, z in pairs(zones) do
+  for _, z in pairs(state.zones or {}) do
     if z.id > 0 and (#z.left > 0 or #z.later > 0) then
       list[#list + 1] = z
     end
@@ -389,8 +358,12 @@ local function updateZoneDropdown(factionId)
   table.sort(list, function(a, b)
     return a.name < b.name
   end)
-  dd:SetupMenu(function(_, root)
-    for _, z in ipairs(list) do
+  return list
+end
+
+local function fillZonePicker(picker)
+  picker:SetupMenu(function(_, root)
+    for _, z in ipairs(zonePickerEntries()) do
       local label = z.name .. (#z.left > 0 and ("  " .. DIM .. "(" .. #z.left .. ")|r") or "")
       root:CreateRadio(label, function()
         return state.zoneId == z.id
@@ -400,42 +373,59 @@ local function updateZoneDropdown(factionId)
       end)
     end
   end)
-  local current = state.zoneId and zones[state.zoneId]
-  if dd.OverrideText then
-    dd:OverrideText(current and current.name or "Choose a zone")
+  local current = state.zoneId and state.zones and state.zones[state.zoneId]
+  if picker.OverrideText then
+    picker:OverrideText(current and current.name or "Choose a zone")
   end
 end
 
-------------------------------------------------------------------------------------------
--- Frame
+local function updateCaptionRow(factionId)
+  local picker = window.ZonePicker
+  local onZoneTab = state.tab == TAB_ZONE and factionId ~= nil
+  local current = state.zoneId and state.zones and state.zones[state.zoneId]
+  if picker then
+    picker:SetShown(onZoneTab)
+    if onZoneTab then
+      fillZonePicker(picker)
+    end
+  end
+  window.Caption:SetShown(not (onZoneTab and picker))
+  if state.tab == TAB_NEXT and factionId then
+    window.Caption:SetText(DIM .. "Zones ranked by the rep you can collect there now|r")
+  elseif onZoneTab and current then
+    window.Caption:SetText(current.name)
+  else
+    window.Caption:SetText ""
+  end
+end
 
 local function savePosition()
-  local gdb = E.gdb()
-  local point, _, relPoint, x, y = frame:GetPoint(1)
-  gdb.window = { point = point, relPoint = relPoint, x = x, y = y }
+  local accountDB = E.accountDB()
+  local point, _, relPoint, x, y = window:GetPoint(1)
+  accountDB.window = { point = point, relPoint = relPoint, x = x, y = y }
 end
 
 local function restorePosition()
-  local w = E.gdb().window
-  frame:ClearAllPoints()
+  local w = E.accountDB().window
+  window:ClearAllPoints()
   if w and w.point then
-    frame:SetPoint(w.point, UIParent, w.relPoint or w.point, w.x or 0, w.y or 0)
+    window:SetPoint(w.point, UIParent, w.relPoint or w.point, w.x or 0, w.y or 0)
   else
-    frame:SetPoint("CENTER", UIParent, "CENTER", 0, 40)
+    window:SetPoint("CENTER", UIParent, "CENTER", 0, 40)
   end
 end
 
 local function buildTabs()
-  frame.Tabs = {}
+  window.Tabs = {}
   local names = { "Next", "Zone" }
   for i, label in ipairs(names) do
-    local tab = CreateFrame("Button", FRAME_NAME .. "Tab" .. i, frame, "PanelTabButtonTemplate")
+    local tab = CreateFrame("Button", FRAME_NAME .. "Tab" .. i, window, "PanelTabButtonTemplate")
     tab:SetID(i)
     tab:SetText(label)
     if i == 1 then
-      tab:SetPoint("TOPLEFT", frame, "BOTTOMLEFT", 12, 2)
+      tab:SetPoint("TOPLEFT", window, "BOTTOMLEFT", 12, 2)
     else
-      tab:SetPoint("LEFT", frame.Tabs[i - 1], "RIGHT", 3, 0)
+      tab:SetPoint("LEFT", window.Tabs[i - 1], "RIGHT", 3, 0)
     end
     tab:SetScript("OnClick", function(self)
       UI.SelectTab(self:GetID())
@@ -443,79 +433,72 @@ local function buildTabs()
     if PanelTemplates_TabResize then
       PanelTemplates_TabResize(tab, 0)
     end
-    frame.Tabs[i] = tab
+    window.Tabs[i] = tab
   end
   if PanelTemplates_SetNumTabs then
-    PanelTemplates_SetNumTabs(frame, #names)
+    PanelTemplates_SetNumTabs(window, #names)
   end
 end
 
-local function build()
-  frame = CreateFrame("Frame", FRAME_NAME, UIParent, "ButtonFrameTemplate")
-  frame:SetSize(400, 540)
-  frame:SetToplevel(true)
-  frame:SetClampedToScreen(true)
-  frame:SetMovable(true)
-  frame:EnableMouse(true)
-  frame:RegisterForDrag "LeftButton"
-  frame:SetScript("OnDragStart", frame.StartMoving)
-  frame:SetScript("OnDragStop", function(self)
+local function makeMovable()
+  window:SetMovable(true)
+  window:EnableMouse(true)
+  window:RegisterForDrag "LeftButton"
+  window:SetScript("OnDragStart", window.StartMoving)
+  window:SetScript("OnDragStop", function(self)
     self:StopMovingOrSizing()
     savePosition()
   end)
-  if frame.SetTitle then
-    frame:SetTitle "Exalted Expat"
+end
+
+local function closeOnEscape()
+  tinsert(UISpecialFrames, FRAME_NAME)
+end
+
+local function buildStandingHeader()
+  local header = CreateFrame("Frame", nil, window)
+  header:SetPoint("TOPLEFT", 64, -30)
+  header:SetPoint("TOPRIGHT", -12, -30)
+  header:SetHeight(44)
+  header.Faction = header:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+  header.Faction:SetPoint("TOPLEFT", 0, -2)
+  header.Bar = CreateFrame("StatusBar", nil, header)
+  header.Bar:SetPoint("TOPLEFT", header.Faction, "BOTTOMLEFT", 0, -6)
+  header.Bar:SetPoint("RIGHT", header, "RIGHT", -4, 0)
+  header.Bar:SetHeight(14)
+  header.Bar:SetStatusBarTexture "Interface\\TargetingFrame\\UI-StatusBar"
+  local background = header.Bar:CreateTexture(nil, "BACKGROUND")
+  background:SetAllPoints()
+  background:SetColorTexture(0, 0, 0, 0.5)
+  header.Bar.Text = header.Bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  header.Bar.Text:SetPoint "CENTER"
+  window.Header = header
+end
+
+local function placeInsetBelowHeader()
+  window.Inset:ClearAllPoints()
+  window.Inset:SetPoint("TOPLEFT", window, "TOPLEFT", 4, -112)
+  window.Inset:SetPoint("BOTTOMRIGHT", window, "BOTTOMRIGHT", -6, 26)
+end
+
+local function buildCaptionAndZonePicker()
+  window.Caption = window:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  window.Caption:SetPoint("BOTTOMLEFT", window.Inset, "TOPLEFT", 8, 9)
+  window.Caption:SetPoint("RIGHT", window, "RIGHT", -12, 0)
+  window.Caption:SetJustifyH "LEFT"
+  local ok, picker = pcall(CreateFrame, "DropdownButton", nil, window, "WowStyle1DropdownTemplate")
+  if ok and picker and picker.SetupMenu then
+    picker:SetPoint("BOTTOMLEFT", window.Inset, "TOPLEFT", 4, 3)
+    picker:SetWidth(220)
+    window.ZonePicker = picker
   end
-  if frame.SetPortraitToAsset then
-    frame:SetPortraitToAsset(ICON)
-  elseif ButtonFrameTemplate_HidePortrait then
-    ButtonFrameTemplate_HidePortrait(frame)
-  end
-  tinsert(UISpecialFrames, FRAME_NAME) -- Esc closes it
-  restorePosition()
+end
 
-  -- Header: faction name and a standing bar above the inset.
-  local h = CreateFrame("Frame", nil, frame)
-  h:SetPoint("TOPLEFT", 64, -30)
-  h:SetPoint("TOPRIGHT", -12, -30)
-  h:SetHeight(44)
-  frame.Header = h
-  h.Faction = h:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-  h.Faction:SetPoint("TOPLEFT", 0, -2)
-  h.Bar = CreateFrame("StatusBar", nil, h)
-  h.Bar:SetPoint("TOPLEFT", h.Faction, "BOTTOMLEFT", 0, -6)
-  h.Bar:SetPoint("RIGHT", h, "RIGHT", -4, 0)
-  h.Bar:SetHeight(14)
-  h.Bar:SetStatusBarTexture "Interface\\TargetingFrame\\UI-StatusBar"
-  local bg = h.Bar:CreateTexture(nil, "BACKGROUND")
-  bg:SetAllPoints()
-  bg:SetColorTexture(0, 0, 0, 0.5)
-  h.Bar.Text = h.Bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  h.Bar.Text:SetPoint "CENTER"
-
-  -- The inset holds the list; move its top down below the header.
-  local inset = frame.Inset
-  inset:ClearAllPoints()
-  inset:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -112)
-  inset:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -6, 26)
-
-  -- The row between the header and the inset: a caption on the Next tab, a zone picker on
-  -- the Zone tab.
-  frame.Caption = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  frame.Caption:SetPoint("BOTTOMLEFT", inset, "TOPLEFT", 8, 9)
-  frame.Caption:SetPoint("RIGHT", frame, "RIGHT", -12, 0)
-  frame.Caption:SetJustifyH "LEFT"
-  local ok, dd = pcall(CreateFrame, "DropdownButton", nil, frame, "WowStyle1DropdownTemplate")
-  if ok and dd and dd.SetupMenu then
-    dd:SetPoint("BOTTOMLEFT", inset, "TOPLEFT", 4, 3)
-    dd:SetWidth(220)
-    frame.ZoneDropdown = dd
-  end
-
-  local scrollBox = CreateFrame("Frame", nil, inset, "WowScrollBoxList")
-  scrollBox:SetPoint("TOPLEFT", inset, "TOPLEFT", 4, -4)
-  scrollBox:SetPoint("BOTTOMRIGHT", inset, "BOTTOMRIGHT", -20, 4)
-  local scrollBar = CreateFrame("EventFrame", nil, inset, "MinimalScrollBar")
+local function buildList()
+  local scrollBox = CreateFrame("Frame", nil, window.Inset, "WowScrollBoxList")
+  scrollBox:SetPoint("TOPLEFT", window.Inset, "TOPLEFT", 4, -4)
+  scrollBox:SetPoint("BOTTOMRIGHT", window.Inset, "BOTTOMRIGHT", -20, 4)
+  local scrollBar = CreateFrame("EventFrame", nil, window.Inset, "MinimalScrollBar")
   scrollBar:SetPoint("TOPLEFT", scrollBox, "TOPRIGHT", 4, 0)
   scrollBar:SetPoint("BOTTOMLEFT", scrollBox, "BOTTOMRIGHT", 4, 0)
   local view = CreateScrollBoxListLinearView()
@@ -524,28 +507,51 @@ local function build()
   end)
   view:SetElementInitializer("Button", initRow)
   ScrollUtil.InitScrollBoxListWithScrollBar(scrollBox, scrollBar, view)
-  frame.ScrollBox = scrollBox
+  window.ScrollBox = scrollBox
+end
 
-  -- Footer: the rep rule in use, in the strip under the inset.
-  frame.Footer = frame:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-  frame.Footer:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 12, 8)
-  frame.Footer:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -12, 8)
-  frame.Footer:SetJustifyH "LEFT"
+local function buildRepRuleFooter()
+  window.RepRule = window:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+  window.RepRule:SetPoint("BOTTOMLEFT", window, "BOTTOMLEFT", 12, 8)
+  window.RepRule:SetPoint("BOTTOMRIGHT", window, "BOTTOMRIGHT", -12, 8)
+  window.RepRule:SetJustifyH "LEFT"
+end
 
+local function build()
+  window = CreateFrame("Frame", FRAME_NAME, UIParent, "ButtonFrameTemplate")
+  window:SetSize(400, 540)
+  window:SetToplevel(true)
+  window:SetClampedToScreen(true)
+  if window.SetTitle then
+    window:SetTitle "Exalted Expat"
+  end
+  if window.SetPortraitToAsset then
+    window:SetPortraitToAsset(ICON)
+  elseif ButtonFrameTemplate_HidePortrait then
+    ButtonFrameTemplate_HidePortrait(window)
+  end
+  makeMovable()
+  closeOnEscape()
+  restorePosition()
+  buildStandingHeader()
+  placeInsetBelowHeader()
+  buildCaptionAndZonePicker()
+  buildList()
+  buildRepRuleFooter()
   buildTabs()
-  frame:SetScript("OnShow", function()
+  window:SetScript("OnShow", function()
     if state.dirty then
       UI.Refresh()
     end
   end)
-  frame:Hide()
+  window:Hide()
 end
 
 function UI.Refresh()
-  if not frame then
+  if not window then
     return
   end
-  if not frame:IsShown() then
+  if not window:IsShown() then
     state.dirty = true
     return
   end
@@ -554,63 +560,63 @@ function UI.Refresh()
     return
   end
   E.refreshLevel()
-  local factionId = E.db().faction
+  local factionId = E.charDB().faction
   updateHeader(factionId)
 
   local elements
   if not factionId then
     elements =
       { { kind = "note", height = NOTE_HEIGHT, text = "Pick the faction you're working on with /expat faction <name>, e.g. /expat faction darnassus." } }
-  elseif state.tab == 1 then
+  elseif state.tab == TAB_NEXT then
     elements = nextElements(factionId)
   else
     elements = zoneElements(factionId)
   end
-  updateZoneDropdown(factionId)
+  updateCaptionRow(factionId)
 
-  frame.ScrollBox:SetDataProvider(CreateDataProvider(elements), ScrollBoxConstants and ScrollBoxConstants.RetainScrollPosition or nil)
+  window.ScrollBox:SetDataProvider(CreateDataProvider(elements), ScrollBoxConstants and ScrollBoxConstants.RetainScrollPosition or nil)
 
   local rule = E.penaltyOff() and "Rep shown as listed." or string.format("Rep at your level: full up to %d levels over a quest.", E.repGap())
-  frame.Footer:SetText(rule .. "  /expat help")
+  window.RepRule:SetText(rule .. "  /expat help")
 end
 
 function UI.SelectTab(i)
-  if not frame then
+  if not window then
     return
   end
-  if state.tab ~= i and frame.ScrollBox.ScrollToBegin then
-    frame.ScrollBox:ScrollToBegin()
+  if state.tab ~= i and window.ScrollBox.ScrollToBegin then
+    window.ScrollBox:ScrollToBegin()
   end
   state.tab = i
   if PanelTemplates_SetTab then
-    PanelTemplates_SetTab(frame, i)
+    PanelTemplates_SetTab(window, i)
   end
   state.dirty = true
   UI.Refresh()
 end
 
 function UI.Toggle()
-  if not frame then
+  if not window then
     build()
     UI.SelectTab(state.tab)
   end
-  if frame:IsShown() then
-    frame:Hide()
+  if window:IsShown() then
+    window:Hide()
   else
     state.dirty = true
-    frame:Show()
+    window:Show()
   end
 end
 
 function UI.Open(tab)
-  if not frame then
+  if not window then
     build()
   end
   if tab then
     state.tab = tab
   end
-  if not frame:IsShown() then
-    frame:Show()
+  if not window:IsShown() then
+    window:Show()
   end
   UI.SelectTab(state.tab)
 end
@@ -619,15 +625,11 @@ E.onChange(function(reason)
   if reason == "faction" then
     state.zoneId = nil
   end
-  if reason == "zone" and state.tab == 2 then
+  if reason == "zone" and state.tab == TAB_ZONE then
     state.zoneId = nil
   end
   UI.Refresh()
 end)
-
-------------------------------------------------------------------------------------------
--- Addon Compartment (the minimap's addon menu). Wired up by the AddonCompartmentFunc lines
--- in the TOC, so there's no library and no extra minimap button.
 
 function ExaltedExpat_OnAddonCompartmentClick()
   UI.Toggle()
@@ -636,7 +638,7 @@ end
 function ExaltedExpat_OnAddonCompartmentEnter(_, owner)
   GameTooltip:SetOwner(owner or UIParent, "ANCHOR_LEFT")
   GameTooltip:SetText "Exalted Expat"
-  local factionId = E.ready() and E.db() and E.db().faction
+  local factionId = E.ready() and E.charDB() and E.charDB().faction
   if not factionId then
     GameTooltip:AddLine("No faction tracked yet.", 0.8, 0.8, 0.8)
   else

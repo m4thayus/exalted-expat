@@ -103,9 +103,9 @@ comments, issue replies) before it's posted.
 - `ExaltedExpat.lua` is the core (`ns.E`): state, QuestieDB access, classification and model
   functions that return plain tables. It never formats output.
 - `Chat.lua` turns model results into chat lines and owns the slash commands.
-- New views (the window) read the same model functions; don't duplicate quest logic in them.
+- New views (the window) read the same model functions. Don't duplicate quest logic in them.
 - Call `E.changed(reason)` after changing saved state so open views refresh.
-- Files load in TOC order; the offline test reads the TOC, so new files only need a TOC line.
+- Files load in TOC order. The offline test reads the TOC, so a new file only needs a TOC line.
 
 ## Data
 
