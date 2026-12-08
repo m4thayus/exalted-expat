@@ -112,7 +112,7 @@ quest's listed value, whatever your level.
 | `Chat.lua` | Slash commands and chat output, built on the core |
 | `UI.lua` | The window and the addon-menu entry, built on the core |
 | `Minimap.lua` | The minimap button, registered with LibDBIcon |
-| `Libs/` | Bundled copies of LibStub, CallbackHandler-1.0, LibDataBroker-1.1 and LibDBIcon-1.0, under their own licenses |
+| `libs/` | Bundled copies of LibStub, CallbackHandler-1.0, LibDataBroker-1.1 and LibDBIcon-1.0, under their own licenses |
 | `Options.lua` | The settings page under Options → AddOns |
 | `Blacklist.lua` | Generated subset of Questie's quest blacklist (see below) |
 | `tools/emulator_test.lua` | Offline smoke test that runs the slash commands against real QuestieDB data |
@@ -125,7 +125,7 @@ quest's listed value, whatever your level.
 | `.github/labels.json` | Conventional Commits labels; `.github/workflows/labels.yml` syncs them to GitHub |
 | `.github/workflows/pr-labels.yml` | Labels each PR from its Conventional Commits title |
 
-Only the `.toc`, the `.lua` files it lists (`Libs/` included) and `LICENSE` matter in game; `tools/` is ignored
+Only the `.toc`, the `.lua` files it lists (`libs/` included) and `LICENSE` matter in game; `tools/` is ignored
 by the client because the TOC doesn't list it.
 
 ## Development

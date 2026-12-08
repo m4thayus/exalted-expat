@@ -33,7 +33,7 @@ local client = {
 
 std = "lua51"
 max_line_length = 160
-exclude_files = { ".cache/", "Libs/" }
+exclude_files = { ".cache/", "libs/" }
 
 globals = {
   "ExaltedExpatDB",

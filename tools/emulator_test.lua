@@ -106,7 +106,7 @@ function LibStub() end
 
 local ns = {}
 local function isVendoredLibrary(file)
-  return file:match "^Libs\\" ~= nil
+  return file:match "^libs\\" ~= nil
 end
 
 local function loadAddonFilesInTocOrder()
