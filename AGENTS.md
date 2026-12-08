@@ -103,6 +103,8 @@ comments, issue replies) before it's posted.
 - `ExaltedExpat.lua` is the core (`ns.E`): state, QuestieDB access, classification and model
   functions that return plain tables. It never formats output.
 - `Chat.lua` turns model results into chat lines and owns the slash commands.
+- `UI.lua` is the window, `Minimap.lua` the minimap button, and `Options.lua` the settings page
+  (Blizzard's Settings API, with proxy settings that call the core's setters).
 - New views (the window) read the same model functions. Don't duplicate quest logic in them.
 - Call `E.changed(reason)` after changing saved state so open views refresh.
 - Files load in TOC order. The offline test reads the TOC, so a new file only needs a TOC line.
@@ -113,7 +115,8 @@ comments, issue replies) before it's posted.
   `Blacklist.lua` is the only vendored piece. Regenerate it with `tools/gen_blacklist.lua`.
 - Saved variables: `ExaltedExpatCharDB` (per character: tracked faction, skip list) and
   `ExaltedExpatDB` (account: settings that reflect game rules, like the out-level penalty,
-  and display preferences like `coords`). Game-wide rules belong in the account table.
+  and display preferences like `coords`, `minimap` and `window`). Game-wide rules belong in
+  the account table.
 
 ## Scope decisions
 

@@ -11,15 +11,26 @@ list when you think you've finished an area.
 
 ## The window
 
-`/expat ui`, or Exalted Expat in the minimap's addon menu, opens a window built from
-Blizzard's own UI templates, so it matches the stock interface and any skin that restyles it.
+`/expat ui`, the minimap button, or Exalted Expat in the minimap's addon menu opens a window
+built from Blizzard's own UI templates, so it matches the stock interface and any skin that
+restyles it. Right-click the minimap button for the settings page.
 
-- The header shows the tracked faction and a standing bar toward Exalted.
+- The header shows the tracked faction and a bar with one segment per rank, Neutral through
+  Revered.
+- The outlook line says at which level you'd reach Exalted if you did each quest as it
+  unlocks. When every quest left isn't enough, it says how far short you'd be.
 - **Next** ranks zones by the rep you can collect there at your level. Click a zone to open it.
 - **Zone** lists the quests left in one zone: your current zone, or any zone from the
   dropdown. Hover a quest for its details. Right-click to skip it or print it to chat.
 
 The window refreshes when you turn in a quest, level up or change zones. Esc closes it.
+Drag the minimap button around the minimap's edge to move it.
+
+## Settings
+
+Options → AddOns → Exalted Expat (or `/expat options`) has the tracked faction, quest-giver
+coordinates, the minimap button, and the out-level rep rule. The faction is per character.
+The rest apply to the whole account.
 
 ## Install
 
@@ -50,6 +61,7 @@ To check QuestieDB loaded: `/run print(QuestDB and QuestDB.name(938))` should pr
 | Command | What it does |
 | --- | --- |
 | `/expat ui` | Open or close the window |
+| `/expat options` | Open the settings page |
 | `/expat` | Summary by zone: quests left now, quests that unlock at a higher level, zones complete, listed rep vs. what you need for Exalted |
 | `/expat <zone>` | Every quest left in that zone: level, ID, rep, who starts it and where (coordinates), and any unfinished prerequisite |
 | `/expat <zone> all` | Same, plus the hidden quests and why each is hidden |
@@ -100,6 +112,8 @@ character.
 | `ExaltedExpat.lua` | Core: saved variables, QuestieDB access, quest classification and the model functions (`ns.E`) that return plain tables |
 | `Chat.lua` | Slash commands and chat output, built on the core |
 | `UI.lua` | The window and the addon-menu entry, built on the core |
+| `Minimap.lua` | The minimap button |
+| `Options.lua` | The settings page under Options → AddOns |
 | `Blacklist.lua` | Generated subset of Questie's quest blacklist (see below) |
 | `tools/emulator_test.lua` | Offline smoke test that runs the slash commands against real QuestieDB data |
 | `tools/fixture_completed.txt` | Completed-quest IDs used by the offline test |

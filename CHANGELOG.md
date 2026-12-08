@@ -4,12 +4,19 @@ Each `## X.Y.Z` section becomes the notes of the GitHub release tagged `vX.Y.Z`.
 
 ## 0.4.0
 
-- New window: `/expat ui`, or Exalted Expat in the minimap's addon menu.
-  - The header shows the tracked faction and a standing bar toward Exalted.
+- New window: `/expat ui`, the minimap button, or Exalted Expat in the minimap's addon menu.
+  - The header shows the tracked faction and a bar with one segment per rank, Neutral
+    through Revered.
+  - An outlook line gives the level you'd reach Exalted at if you did each quest as it
+    unlocks, or how far short every quest left would leave you.
   - **Next** ranks zones by the rep you can collect there at your level.
   - **Zone** lists one zone's quests with rep, quest giver, coordinates and missing
     prerequisites. Hover for details, right-click to skip.
   - It refreshes on turn-ins, level-ups and zone changes.
+- New minimap button: left-click for the window, right-click for settings, drag to move.
+- New settings page under Options → AddOns (`/expat options`): tracked faction, coordinates,
+  minimap button, and the out-level rep rule.
+- The `/expat` summary ends with the same outlook line.
 - Needs a full game restart after updating (new files and TOC lines), not just `/reload`.
 
 ## 0.3.0
