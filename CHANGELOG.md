@@ -6,17 +6,17 @@ Each `## X.Y.Z` section becomes the notes of the GitHub release tagged `vX.Y.Z`.
 
 - New window: `/expat ui`, the minimap button, or Exalted Expat in the minimap's addon menu.
   - The header shows the tracked faction and a bar with one segment per rank, Neutral
-    through Revered, sized by each rank's share of the rep. A light fill shows where every
-    quest left would take you.
+    through Revered, sized by each rank's share of the rep. A white mark shows your standing
+    and a gold fill shows where every quest left would take you.
   - An outlook line gives the level you'd reach Exalted at if you did each quest as it
     unlocks, or how far short every quest left would leave you and how many Runecloth
     turn-ins would cover it.
   - **Next** ranks zones by the rep you can collect there at your level.
-  - **Zone** lists one zone's quests with rep, quest giver, coordinates and missing
+  - **By Zone** lists one zone's quests with rep, quest giver, coordinates and missing
     prerequisites. Hover for details, right-click to skip.
   - It refreshes on turn-ins, level-ups and zone changes.
 - New minimap button: left-click for the window, right-click for settings, drag to move. It
-  fades with the other minimap controls.
+  uses LibDBIcon, so it fades with the other minimap buttons.
 - New settings page under Options → AddOns (`/expat options`): tracked faction, coordinates
   and the minimap button.
 - The `/expat` summary ends with the same outlook line.

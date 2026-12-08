@@ -16,8 +16,9 @@ built from Blizzard's own UI templates, so it matches the stock interface and an
 restyles it. Right-click the minimap button for the settings page.
 
 - The header shows the tracked faction and a bar with one segment per rank, Neutral through
-  Revered, each as wide as its share of the rep to Exalted. The solid fill is your standing.
-  The light fill is where every quest left would take you. Hover the bar for the numbers.
+  Revered, each as wide as its share of the rep to Exalted. The solid fill and the white
+  mark are your standing. The gold fill is where every quest left would take you. Hover the
+  bar for the numbers.
 - The outlook line says at which level you'd reach Exalted if you did each quest as it
   unlocks. When every quest left isn't enough, it says how far short you'd be and how many
   repeatable Runecloth turn-ins (20 Runecloth each, from level 50) would cover the gap.
@@ -25,12 +26,12 @@ restyles it. Right-click the minimap button for the settings page.
   some of Forever's new quests give the other cities on your side, because QuestieDB lists
   those shares too.
 - **Next** ranks zones by the rep you can collect there at your level. Click a zone to open it.
-- **Zone** lists the quests left in one zone: your current zone, or any zone from the
+- **By Zone** lists the quests left in one zone: your current zone, or any zone from the
   dropdown. Hover a quest for its details. Right-click to skip it or print it to chat.
 
 The window refreshes when you turn in a quest, level up or change zones. Esc closes it.
-The minimap button fades in and out with the other minimap controls. Drag it around the
-minimap's edge to move it.
+The minimap button comes from LibDBIcon, the library most addons use, so it fades in and out
+with the other minimap buttons. Drag it around the minimap's edge to move it.
 
 ## Settings
 
@@ -107,7 +108,8 @@ quest's listed value, whatever your level.
 | `ExaltedExpat.lua` | Core: saved variables, QuestieDB access, quest classification and the model functions (`ns.E`) that return plain tables |
 | `Chat.lua` | Slash commands and chat output, built on the core |
 | `UI.lua` | The window and the addon-menu entry, built on the core |
-| `Minimap.lua` | The minimap button |
+| `Minimap.lua` | The minimap button, registered with LibDBIcon |
+| `Libs/` | Bundled copies of LibStub, CallbackHandler-1.0, LibDataBroker-1.1 and LibDBIcon-1.0, under their own licenses |
 | `Options.lua` | The settings page under Options → AddOns |
 | `Blacklist.lua` | Generated subset of Questie's quest blacklist (see below) |
 | `tools/emulator_test.lua` | Offline smoke test that runs the slash commands against real QuestieDB data |
@@ -120,7 +122,7 @@ quest's listed value, whatever your level.
 | `.github/labels.json` | Conventional Commits labels; `.github/workflows/labels.yml` syncs them to GitHub |
 | `.github/workflows/pr-labels.yml` | Labels each PR from its Conventional Commits title |
 
-Only the `.toc`, the addon `.lua` files it lists and `LICENSE` matter in game; `tools/` is ignored
+Only the `.toc`, the `.lua` files it lists (`Libs/` included) and `LICENSE` matter in game; `tools/` is ignored
 by the client because the TOC doesn't list it.
 
 ## Development

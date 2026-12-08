@@ -112,7 +112,10 @@ comments, issue replies) before it's posted.
 ## Data
 
 - Quest data comes from **QuestieDB at runtime** (Forever build). Don't vendor its data.
-  `Blacklist.lua` is the only vendored piece. Regenerate it with `tools/gen_blacklist.lua`.
+  `Blacklist.lua` is the only vendored data. Regenerate it with `tools/gen_blacklist.lua`.
+- `Libs/` holds unmodified copies of LibStub, CallbackHandler-1.0, LibDataBroker-1.1 and
+  LibDBIcon-1.0. Lint, format and the offline test skip them. Update them by copying a newer
+  release, never by editing them.
 - Saved variables: `ExaltedExpatCharDB` (per character: tracked faction, skip list) and
   `ExaltedExpatDB` (account: display preferences like `coords`, `minimap` and `window`).
   A setting that's the same for every character belongs in the account table.
