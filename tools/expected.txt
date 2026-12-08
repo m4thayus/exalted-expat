@@ -46,7 +46,7 @@ Exalted Expat: Darnassus — Friendly, 36,740 to Exalted
   Area 1583: 1 at higher level (+100)
   Area 16667: 1 at higher level (+50)
   Now: 69 quests, +5,447 listed, +5,400.95 at your level. Later: 188, +13,543.5. Listed total 18,990.5 of 36,740 needed.
-  Short: every quest left adds about +31,662.75 (+18,990.5 from Darnassus quests, about +12,672.25 shared from other cities' quests), 5,077.25 short of Exalted. Cloth donations cover the rest.
+  Short: every quest left adds about +31,662.75 (+18,990.5 from Darnassus quests, about +12,672.25 shared from other cities' quests), 5,077.25 short of Exalted. That's about 102 Additional Runecloth turn-ins (2,040 Runecloth) from level 50.
   Zone figures are listed values; out-leveled quests give less. /expat next ranks zones, /expat <zone> for details.
 
 > /expat teldrassil all

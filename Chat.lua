@@ -55,6 +55,13 @@ local function starterText(id, homeZone)
   return name
 end
 
+local function clothText(p)
+  if not p.turnIns then
+    return "Cloth donations cover the rest."
+  end
+  return string.format("That's about %d %s turn-ins (%s Runecloth) from level %d.", p.turnIns, p.turnInName, fmtRep(p.runecloth), p.turnInLevel)
+end
+
 local function prospectusText(factionId)
   local p = E.prospectus(factionId)
   if not p then
@@ -67,15 +74,15 @@ local function prospectusText(factionId)
     return string.format("%sOn track:%s Exalted around level %d if you do each quest as it unlocks.", C.ok, C.r, p.level)
   end
   return string.format(
-    "%sShort:%s every quest left adds about +%s (+%s from %s quests, about +%s shared from other cities' quests), "
-      .. "%s short of Exalted. Cloth donations cover the rest.",
+    "%sShort:%s every quest left adds about +%s (+%s from %s quests, about +%s shared from other cities' quests), %s short of Exalted. %s",
     C.warn,
     C.r,
     fmtRep(p.available),
     fmtRep(p.direct),
     E.factionDisplayName(factionId),
     fmtRep(p.shared),
-    fmtRep(p.short)
+    fmtRep(p.short),
+    clothText(p)
   )
 end
 

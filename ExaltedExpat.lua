@@ -464,6 +464,27 @@ local CAPITALS_BY_SIDE = {
   Horde = { 76, 81, 68, 530 },
 }
 local SHARED_REP_FRACTION = 0.25
+local RUNECLOTH = 14047
+local RUNECLOTH_PER_TURN_IN = 20
+
+local function asksForRunecloth(questId)
+  local objectives = quests.objectives and quests.objectives(questId)
+  for _, item in ipairs(objectives and objectives[3] or {}) do
+    if item[1] == RUNECLOTH then
+      return true
+    end
+  end
+  return false
+end
+
+local function repeatableRuneclothTurnIn(factionId)
+  for _, entry in ipairs(factionIndex(factionId)) do
+    if quests.specialFlags(entry.id) % 2 == 1 and asksForRunecloth(entry.id) then
+      return { questId = entry.id, rep = entry.rep, level = quests.requiredLevel(entry.id) }
+    end
+  end
+  return nil
+end
 
 local function sameSideCapitals(factionId)
   local side = UnitFactionGroup and UnitFactionGroup "player"
@@ -555,6 +576,13 @@ function E.prospectus(factionId)
     end
   end
   outlook.short = standing.toExalted - outlook.available
+  local turnIn = repeatableRuneclothTurnIn(factionId)
+  if turnIn then
+    outlook.turnIns = math.ceil(outlook.short / turnIn.rep)
+    outlook.runecloth = outlook.turnIns * RUNECLOTH_PER_TURN_IN
+    outlook.turnInLevel = turnIn.level
+    outlook.turnInName = questName(turnIn.questId)
+  end
   return outlook
 end
 

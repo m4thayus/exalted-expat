@@ -9,8 +9,9 @@ Each `## X.Y.Z` section becomes the notes of the GitHub release tagged `vX.Y.Z`.
     through Revered, sized by each rank's share of the rep. A light fill shows where every
     quest left would take you.
   - An outlook line gives the level you'd reach Exalted at if you did each quest as it
-    unlocks, or how far short every quest left would leave you. It includes an estimate of
-    the 25% share from the other cities' quests on your side.
+    unlocks, or how far short every quest left would leave you and how many Runecloth
+    turn-ins would cover it. It includes an estimate of the 25% share from the other cities'
+    quests on your side.
   - **Next** ranks zones by the rep you can collect there at your level.
   - **Zone** lists one zone's quests with rep, quest giver, coordinates and missing
     prerequisites. Hover for details, right-click to skip.

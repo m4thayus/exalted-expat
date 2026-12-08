@@ -19,7 +19,8 @@ restyles it. Right-click the minimap button for the settings page.
   Revered, each as wide as its share of the rep to Exalted. The solid fill is your standing.
   The light fill is where every quest left would take you. Hover the bar for the numbers.
 - The outlook line says at which level you'd reach Exalted if you did each quest as it
-  unlocks. When every quest left isn't enough, it says how far short you'd be.
+  unlocks. When every quest left isn't enough, it says how far short you'd be and how many
+  repeatable Runecloth turn-ins (20 Runecloth each, from level 50) would cover the gap.
 - The outlook counts the quests that reward your faction directly, plus an estimate of the
   25% share Forever gives you from the other cities' quests on your side. The quest lists
   show only direct rep.

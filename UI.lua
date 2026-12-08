@@ -10,7 +10,7 @@ ns.UI = UI
 local FRAME_NAME = "ExaltedExpatFrame"
 local ICON = "Interface\\Icons\\INV_Misc_Map_01"
 UI.ICON = ICON
-local ROW_HEIGHT, HEADER_HEIGHT, NOTE_HEIGHT, OUTLOOK_HEIGHT = 38, 26, 34, 48
+local ROW_HEIGHT, HEADER_HEIGHT, NOTE_HEIGHT, OUTLOOK_HEIGHT = 38, 26, 34, 62
 
 local DIM = "|cff888888"
 local WARN = "|cffffaa33"
@@ -244,6 +244,13 @@ local function initRow(button, data)
   end
 end
 
+function UI.clothText(p)
+  if not p.turnIns then
+    return "Cloth donations cover the rest."
+  end
+  return string.format("That's about %d %s turn-ins (%s Runecloth) from level %d.", p.turnIns, p.turnInName, fmtRep(p.runecloth), p.turnInLevel)
+end
+
 function UI.prospectusText(factionId)
   local p = E.prospectus(factionId)
   if not p then
@@ -256,12 +263,13 @@ function UI.prospectusText(factionId)
     return string.format("%sOn track:|r Exalted around level %d if you do each quest as it unlocks.", OK, p.level)
   end
   return string.format(
-    "%sShort:|r every quest left adds about +%s (+%s direct, about +%s shared from other cities' quests), %s short of Exalted. Cloth donations cover the rest.",
+    "%sShort:|r every quest left adds about +%s (+%s direct, about +%s shared from other cities' quests), %s short of Exalted. %s",
     WARN,
     fmtRep(p.available),
     fmtRep(p.direct),
     fmtRep(p.shared),
-    fmtRep(p.short)
+    fmtRep(p.short),
+    UI.clothText(p)
   )
 end
 
