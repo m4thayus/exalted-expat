@@ -1,11 +1,7 @@
 name: PR labels
 
-# Labels a pull request from its Conventional Commits title: "feat(ui): ..." gets "feat",
-# "fix!: ..." gets "fix" and "breaking". Re-runs when the title is edited or the branch is
-# pushed. Uses pull_request (GitHub restricts pull_request_target on public repos by default):
-# PRs from branches in this repo get a token that can label; PRs from forks get a read-only
-# token, so for those it only warns.
 on:
+  # Not pull_request_target: GitHub blocks it on public repos by default.
   pull_request:
     types: [opened, edited, reopened, synchronize]
 

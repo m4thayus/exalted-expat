@@ -19,7 +19,7 @@ local WARN = "|cffffaa33"
 local OK = "|cff55dd55"
 local GOLD = "|cffffd100"
 
-local frame                 -- the window, built on first open
+local frame -- the window, built on first open
 local state = { tab = 1, zoneId = nil, dirty = true }
 
 ------------------------------------------------------------------------------------------
@@ -28,25 +28,36 @@ local state = { tab = 1, zoneId = nil, dirty = true }
 local function difficultyColor(level)
   if GetQuestDifficultyColor and level and level > 0 then
     local c = GetQuestDifficultyColor(level)
-    if c then return c.r, c.g, c.b end
+    if c then
+      return c.r, c.g, c.b
+    end
   end
   return 1, 0.82, 0
 end
 
-local function plural(n, word) return n .. " " .. word .. (n == 1 and "" or "s") end
+local function plural(n, word)
+  return n .. " " .. word .. (n == 1 and "" or "s")
+end
 
 local function starterLine(id, homeZone)
   local s = E.starter(id, homeZone)
   local text = s.name
-  if s.kind == "object" then text = text .. " (object)"
-  elseif s.kind == "item" then text = text .. " (item drop)" end
-  if E.showCoords() and s.coords then text = text .. "  " .. DIM .. E.coordsText(s.coords) .. "|r" end
+  if s.kind == "object" then
+    text = text .. " (object)"
+  elseif s.kind == "item" then
+    text = text .. " (item drop)"
+  end
+  if E.showCoords() and s.coords then
+    text = text .. "  " .. DIM .. E.coordsText(s.coords) .. "|r"
+  end
   return text
 end
 
 local function prereqNames(ids)
   local names = {}
-  for _, pre in ipairs(ids) do names[#names + 1] = E.questName(pre) end
+  for _, pre in ipairs(ids) do
+    names[#names + 1] = E.questName(pre)
+  end
   return table.concat(names, ", ")
 end
 
@@ -55,7 +66,9 @@ end
 
 local function showQuestTooltip(owner, row)
   local info = E.questInfo(row.id)
-  if not info then return end
+  if not info then
+    return
+  end
   GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
   GameTooltip:SetText(info.name, difficultyColor(info.level))
   GameTooltip:AddLine(string.format("Level %d, requires %d  (ID %d)", info.level, info.req, info.id), 1, 1, 1)
@@ -65,12 +78,16 @@ local function showQuestTooltip(owner, row)
     GameTooltip:AddLine("Starts with " .. s.name .. where, 0.8, 0.8, 0.8, true)
   end
   for _, r in ipairs(info.reps) do
-    GameTooltip:AddDoubleLine(E.factionDisplayName(r.faction), (r.amount > 0 and "+" or "") .. fmtRep(r.amount),
-      0.8, 0.8, 0.8, 1, 0.82, 0)
+    GameTooltip:AddDoubleLine(E.factionDisplayName(r.faction), (r.amount > 0 and "+" or "") .. fmtRep(r.amount), 0.8, 0.8, 0.8, 1, 0.82, 0)
   end
   if row.mult and row.mult < 1 then
-    GameTooltip:AddLine(string.format("Out-leveled: +%s at your level (%d%%)", fmtRep(row.rep * row.mult),
-      math.floor(row.mult * 100 + 0.5)), 1, 0.67, 0.2, true)
+    GameTooltip:AddLine(
+      string.format("Out-leveled: +%s at your level (%d%%)", fmtRep(row.rep * row.mult), math.floor(row.mult * 100 + 0.5)),
+      1,
+      0.67,
+      0.2,
+      true
+    )
   end
   if info.status == "blocked" and type(info.detail) == "table" then
     GameTooltip:AddLine("Needs: " .. prereqNames(info.detail), 1, 0.67, 0.2, true)
@@ -82,7 +99,7 @@ local function showQuestTooltip(owner, row)
   if info.skill then
     GameTooltip:AddLine(string.format("Needs profession skill %d at %d", info.skill[1], info.skill[2]), 1, 0.67, 0.2)
   end
-  GameTooltip:AddLine(" ")
+  GameTooltip:AddLine " "
   GameTooltip:AddLine("Right-click for options", 0.5, 0.5, 0.5)
   GameTooltip:Show()
 end
@@ -90,28 +107,40 @@ end
 local function showZoneTooltip(owner, e)
   GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
   GameTooltip:SetText(e.z.name)
-  if e.n > 0 then GameTooltip:AddLine(string.format("+%s from %s you can do now", fmtRep(e.now), plural(e.n, "quest")), 1, 1, 1) end
+  if e.n > 0 then
+    GameTooltip:AddLine(string.format("+%s from %s you can do now", fmtRep(e.now), plural(e.n, "quest")), 1, 1, 1)
+  end
   if e.soonN > 0 then
     GameTooltip:AddLine(string.format("+%s more within %d levels", fmtRep(e.soon), E.SOON_LEVELS), 0.6, 0.6, 0.6)
   end
-  if e.reduced > 0 then GameTooltip:AddLine(plural(e.reduced, "quest") .. " already reduced for your level", 1, 0.67, 0.2) end
-  GameTooltip:AddLine(" ")
+  if e.reduced > 0 then
+    GameTooltip:AddLine(plural(e.reduced, "quest") .. " already reduced for your level", 1, 0.67, 0.2)
+  end
+  GameTooltip:AddLine " "
   GameTooltip:AddLine("Click to see the quests", 0.5, 0.5, 0.5)
   GameTooltip:Show()
 end
 
 local function questMenu(owner, row)
-  if not (MenuUtil and MenuUtil.CreateContextMenu) then return end
+  if not (MenuUtil and MenuUtil.CreateContextMenu) then
+    return
+  end
   MenuUtil.CreateContextMenu(owner, function(_, root)
     root:CreateTitle(E.questName(row.id))
-    root:CreateButton("Skip this quest", function() E.setSkip(row.id, true) end)
-    root:CreateButton("Print details to chat", function() ns.handle("quest " .. row.id) end)
+    root:CreateButton("Skip this quest", function()
+      E.setSkip(row.id, true)
+    end)
+    root:CreateButton("Print details to chat", function()
+      ns.handle("quest " .. row.id)
+    end)
   end)
 end
 
 local function rowOnClick(self, button)
   local data = self.data
-  if not data then return end
+  if not data then
+    return
+  end
   if data.kind == "zone" then
     state.zoneId = data.entry.z.id
     UI.SelectTab(2)
@@ -122,31 +151,38 @@ end
 
 local function rowOnEnter(self)
   local data = self.data
-  if not data then return end
-  if data.kind == "quest" then showQuestTooltip(self, data.row)
-  elseif data.kind == "zone" then showZoneTooltip(self, data.entry) end
+  if not data then
+    return
+  end
+  if data.kind == "quest" then
+    showQuestTooltip(self, data.row)
+  elseif data.kind == "zone" then
+    showZoneTooltip(self, data.entry)
+  end
 end
 
-local function rowOnLeave() GameTooltip:Hide() end
+local function rowOnLeave()
+  GameTooltip:Hide()
+end
 
 local function initRow(button, data)
   if not button.built then
     button.Title = button:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     button.Title:SetPoint("TOPLEFT", 8, -4)
     button.Title:SetPoint("RIGHT", -70, 0)
-    button.Title:SetJustifyH("LEFT")
+    button.Title:SetJustifyH "LEFT"
     button.Title:SetWordWrap(false)
     button.Sub = button:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     button.Sub:SetPoint("TOPLEFT", button.Title, "BOTTOMLEFT", 0, -3)
     button.Sub:SetPoint("RIGHT", -8, 0)
-    button.Sub:SetJustifyH("LEFT")
+    button.Sub:SetJustifyH "LEFT"
     button.Sub:SetWordWrap(false)
     button.Value = button:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     button.Value:SetPoint("TOPRIGHT", -8, -4)
-    button.Value:SetJustifyH("RIGHT")
+    button.Value:SetJustifyH "RIGHT"
     local hl = button:CreateTexture(nil, "HIGHLIGHT")
-    hl:SetTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight")
-    hl:SetBlendMode("ADD")
+    hl:SetTexture "Interface\\QuestFrame\\UI-QuestTitleHighlight"
+    hl:SetBlendMode "ADD"
     hl:SetAllPoints()
     hl:SetAlpha(0.5)
     button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
@@ -157,8 +193,8 @@ local function initRow(button, data)
   end
   button.data = data
   button:EnableMouse(data.kind == "quest" or data.kind == "zone")
-  button.Value:SetText("")
-  button.Sub:SetText("")
+  button.Value:SetText ""
+  button.Sub:SetText ""
   button.Title:SetTextColor(1, 0.82, 0)
   button.Title:SetFontObject(data.kind == "header" and "GameFontHighlight" or "GameFontNormal")
   button.Sub:SetWordWrap(data.kind == "note")
@@ -166,9 +202,11 @@ local function initRow(button, data)
   if data.kind == "header" then
     button.Title:SetText(data.text)
     button.Title:SetTextColor(1, 1, 1)
-    if data.value then button.Value:SetText(data.value) end
+    if data.value then
+      button.Value:SetText(data.value)
+    end
   elseif data.kind == "note" then
-    button.Title:SetText("")
+    button.Title:SetText ""
     button.Sub:SetText(data.text)
   elseif data.kind == "zone" then
     local e = data.entry
@@ -180,8 +218,12 @@ local function initRow(button, data)
       local range = e.hi > 0 and (e.lo == e.hi and (", level " .. e.lo) or string.format(", levels %d-%d", e.lo, e.hi)) or ""
       parts[#parts + 1] = plural(e.n, "quest") .. range
     end
-    if e.soonN > 0 then parts[#parts + 1] = DIM .. "+" .. fmtRep(e.soon) .. " within " .. E.SOON_LEVELS .. " levels|r" end
-    if e.reduced > 0 then parts[#parts + 1] = WARN .. e.reduced .. " reduced|r" end
+    if e.soonN > 0 then
+      parts[#parts + 1] = DIM .. "+" .. fmtRep(e.soon) .. " within " .. E.SOON_LEVELS .. " levels|r"
+    end
+    if e.reduced > 0 then
+      parts[#parts + 1] = WARN .. e.reduced .. " reduced|r"
+    end
     button.Sub:SetText(table.concat(parts, "  ·  "))
   elseif data.kind == "quest" then
     local row = data.row
@@ -193,11 +235,16 @@ local function initRow(button, data)
     else
       button.Title:SetTextColor(difficultyColor(row.level))
       local value = "+" .. fmtRep(row.rep)
-      if row.mult and row.mult < 1 then value = WARN .. "+" .. fmtRep(row.rep * row.mult) .. "|r" end
+      if row.mult and row.mult < 1 then
+        value = WARN .. "+" .. fmtRep(row.rep * row.mult) .. "|r"
+      end
       button.Value:SetText(GOLD .. value .. "|r")
       local sub = starterLine(row.id, row.zone)
-      if row.status == "inlog" then sub = OK .. "In log|r  " .. sub
-      elseif row.status == "blocked" then sub = WARN .. "Needs " .. prereqNames(row.detail) .. "|r" end
+      if row.status == "inlog" then
+        sub = OK .. "In log|r  " .. sub
+      elseif row.status == "blocked" then
+        sub = WARN .. "Needs " .. prereqNames(row.detail) .. "|r"
+      end
       button.Sub:SetText(sub)
     end
   end
@@ -210,26 +257,29 @@ local function nextElements(factionId)
   local list = {}
   local ranked, other = E.nextZones(factionId)
   if #ranked == 0 then
-    list[#list + 1] = { kind = "note", height = NOTE_HEIGHT,
-      text = "Nothing in reach at level " .. E.player.level .. ". Type /expat to see what unlocks later." }
+    list[#list + 1] =
+      { kind = "note", height = NOTE_HEIGHT, text = "Nothing in reach at level " .. E.player.level .. ". Type /expat to see what unlocks later." }
     return list
   end
-  list[#list + 1] = { kind = "header", height = HEADER_HEIGHT, text = "Where to go next at level " .. E.player.level,
-    value = DIM .. "rep at your level|r" }
+  list[#list + 1] = { kind = "header", height = HEADER_HEIGHT, text = "Where to go next at level " .. E.player.level, value = DIM .. "rep at your level|r" }
   for i, e in ipairs(ranked) do
     list[#list + 1] = { kind = "zone", height = ROW_HEIGHT, entry = e, rank = i }
   end
   if other and other.n > 0 then
-    list[#list + 1] = { kind = "note", height = NOTE_HEIGHT, text = string.format(
-      "Plus +%s from class, profession and other quests (/expat class).", fmtRep(other.now)) }
+    list[#list + 1] =
+      { kind = "note", height = NOTE_HEIGHT, text = string.format("Plus +%s from class, profession and other quests (/expat class).", fmtRep(other.now)) }
   end
   return list
 end
 
 local function pickZone(factionId, zones)
-  if state.zoneId and zones[state.zoneId] then return zones[state.zoneId] end
+  if state.zoneId and zones[state.zoneId] then
+    return zones[state.zoneId]
+  end
   for _, z in pairs(zones) do
-    if E.isHere(z) and (#z.left > 0 or #z.later > 0) then return z end
+    if E.isHere(z) and (#z.left > 0 or #z.later > 0) then
+      return z
+    end
   end
   local ranked = E.nextZones(factionId)
   return ranked[1] and ranked[1].z or nil
@@ -247,9 +297,12 @@ local function zoneElements(factionId)
   end
   table.sort(z.left, E.byLevel)
   table.sort(z.later, E.byLevel)
-  list[#list + 1] = { kind = "header", height = HEADER_HEIGHT,
+  list[#list + 1] = {
+    kind = "header",
+    height = HEADER_HEIGHT,
     text = string.format("%d done, %d left, %d later", z.done, #z.left, #z.later),
-    value = #z.left > 0 and (GOLD .. "+" .. fmtRep(z.leftRep) .. "|r") or nil }
+    value = #z.left > 0 and (GOLD .. "+" .. fmtRep(z.leftRep) .. "|r") or nil,
+  }
   for _, row in ipairs(z.left) do
     list[#list + 1] = { kind = "quest", height = ROW_HEIGHT, row = row }
   end
@@ -257,16 +310,21 @@ local function zoneElements(factionId)
     list[#list + 1] = { kind = "note", height = NOTE_HEIGHT, text = "Nothing left here at your level." }
   end
   if #z.later > 0 then
-    list[#list + 1] = { kind = "header", height = HEADER_HEIGHT, text = "Later",
-      value = DIM .. "+" .. fmtRep(z.laterRep) .. "|r" }
+    list[#list + 1] = { kind = "header", height = HEADER_HEIGHT, text = "Later", value = DIM .. "+" .. fmtRep(z.laterRep) .. "|r" }
     for _, row in ipairs(z.later) do
       list[#list + 1] = { kind = "quest", height = ROW_HEIGHT, row = row, later = true }
     end
   end
   if #z.ineligible > 0 then
-    list[#list + 1] = { kind = "note", height = NOTE_HEIGHT, text = string.format(
-      "%s hidden (race or class, blacklist, repeatable, skipped). /expat %s all lists them.",
-      plural(#z.ineligible, "quest"), z.name:lower()) }
+    list[#list + 1] = {
+      kind = "note",
+      height = NOTE_HEIGHT,
+      text = string.format(
+        "%s hidden (race or class, blacklist, repeatable, skipped). /expat %s all lists them.",
+        plural(#z.ineligible, "quest"),
+        z.name:lower()
+      ),
+    }
   end
   return list
 end
@@ -277,18 +335,25 @@ end
 local function updateHeader(factionId)
   local h = frame.Header
   if not factionId then
-    h.Faction:SetText("No faction tracked")
+    h.Faction:SetText "No faction tracked"
     h.Bar:Hide()
     return
   end
   h.Faction:SetText(E.factionDisplayName(factionId))
   local s = E.standing(factionId)
-  if not s then h.Bar:Hide(); return end
+  if not s then
+    h.Bar:Hide()
+    return
+  end
   h.Bar:Show()
   h.Bar:SetMinMaxValues(0, s.exalted)
   h.Bar:SetValue(math.max(0, math.min(s.current, s.exalted)))
   local color = FACTION_BAR_COLORS and s.reaction and FACTION_BAR_COLORS[s.reaction]
-  if color then h.Bar:SetStatusBarColor(color.r, color.g, color.b) else h.Bar:SetStatusBarColor(0, 0.6, 0.1) end
+  if color then
+    h.Bar:SetStatusBarColor(color.r, color.g, color.b)
+  else
+    h.Bar:SetStatusBarColor(0, 0.6, 0.1)
+  end
   if s.toExalted <= 0 then
     h.Bar.Text:SetText(s.label .. " — done!")
   else
@@ -305,26 +370,40 @@ local function updateZoneDropdown(factionId)
   elseif state.tab == 2 and factionId and state.zoneId and state.zones and state.zones[state.zoneId] then
     frame.Caption:SetText(state.zones[state.zoneId].name) -- only seen when the dropdown is missing
   else
-    frame.Caption:SetText("")
+    frame.Caption:SetText ""
   end
-  if not dd then return end
+  if not dd then
+    return
+  end
   dd:SetShown(picking)
-  if not picking then return end
+  if not picking then
+    return
+  end
   local zones = state.zones or {}
   local list = {}
   for _, z in pairs(zones) do
-    if z.id > 0 and (#z.left > 0 or #z.later > 0) then list[#list + 1] = z end
+    if z.id > 0 and (#z.left > 0 or #z.later > 0) then
+      list[#list + 1] = z
+    end
   end
-  table.sort(list, function(a, b) return a.name < b.name end)
+  table.sort(list, function(a, b)
+    return a.name < b.name
+  end)
   dd:SetupMenu(function(_, root)
     for _, z in ipairs(list) do
       local label = z.name .. (#z.left > 0 and ("  " .. DIM .. "(" .. #z.left .. ")|r") or "")
-      root:CreateRadio(label, function() return state.zoneId == z.id end,
-        function() state.zoneId = z.id; UI.Refresh() end)
+      root:CreateRadio(label, function()
+        return state.zoneId == z.id
+      end, function()
+        state.zoneId = z.id
+        UI.Refresh()
+      end)
     end
   end)
   local current = state.zoneId and zones[state.zoneId]
-  if dd.OverrideText then dd:OverrideText(current and current.name or "Choose a zone") end
+  if dd.OverrideText then
+    dd:OverrideText(current and current.name or "Choose a zone")
+  end
 end
 
 ------------------------------------------------------------------------------------------
@@ -358,11 +437,17 @@ local function buildTabs()
     else
       tab:SetPoint("LEFT", frame.Tabs[i - 1], "RIGHT", 3, 0)
     end
-    tab:SetScript("OnClick", function(self) UI.SelectTab(self:GetID()) end)
-    if PanelTemplates_TabResize then PanelTemplates_TabResize(tab, 0) end
+    tab:SetScript("OnClick", function(self)
+      UI.SelectTab(self:GetID())
+    end)
+    if PanelTemplates_TabResize then
+      PanelTemplates_TabResize(tab, 0)
+    end
     frame.Tabs[i] = tab
   end
-  if PanelTemplates_SetNumTabs then PanelTemplates_SetNumTabs(frame, #names) end
+  if PanelTemplates_SetNumTabs then
+    PanelTemplates_SetNumTabs(frame, #names)
+  end
 end
 
 local function build()
@@ -372,12 +457,20 @@ local function build()
   frame:SetClampedToScreen(true)
   frame:SetMovable(true)
   frame:EnableMouse(true)
-  frame:RegisterForDrag("LeftButton")
+  frame:RegisterForDrag "LeftButton"
   frame:SetScript("OnDragStart", frame.StartMoving)
-  frame:SetScript("OnDragStop", function(self) self:StopMovingOrSizing(); savePosition() end)
-  if frame.SetTitle then frame:SetTitle("Exalted Expat") end
-  if frame.SetPortraitToAsset then frame:SetPortraitToAsset(ICON)
-  elseif ButtonFrameTemplate_HidePortrait then ButtonFrameTemplate_HidePortrait(frame) end
+  frame:SetScript("OnDragStop", function(self)
+    self:StopMovingOrSizing()
+    savePosition()
+  end)
+  if frame.SetTitle then
+    frame:SetTitle "Exalted Expat"
+  end
+  if frame.SetPortraitToAsset then
+    frame:SetPortraitToAsset(ICON)
+  elseif ButtonFrameTemplate_HidePortrait then
+    ButtonFrameTemplate_HidePortrait(frame)
+  end
   tinsert(UISpecialFrames, FRAME_NAME) -- Esc closes it
   restorePosition()
 
@@ -393,12 +486,12 @@ local function build()
   h.Bar:SetPoint("TOPLEFT", h.Faction, "BOTTOMLEFT", 0, -6)
   h.Bar:SetPoint("RIGHT", h, "RIGHT", -4, 0)
   h.Bar:SetHeight(14)
-  h.Bar:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar")
+  h.Bar:SetStatusBarTexture "Interface\\TargetingFrame\\UI-StatusBar"
   local bg = h.Bar:CreateTexture(nil, "BACKGROUND")
   bg:SetAllPoints()
   bg:SetColorTexture(0, 0, 0, 0.5)
   h.Bar.Text = h.Bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  h.Bar.Text:SetPoint("CENTER")
+  h.Bar.Text:SetPoint "CENTER"
 
   -- The inset holds the list; move its top down below the header.
   local inset = frame.Inset
@@ -411,7 +504,7 @@ local function build()
   frame.Caption = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   frame.Caption:SetPoint("BOTTOMLEFT", inset, "TOPLEFT", 8, 9)
   frame.Caption:SetPoint("RIGHT", frame, "RIGHT", -12, 0)
-  frame.Caption:SetJustifyH("LEFT")
+  frame.Caption:SetJustifyH "LEFT"
   local ok, dd = pcall(CreateFrame, "DropdownButton", nil, frame, "WowStyle1DropdownTemplate")
   if ok and dd and dd.SetupMenu then
     dd:SetPoint("BOTTOMLEFT", inset, "TOPLEFT", 4, 3)
@@ -426,7 +519,9 @@ local function build()
   scrollBar:SetPoint("TOPLEFT", scrollBox, "TOPRIGHT", 4, 0)
   scrollBar:SetPoint("BOTTOMLEFT", scrollBox, "BOTTOMRIGHT", 4, 0)
   local view = CreateScrollBoxListLinearView()
-  view:SetElementExtentCalculator(function(_, data) return data.height end)
+  view:SetElementExtentCalculator(function(_, data)
+    return data.height
+  end)
   view:SetElementInitializer("Button", initRow)
   ScrollUtil.InitScrollBoxListWithScrollBar(scrollBox, scrollBar, view)
   frame.ScrollBox = scrollBox
@@ -435,26 +530,37 @@ local function build()
   frame.Footer = frame:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
   frame.Footer:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 12, 8)
   frame.Footer:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -12, 8)
-  frame.Footer:SetJustifyH("LEFT")
+  frame.Footer:SetJustifyH "LEFT"
 
   buildTabs()
-  frame:SetScript("OnShow", function() if state.dirty then UI.Refresh() end end)
+  frame:SetScript("OnShow", function()
+    if state.dirty then
+      UI.Refresh()
+    end
+  end)
   frame:Hide()
 end
 
 function UI.Refresh()
-  if not frame then return end
-  if not frame:IsShown() then state.dirty = true; return end
+  if not frame then
+    return
+  end
+  if not frame:IsShown() then
+    state.dirty = true
+    return
+  end
   state.dirty = false
-  if not E.ready() then return end
+  if not E.ready() then
+    return
+  end
   E.refreshLevel()
   local factionId = E.db().faction
   updateHeader(factionId)
 
   local elements
   if not factionId then
-    elements = { { kind = "note", height = NOTE_HEIGHT,
-      text = "Pick the faction you're working on with /expat faction <name>, e.g. /expat faction darnassus." } }
+    elements =
+      { { kind = "note", height = NOTE_HEIGHT, text = "Pick the faction you're working on with /expat faction <name>, e.g. /expat faction darnassus." } }
   elseif state.tab == 1 then
     elements = nextElements(factionId)
   else
@@ -462,38 +568,60 @@ function UI.Refresh()
   end
   updateZoneDropdown(factionId)
 
-  frame.ScrollBox:SetDataProvider(CreateDataProvider(elements),
-    ScrollBoxConstants and ScrollBoxConstants.RetainScrollPosition or nil)
+  frame.ScrollBox:SetDataProvider(CreateDataProvider(elements), ScrollBoxConstants and ScrollBoxConstants.RetainScrollPosition or nil)
 
-  local rule = E.penaltyOff() and "Rep shown as listed." or
-    string.format("Rep at your level: full up to %d levels over a quest.", E.repGap())
+  local rule = E.penaltyOff() and "Rep shown as listed." or string.format("Rep at your level: full up to %d levels over a quest.", E.repGap())
   frame.Footer:SetText(rule .. "  /expat help")
 end
 
 function UI.SelectTab(i)
-  if not frame then return end
-  if state.tab ~= i and frame.ScrollBox.ScrollToBegin then frame.ScrollBox:ScrollToBegin() end
+  if not frame then
+    return
+  end
+  if state.tab ~= i and frame.ScrollBox.ScrollToBegin then
+    frame.ScrollBox:ScrollToBegin()
+  end
   state.tab = i
-  if PanelTemplates_SetTab then PanelTemplates_SetTab(frame, i) end
+  if PanelTemplates_SetTab then
+    PanelTemplates_SetTab(frame, i)
+  end
   state.dirty = true
   UI.Refresh()
 end
 
 function UI.Toggle()
-  if not frame then build(); UI.SelectTab(state.tab) end
-  if frame:IsShown() then frame:Hide() else state.dirty = true; frame:Show() end
+  if not frame then
+    build()
+    UI.SelectTab(state.tab)
+  end
+  if frame:IsShown() then
+    frame:Hide()
+  else
+    state.dirty = true
+    frame:Show()
+  end
 end
 
 function UI.Open(tab)
-  if not frame then build() end
-  if tab then state.tab = tab end
-  if not frame:IsShown() then frame:Show() end
+  if not frame then
+    build()
+  end
+  if tab then
+    state.tab = tab
+  end
+  if not frame:IsShown() then
+    frame:Show()
+  end
   UI.SelectTab(state.tab)
 end
 
 E.onChange(function(reason)
-  if reason == "faction" then state.zoneId = nil end
-  if reason == "zone" and state.tab == 2 then state.zoneId = nil end
+  if reason == "faction" then
+    state.zoneId = nil
+  end
+  if reason == "zone" and state.tab == 2 then
+    state.zoneId = nil
+  end
   UI.Refresh()
 end)
 
@@ -507,15 +635,14 @@ end
 
 function ExaltedExpat_OnAddonCompartmentEnter(_, owner)
   GameTooltip:SetOwner(owner or UIParent, "ANCHOR_LEFT")
-  GameTooltip:SetText("Exalted Expat")
+  GameTooltip:SetText "Exalted Expat"
   local factionId = E.ready() and E.db() and E.db().faction
   if not factionId then
     GameTooltip:AddLine("No faction tracked yet.", 0.8, 0.8, 0.8)
   else
     E.refreshLevel()
     local s = E.standing(factionId)
-    local standing = s and (s.toExalted > 0 and string.format("%s, %s to Exalted", s.label, fmtRep(s.toExalted))
-      or (s.label .. ", done!")) or ""
+    local standing = s and (s.toExalted > 0 and string.format("%s, %s to Exalted", s.label, fmtRep(s.toExalted)) or (s.label .. ", done!")) or ""
     GameTooltip:AddDoubleLine(E.factionDisplayName(factionId), standing, 1, 0.82, 0, 1, 1, 1)
     local ranked = E.nextZones(factionId)
     if ranked[1] then

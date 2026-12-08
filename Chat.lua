@@ -7,29 +7,50 @@ local E = ns.E
 local fmtRep, normalize = E.fmtRep, E.normalize
 
 local C = {
-  head = "|cff66ccff", dim = "|cff888888", ok = "|cff55dd55", warn = "|cffffaa33",
-  bad = "|cffff5555", rep = "|cffffd100", r = "|r",
+  head = "|cff66ccff",
+  dim = "|cff888888",
+  ok = "|cff55dd55",
+  warn = "|cffffaa33",
+  bad = "|cffff5555",
+  rep = "|cffffd100",
+  r = "|r",
 }
 
-local function out(msg) DEFAULT_CHAT_FRAME:AddMessage(msg) end
-local function say(msg) out(C.head .. "Exalted Expat:" .. C.r .. " " .. msg) end
+local function out(msg)
+  DEFAULT_CHAT_FRAME:AddMessage(msg)
+end
+local function say(msg)
+  out(C.head .. "Exalted Expat:" .. C.r .. " " .. msg)
+end
 
-local function questName(id) return E.questName(id) end
-local function factionDisplayName(id) return E.factionDisplayName(id) end
+local function questName(id)
+  return E.questName(id)
+end
+local function factionDisplayName(id)
+  return E.factionDisplayName(id)
+end
 
 local function standingLine(factionId)
   local s = E.standing(factionId)
-  if not s then return nil end
-  if s.toExalted <= 0 then return C.ok .. s.label .. C.r .. " (done!)" end
+  if not s then
+    return nil
+  end
+  if s.toExalted <= 0 then
+    return C.ok .. s.label .. C.r .. " (done!)"
+  end
   return string.format("%s, %s to Exalted", s.label, fmtRep(s.toExalted)), s.toExalted
 end
 
 local function starterText(id, homeZone)
   local s = E.starter(id, homeZone)
   local name = s.name
-  if s.kind == "object" then name = name .. " (object)"
-  elseif s.kind == "item" then return name .. " (item drop)"
-  elseif not s.kind then return name end
+  if s.kind == "object" then
+    name = name .. " (object)"
+  elseif s.kind == "item" then
+    return name .. " (item drop)"
+  elseif not s.kind then
+    return name
+  end
   if E.showCoords() and s.coords then
     return name .. " " .. C.dim .. "(" .. E.coordsText(s.coords) .. ")" .. C.r
   end
@@ -60,7 +81,9 @@ local function printSummary(factionId)
     out("  " .. C.ok .. "Complete:" .. C.r .. " " .. table.concat(complete, ", "))
   end
   local nowText = "+" .. fmtRep(t.leftRep) .. " listed"
-  if t.leftEff < t.leftRep - 0.001 then nowText = nowText .. ", +" .. fmtRep(t.leftEff) .. " at your level" end
+  if t.leftEff < t.leftRep - 0.001 then
+    nowText = nowText .. ", +" .. fmtRep(t.leftEff) .. " at your level"
+  end
   local line = string.format("  Now: %d quests, %s. Later: %d, +%s.", t.left, nowText, t.later, fmtRep(t.laterRep))
   if toExalted then
     line = line .. string.format(" Listed total %s of %s needed.", fmtRep(t.leftRep + t.laterRep), fmtRep(toExalted))
@@ -72,24 +95,42 @@ end
 local function printRow(row)
   local Q = E.Q()
   local tag = ""
-  if row.status == "inlog" then tag = " " .. C.ok .. "[in log]" .. C.r end
-  out(string.format("  [%d] %s %s(%d)%s %s+%s%s — %s%s", row.level, questName(row.id), C.dim, row.id, C.r,
-    C.rep, fmtRep(row.rep), C.r, starterText(row.id, row.zone), tag))
+  if row.status == "inlog" then
+    tag = " " .. C.ok .. "[in log]" .. C.r
+  end
+  out(
+    string.format(
+      "  [%d] %s %s(%d)%s %s+%s%s — %s%s",
+      row.level,
+      questName(row.id),
+      C.dim,
+      row.id,
+      C.r,
+      C.rep,
+      fmtRep(row.rep),
+      C.r,
+      starterText(row.id, row.zone),
+      tag
+    )
+  )
   if row.status == "blocked" then
     local names = {}
-    for _, pre in ipairs(row.detail) do names[#names + 1] = questName(pre) .. " (" .. pre .. ")" end
+    for _, pre in ipairs(row.detail) do
+      names[#names + 1] = questName(pre) .. " (" .. pre .. ")"
+    end
     out("      " .. C.warn .. "needs: " .. C.r .. table.concat(names, ", "))
   end
   if row.mult and row.level > 0 then
     if row.mult < 1 then
-      out(string.format("      %sout-leveled: +%s now (%d%%)%s", C.warn, fmtRep(row.rep * row.mult),
-        math.floor(row.mult * 100 + 0.5), C.r))
+      out(string.format("      %sout-leveled: +%s now (%d%%)%s", C.warn, fmtRep(row.rep * row.mult), math.floor(row.mult * 100 + 0.5), C.r))
     elseif E.lastFullLevel(row.level) - E.player.level <= 3 and E.player.level < E.MAX_LEVEL then
       out(string.format("      %sfull rep until level %d%s", C.dim, E.lastFullLevel(row.level), C.r))
     end
   end
   local skill = Q.requiredSkill(row.id)
-  if skill then out(string.format("      %sneeds profession skill %d at %d%s", C.warn, skill[1], skill[2], C.r)) end
+  if skill then
+    out(string.format("      %sneeds profession skill %d at %d%s", C.warn, skill[1], skill[2], C.r))
+  end
   local minRep = Q.requiredMinRep(row.id)
   if minRep then
     out(string.format("      %sneeds %s rep %s%s", C.warn, factionDisplayName(minRep[1]), fmtRep(minRep[2]), C.r))
@@ -99,14 +140,15 @@ end
 local function printZone(factionId, query, showAll)
   local matches = E.zoneMatches(factionId, query)
   if #matches == 0 then
-    say("no " .. factionDisplayName(factionId) .. " quests found in a zone matching \"" .. query .. "\".")
+    say("no " .. factionDisplayName(factionId) .. ' quests found in a zone matching "' .. query .. '".')
     return
   end
   for _, z in ipairs(matches) do
-    say(string.format("%s%s%s — %s: %d done, %d left, %d later",
-      C.rep, z.name, C.r, factionDisplayName(factionId), z.done, #z.left, #z.later))
+    say(string.format("%s%s%s — %s: %d done, %d left, %d later", C.rep, z.name, C.r, factionDisplayName(factionId), z.done, #z.left, #z.later))
     table.sort(z.left, E.byLevel)
-    for _, row in ipairs(z.left) do printRow(row) end
+    for _, row in ipairs(z.left) do
+      printRow(row)
+    end
     if #z.later > 0 then
       table.sort(z.later, E.byLevel)
       local names = {}
@@ -118,19 +160,19 @@ local function printZone(factionId, query, showAll)
     if #z.ineligible > 0 then
       if showAll then
         for _, row in ipairs(z.ineligible) do
-          out(string.format("  %s%s (%d): %s%s", C.dim, questName(row.id), row.id,
-            row.status == "skipped" and "skipped by you" or row.detail, C.r))
+          out(string.format("  %s%s (%d): %s%s", C.dim, questName(row.id), row.id, row.status == "skipped" and "skipped by you" or row.detail, C.r))
         end
       else
-        out(string.format("  %s%d hidden (race/class, blacklist, repeatable, skipped). /expat %s all to list.%s",
-          C.dim, #z.ineligible, query, C.r))
+        out(string.format("  %s%d hidden (race/class, blacklist, repeatable, skipped). /expat %s all to list.%s", C.dim, #z.ineligible, query, C.r))
       end
     end
   end
 end
 
 local function levelRange(lo, hi)
-  if lo == hi then return "level " .. lo end
+  if lo == hi then
+    return "level " .. lo
+  end
   return string.format("levels %d-%d", lo, hi)
 end
 
@@ -158,56 +200,81 @@ local function printNext(factionId, count)
     out(string.format("  %d. %s%s: %s", i, e.z.name, here, table.concat(parts, "; ")))
   end
   if #ranked > count then
-    out(string.format("  %s%d more zone%s. /expat next %d to see them.%s", C.dim, #ranked - count,
-      #ranked - count == 1 and "" or "s", #ranked, C.r))
+    out(string.format("  %s%d more zone%s. /expat next %d to see them.%s", C.dim, #ranked - count, #ranked - count == 1 and "" or "s", #ranked, C.r))
   end
   if other and other.n > 0 then
     out(string.format("  %sPlus +%s from class, profession and other quests (/expat class).%s", C.dim, fmtRep(other.now), C.r))
   end
-  local rule = E.penaltyOff() and "out-level reduction off"
-    or string.format("full rep up to %d levels over a quest", E.repGap())
+  local rule = E.penaltyOff() and "out-level reduction off" or string.format("full rep up to %d levels over a quest", E.repGap())
   out(C.dim .. "  Rep shown at your level (" .. rule .. "; /expat penalty). /expat <zone> for the quests." .. C.r)
 end
 
 local function printExpiring(factionId, window)
   local x = E.expiring(factionId, window)
   if E.penaltyOff() then
-    say("the out-level reduction is off (/expat penalty on), so nothing expires.")
+    say "the out-level reduction is off (/expat penalty on), so nothing expires."
     return
   end
   if x.future <= E.player.level then
-    say("you're at the level cap; rep from quests won't drop any further.")
+    say "you're at the level cap; rep from quests won't drop any further."
     return
   end
 
   local hereName = GetZoneText and GetZoneText() or ""
   if #x.list == 0 then
-    say(string.format("nothing outside %s loses %s rep by level %d.", hereName ~= "" and hereName or "this zone",
-      factionDisplayName(factionId), x.future))
+    say(string.format("nothing outside %s loses %s rep by level %d.", hereName ~= "" and hereName or "this zone", factionDisplayName(factionId), x.future))
   else
-    say(string.format("%s rep that drops by level %d, outside %s", factionDisplayName(factionId), x.future,
-      hereName ~= "" and hereName or "this zone"))
+    say(string.format("%s rep that drops by level %d, outside %s", factionDisplayName(factionId), x.future, hereName ~= "" and hereName or "this zone"))
     for i, e in ipairs(x.list) do
       if i > 8 then
-        out(string.format("  %s%d more zones.%s", C.dim, #x.list - 8, C.r)); break
+        out(string.format("  %s%d more zones.%s", C.dim, #x.list - 8, C.r))
+        break
       end
       local extra = e.already > 0 and string.format("; %s%d already reduced%s", C.warn, e.already, C.r) or ""
-      out(string.format("  %s: %d quest%s, %s+%s%s now, %s+%s%s at %d %s(-%s)%s; first drop at level %d%s",
-        e.z.name, e.n, e.n == 1 and "" or "s", C.rep, fmtRep(e.now), C.r, C.rep, fmtRep(e.after), C.r, x.future,
-        C.bad, fmtRep(e.lost), C.r, e.firstDrop, extra))
+      out(
+        string.format(
+          "  %s: %d quest%s, %s+%s%s now, %s+%s%s at %d %s(-%s)%s; first drop at level %d%s",
+          e.z.name,
+          e.n,
+          e.n == 1 and "" or "s",
+          C.rep,
+          fmtRep(e.now),
+          C.r,
+          C.rep,
+          fmtRep(e.after),
+          C.r,
+          x.future,
+          C.bad,
+          fmtRep(e.lost),
+          C.r,
+          e.firstDrop,
+          extra
+        )
+      )
     end
   end
   if x.here then
-    out(string.format("  %sAlso here in %s: %d quest%s, -%s by level %d.%s", C.dim, x.here.z.name, x.here.n,
-      x.here.n == 1 and "" or "s", fmtRep(x.here.lost), x.future, C.r))
+    out(
+      string.format(
+        "  %sAlso here in %s: %d quest%s, -%s by level %d.%s",
+        C.dim,
+        x.here.z.name,
+        x.here.n,
+        x.here.n == 1 and "" or "s",
+        fmtRep(x.here.lost),
+        x.future,
+        C.r
+      )
+    )
   end
-  out(string.format("  %sFull rep up to %d levels over a quest (/expat penalty). /expat <zone> shows each quest's last full-rep level.%s",
-    C.dim, E.repGap(), C.r))
+  out(
+    string.format("  %sFull rep up to %d levels over a quest (/expat penalty). /expat <zone> shows each quest's last full-rep level.%s", C.dim, E.repGap(), C.r)
+  )
 end
 
 local function printPenalty()
   if E.penaltyOff() then
-    say("out-level reduction is off; all figures are listed values. /expat penalty on to turn it back on.")
+    say "out-level reduction is off; all figures are listed values. /expat penalty on to turn it back on."
   else
     say(string.format("full rep while you're up to %d levels above a quest, then -20%% per level down to 10%%.", E.repGap()))
     out(C.dim .. "  /expat penalty <levels> to change, /expat penalty off to ignore it, /expat penalty reset for 5." .. C.r)
@@ -216,11 +283,16 @@ end
 
 local function printQuest(id)
   local info = E.questInfo(id)
-  if not info then say("QuestieDB has no quest " .. id .. "."); return end
+  if not info then
+    say("QuestieDB has no quest " .. id .. ".")
+    return
+  end
   local detail = info.detail
   if type(detail) == "table" then
     local names = {}
-    for _, pre in ipairs(detail) do names[#names + 1] = questName(pre) .. " (" .. pre .. ")" end
+    for _, pre in ipairs(detail) do
+      names[#names + 1] = questName(pre) .. " (" .. pre .. ")"
+    end
     detail = "needs " .. table.concat(names, ", ")
   end
   local reps = {}
@@ -228,112 +300,161 @@ local function printQuest(id)
     reps[#reps + 1] = factionDisplayName(r.faction) .. " " .. (r.amount > 0 and "+" or "") .. fmtRep(r.amount)
   end
   say(string.format("%s (%d): %s%s", info.name, id, info.status, detail and (" — " .. detail) or ""))
-  out(string.format("  level %d (requires %d), %s, from %s", info.level, info.req, info.zoneName,
-    starterText(id, info.zone)))
-  if #reps > 0 then out("  rewards: " .. table.concat(reps, ", ")) end
+  out(string.format("  level %d (requires %d), %s, from %s", info.level, info.req, info.zoneName, starterText(id, info.zone)))
+  if #reps > 0 then
+    out("  rewards: " .. table.concat(reps, ", "))
+  end
 end
 
 ------------------------------------------------------------------------------------------
 -- Commands
 
 local function help()
-  say("commands")
-  out("  /expat — summary by zone for your tracked faction")
-  out("  /expat ui — open or close the window")
-  out("  /expat <zone> [all] — quests left in a zone (all: also hidden ones and why)")
-  out("  /expat here — same, for the zone you're in")
-  out("  /expat next [n] — zones ranked by the rep you can get there at your level")
-  out("  /expat expiring [levels] — quests elsewhere that lose rep within the next few levels (default 3)")
-  out("  /expat coords [on, off] — show where each quest starts (on by default)")
-  out("  /expat penalty [levels, off, on, reset] — how out-leveled quests are reduced")
-  out("  /expat faction <name> — track a faction (e.g. darnassus, stormwind)")
-  out("  /expat quest <id> — why a quest is or isn't listed")
-  out("  /expat skip <id> | unskip <id> | skips — your manual skip list")
+  say "commands"
+  out "  /expat — summary by zone for your tracked faction"
+  out "  /expat ui — open or close the window"
+  out "  /expat <zone> [all] — quests left in a zone (all: also hidden ones and why)"
+  out "  /expat here — same, for the zone you're in"
+  out "  /expat next [n] — zones ranked by the rep you can get there at your level"
+  out "  /expat expiring [levels] — quests elsewhere that lose rep within the next few levels (default 3)"
+  out "  /expat coords [on, off] — show where each quest starts (on by default)"
+  out "  /expat penalty [levels, off, on, reset] — how out-leveled quests are reduced"
+  out "  /expat faction <name> — track a faction (e.g. darnassus, stormwind)"
+  out "  /expat quest <id> — why a quest is or isn't listed"
+  out "  /expat skip <id> | unskip <id> | skips — your manual skip list"
 end
 
 local function needFaction()
   local db = E.db()
-  if db.faction then return db.faction end
-  say("no faction set. Use /expat faction <name>, e.g. /expat faction darnassus")
+  if db.faction then
+    return db.faction
+  end
+  say "no faction set. Use /expat faction <name>, e.g. /expat faction darnassus"
   return nil
 end
 
 local function handle(msg)
-  if not E.ready() then say("QuestieDB isn't available, so there's nothing to check."); return end
+  if not E.ready() then
+    say "QuestieDB isn't available, so there's nothing to check."
+    return
+  end
   E.refreshLevel()
   local db, gdb = E.db(), E.gdb()
-  local cmd, rest = (msg or ""):match("^%s*(%S*)%s*(.-)%s*$")
+  local cmd, rest = (msg or ""):match "^%s*(%S*)%s*(.-)%s*$"
   cmd = cmd:lower()
 
   if cmd == "help" or cmd == "?" then
     help()
   elseif cmd == "ui" or cmd == "window" then
-    if ns.UI and ns.UI.Toggle then ns.UI.Toggle() else say("the window isn't available.") end
+    if ns.UI and ns.UI.Toggle then
+      ns.UI.Toggle()
+    else
+      say "the window isn't available."
+    end
   elseif cmd == "faction" then
     if rest == "" then
-      if db.faction then say("tracking " .. factionDisplayName(db.faction) .. ".") else needFaction() end
+      if db.faction then
+        say("tracking " .. factionDisplayName(db.faction) .. ".")
+      else
+        needFaction()
+      end
       return
     end
     local id, err = E.resolveFaction(rest)
     if not id then
-      say(err == "ambiguous" and ("\"" .. rest .. "\" matches more than one faction; be more specific.")
-        or ("unknown faction \"" .. rest .. "\"."))
+      say(err == "ambiguous" and ('"' .. rest .. '" matches more than one faction; be more specific.') or ('unknown faction "' .. rest .. '".'))
       return
     end
     E.setFaction(id)
     say("now tracking " .. factionDisplayName(id) .. ".")
   elseif cmd == "quest" then
     local id = tonumber(rest)
-    if id then printQuest(id) else say("usage: /expat quest <id>") end
+    if id then
+      printQuest(id)
+    else
+      say "usage: /expat quest <id>"
+    end
   elseif cmd == "skip" or cmd == "unskip" then
     local id = tonumber(rest)
-    if not id then say("usage: /expat " .. cmd .. " <id>"); return end
+    if not id then
+      say("usage: /expat " .. cmd .. " <id>")
+      return
+    end
     E.setSkip(id, cmd == "skip")
     say(string.format("%s %s (%d).", cmd == "skip" and "skipping" or "no longer skipping", questName(id), id))
   elseif cmd == "coords" then
     local arg = rest:lower()
-    if arg == "on" then E.setCoords(true)
-    elseif arg == "off" then E.setCoords(false)
-    elseif arg == "" then E.setCoords(not E.showCoords())
-    else say("usage: /expat coords [on, off]"); return end
+    if arg == "on" then
+      E.setCoords(true)
+    elseif arg == "off" then
+      E.setCoords(false)
+    elseif arg == "" then
+      E.setCoords(not E.showCoords())
+    else
+      say "usage: /expat coords [on, off]"
+      return
+    end
     say(E.showCoords() and "showing quest-giver coordinates." or "hiding quest-giver coordinates.")
   elseif cmd == "penalty" then
     local arg = rest:lower()
-    if arg == "off" then gdb.penaltyOff = true
-    elseif arg == "on" then gdb.penaltyOff = nil
-    elseif arg == "reset" then gdb.penaltyOff, gdb.fullRepGap = nil, nil
+    if arg == "off" then
+      gdb.penaltyOff = true
+    elseif arg == "on" then
+      gdb.penaltyOff = nil
+    elseif arg == "reset" then
+      gdb.penaltyOff, gdb.fullRepGap = nil, nil
     elseif tonumber(arg) and tonumber(arg) >= 0 and tonumber(arg) <= 60 then
       gdb.penaltyOff, gdb.fullRepGap = nil, math.floor(tonumber(arg))
     elseif arg ~= "" then
-      say("usage: /expat penalty <levels>, off, on or reset"); return
+      say "usage: /expat penalty <levels>, off, on or reset"
+      return
     end
-    if arg ~= "" then E.changed("penalty") end
+    if arg ~= "" then
+      E.changed "penalty"
+    end
     printPenalty()
   elseif cmd == "next" and (rest == "" or tonumber(rest)) then
     local factionId = needFaction()
-    if not factionId then return end
+    if not factionId then
+      return
+    end
     printNext(factionId, math.max(1, math.floor(tonumber(rest) or 5)))
   elseif cmd == "expiring" and (rest == "" or tonumber(rest)) then
     local factionId = needFaction()
-    if not factionId then return end
+    if not factionId then
+      return
+    end
     printExpiring(factionId, math.max(1, math.floor(tonumber(rest) or 3)))
   elseif cmd == "skips" then
     local ids = {}
-    for id in pairs(db.skip) do ids[#ids + 1] = id end
+    for id in pairs(db.skip) do
+      ids[#ids + 1] = id
+    end
     table.sort(ids)
-    if #ids == 0 then say("skip list is empty."); return end
-    say("skipped:")
-    for _, id in ipairs(ids) do out(string.format("  %s (%d)", questName(id), id)) end
+    if #ids == 0 then
+      say "skip list is empty."
+      return
+    end
+    say "skipped:"
+    for _, id in ipairs(ids) do
+      out(string.format("  %s (%d)", questName(id), id))
+    end
   else
     local factionId = needFaction()
-    if not factionId then return end
+    if not factionId then
+      return
+    end
     if cmd == "" then
       printSummary(factionId)
     else
       local query, showAll = msg, false
-      local trimmed = query:match("^(.-)%s+[Aa][Ll][Ll]%s*$")
-      if trimmed then query, showAll = trimmed, true end
-      if normalize(query) == "here" then query = GetZoneText() end
+      local trimmed = query:match "^(.-)%s+[Aa][Ll][Ll]%s*$"
+      if trimmed then
+        query, showAll = trimmed, true
+      end
+      if normalize(query) == "here" then
+        query = GetZoneText()
+      end
       printZone(factionId, query, showAll)
     end
   end

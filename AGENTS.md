@@ -2,27 +2,92 @@
 
 Notes for coding agents (and humans) changing this addon. User-facing docs are in `README.md`.
 
+## Writing
+
+Applies to docs, commit messages, PR descriptions and code comments. The style is
+Simplified Technical English (ASD-STE100), structural rules only. Precise technical terms
+are fine, and so are contractions.
+
+- Lead with the verdict: the answer or recommendation in the first two sentences.
+- One idea per sentence. Active voice with a named actor. No semicolons.
+- Use a list for three or more steps or conditions.
+- Pick one name for a thing and reuse it. Don't rotate synonyms.
+- Don't stack hedges, and don't compress a hedge into a fact. "This may fail" is not "this fails".
+- No marketing adjectives (seamless, robust, powerful). Give the measurement or delete it.
+
+## Recording decisions
+
+- Capture the why. A decision, a deferral or a trade-off is recorded with its reasoning.
+- The commit message is the default home for a why. The PR description carries the argument.
+- Write a snapshot, not a changelog. State what holds today. Never narrate the change
+  ("now does X", "used to", "was"). The diff carries the history. `CHANGELOG.md` is the one
+  place for release history.
+- This repo is public. Keep commit messages to what changed and the durable why.
+
+## Comments in code
+
+- Comments are code smells. A comment marks a place where the code failed to say something.
+  Fix the code: rename, split, extract a function, or add a test whose failure states the rule.
+  Aim for zero.
+- When you prune a comment, prune the code. A shorter comment marks the same failure.
+- A comment you still want after trying to fix the code needs a reason in the PR description:
+  the fact it states and why code can't state it. The PR review decides whether it stays.
+- Configuration meets a lower bar, not no bar. Decode what a vendor's setting name hides
+  (an abbreviation, jargon, a third-party convention) and say why this value when the choice
+  isn't obvious. Never restate the setting. Never keep a rejected setting commented out.
+- A sync comment states one fact twice, and only across a boundary code can't cross (another
+  repo, another language). Share a constant or a test first. Otherwise write it at both ends,
+  each naming the other, and only for an invariant.
+
+## Naming
+
+- Files and modules: prefer one word. Add a qualifier only when the short name would collide
+  or mislead. Spell words out (`handler`, never `hdlr`). No date prefixes.
+- When a file mirrors an exported name, that ecosystem's convention wins (`ExaltedExpat.toc`
+  must match the addon folder).
+
+## Cleanup
+
+Leave the files you touch better than you found them. When a change makes something
+redundant (a dead parameter, an unused export, a forwarding alias), remove it in the same
+change. Re-scan the edited files before calling the work done. This isn't a license to
+refactor untouched code: a cleanup that would balloon the change becomes a follow-up note.
+
+## Review
+
+The pull request is the review. Changes land on `main` through a PR, never by a direct push,
+except repo settings and CI that the owner asks for. Keep commits small and self-describing,
+so each one reads on its own in the PR.
+
+An agent working for the owner shows the wording of anything that goes to other people (PR
+comments, issue replies) before it's posted.
+
 ## Commits
 
 - One logical change per commit, with a body that says what changed and why.
 - Use [Conventional Commits](https://www.conventionalcommits.org/) for commit subjects and PR
   titles: `type(scope): summary`, lowercase, imperative, no trailing period. Types: `feat`,
-  `fix`, `refactor`, `docs`, `test`, `ci`, `chore`. Scopes are optional; use the area touched
+  `fix`, `refactor`, `docs`, `test`, `ci`, `chore`. Scopes are optional. Use the area touched
   (`ui`, `chat`, `core`, `data`, `release`). Mark breaking changes with `!` (`feat!:`) and a
   `BREAKING CHANGE:` footer, e.g. for saved-variable changes that drop old settings.
 - Credit the agent with a `Co-Authored-By:` trailer. Do **not** add session links or other
   tool-run URLs (`Claude-Session:` and similar) to commit messages.
 - Bump `## Version` in `ExaltedExpat.toc` for any change meant to be installed, and add a
   matching `## X.Y.Z` section to `CHANGELOG.md` (it becomes the release notes).
-- Releases: push an annotated tag `vX.Y.Z` that matches the TOC version; the Release
+- Releases: push an annotated tag `vX.Y.Z` that matches the TOC version. The Release
   workflow builds the zip and publishes it. Don't tag without the owner's go-ahead.
 - Don't rewrite pushed history unless the owner asks.
+- PRs merge by squash. The PR title becomes the commit subject on `main` and the description
+  becomes its body, so the title follows Conventional Commits and the description holds the why.
+  Commits inside a PR still stay small, because the review reads them one by one.
+- Update a PR branch from `main` by merging `main` into it. The squash discards those merge
+  commits, so rebasing a pushed branch gains nothing.
 
 ## Runtime constraints
 
 - WoW runs **Lua 5.1**: no `goto`, no `//` or bitwise operators, no `utf8` library. Use
   `loadstring`, not `load`, for strings.
-- Race masks exceed 32 bits (Skyborne uses bits 32/33), so never use `bit.band`; use the
+- Race masks exceed 32 bits (Skyborne uses bits 32/33), so never use `bit.band`. Use the
   `hasBit` helper in `ExaltedExpat.lua`.
 - In chat text, `|` starts an escape code (`|r` resets color, `|c` sets it, `|n`, `|H`, `|T`...).
   Don't write a literal `|` before a letter in user-facing strings: `[on|reset]` prints as
@@ -45,7 +110,7 @@ Notes for coding agents (and humans) changing this addon. User-facing docs are i
 ## Data
 
 - Quest data comes from **QuestieDB at runtime** (Forever build). Don't vendor its data.
-  `Blacklist.lua` is the only vendored piece; regenerate it with `tools/gen_blacklist.lua`.
+  `Blacklist.lua` is the only vendored piece. Regenerate it with `tools/gen_blacklist.lua`.
 - Saved variables: `ExaltedExpatCharDB` (per character: tracked faction, skip list) and
   `ExaltedExpatDB` (account: settings that reflect game rules, like the out-level penalty,
   and display preferences like `coords`). Game-wide rules belong in the account table.
@@ -54,31 +119,25 @@ Notes for coding agents (and humans) changing this addon. User-facing docs are i
 
 - The addon tracks quests whose main reward is the chosen faction's rep. The ~25% share
   Forever gives the other cities of your side is **intentionally not modeled** beyond what
-  QuestieDB already lists; it would flood the lists with minor entries.
+  QuestieDB already lists, because it would flood the lists with minor entries.
 - Rep figures are a planning aid, not an exact count.
 - Open question: whether Forever reduces rep for out-leveled quests. Classic does (full up
-  to 5 levels over, then -20%/level to 10%); player reports suggest Forever gives full rep.
+  to 5 levels over, then -20%/level to 10%). Player reports suggest Forever gives full rep.
   `/expat penalty` and `/expat expiring` depend on the answer, so check before building
   more on that rule.
 
 ## Testing
 
-There's no build step. Before committing behavior changes:
+There's no build step. `make check` runs lint, the format check and the tests, and CI runs
+the same target on every PR.
 
-1. Clone QuestieDB (`git clone --depth 1 https://github.com/Questie/QuestieDB`) and run from its
-   root:
-
-   ```sh
-   ./tools/lua-binary/linux-x64/lua /path/to/ExaltedExpat/tools/emulator_test.lua \
-     /path/to/ExaltedExpat /path/to/ExaltedExpat/tools/fixture_completed.txt 13
-   ```
-
-   The emulator persona is `forever` (it was `camelot` in older QuestieDB).
+1. Run `make format` and `make check` before committing.
 2. Add `run(...)` lines to `tools/emulator_test.lua` for new commands, including edge cases
    (bad arguments, level 60, settings off).
-3. Diff the output of existing commands against the previous run; unrelated output should
-   not change.
-4. The test stubs `C_Map.GetAreaInfo`, `C_Reputation.GetFactionDataByID` and
+3. An intended output change means `tools/test.sh --update`. Read the diff of
+   `tools/expected.txt` first: unrelated lines must not change.
+4. A new client global goes in `.luacheckrc`, so luacheck still catches typos in the rest.
+5. The test stubs `C_Map.GetAreaInfo`, `C_Reputation.GetFactionDataByID` and
    `C_QuestLog.GetLogIndexForQuestID`, so anything relying on them still needs an in-game check.
 
 ## Installing a change
