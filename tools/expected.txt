@@ -534,5 +534,6 @@ Exalted Expat: showing quest-giver coordinates.
 > ui: settings opened at Exalted Expat
 > /expat options
 
-> ui: minimap button built: true
-> ui: minimap setting after hiding: false
+> ui: minimap icon registered: true, position: 90
+> ui: settings opened at Exalted Expat
+> ui: minimap setting after hiding: false, icon shown: false

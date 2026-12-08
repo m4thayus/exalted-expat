@@ -12,12 +12,11 @@ local client = {
   "DEFAULT_CHAT_FRAME",
   "FACTION_BAR_COLORS",
   "GameTooltip",
+  "LibStub",
   "GetQuestDifficultyColor",
-  "GetCursorPosition",
   "GetZoneText",
   "MenuUtil",
   "MinimalSliderWithSteppersMixin",
-  "Minimap",
   "PanelTemplates_SetNumTabs",
   "PanelTemplates_SetTab",
   "PanelTemplates_TabResize",
@@ -34,7 +33,7 @@ local client = {
 
 std = "lua51"
 max_line_length = 160
-exclude_files = { ".cache/" }
+exclude_files = { ".cache/", "Libs/" }
 
 globals = {
   "ExaltedExpatDB",

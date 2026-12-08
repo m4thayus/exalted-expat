@@ -102,18 +102,24 @@ if not loadstring then
   loadstring = load
 end
 
+function LibStub() end
+
 local ns = {}
+local function isVendoredLibrary(file)
+  return file:match "^Libs\\" ~= nil
+end
+
 local function loadAddonFilesInTocOrder()
   for line in io.lines(addonDir .. "/ExaltedExpat.toc") do
     local file = line:match "^%s*([^#%s][^%s]*%.lua)%s*$"
-    if file then
+    if file and not isVendoredLibrary(file) then
       assert(loadfile(addonDir .. "/" .. file))("ExaltedExpat", ns)
     end
   end
 end
 loadAddonFilesInTocOrder()
 ExaltedExpatCharDB = { fullRepGap = 4, penaltyOff = true }
-ExaltedExpatDB = { classicPenalty = true, fullRepGap = 3 }
+ExaltedExpatDB = { classicPenalty = true, fullRepGap = 3, minimap = { angle = 90 } }
 handlers[1](nil, "ADDON_LOADED", "ExaltedExpat")
 for _, saved in ipairs { ExaltedExpatCharDB, ExaltedExpatDB } do
   assert(saved.fullRepGap == nil and saved.penaltyOff == nil and saved.classicPenalty == nil, "out-level settings must be dropped on load")

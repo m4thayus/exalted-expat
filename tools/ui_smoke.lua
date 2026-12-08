@@ -176,18 +176,27 @@ return function(ns, run)
       print("> ui: settings opened at " .. tostring(id))
     end,
   }
-  Minimap = stub "Minimap"
-  Minimap.GetCenter = function()
-    return 100, 100
-  end
-  Minimap.GetFrameLevel = function()
-    return 1
-  end
-  Minimap.GetEffectiveScale = function()
-    return 1
-  end
-  GetCursorPosition = function()
-    return 100, 200
+  local minimapIcons = {}
+  local libraries = {
+    ["LibDataBroker-1.1"] = {
+      NewDataObject = function(_, _, object)
+        return object
+      end,
+    },
+    ["LibDBIcon-1.0"] = {
+      Register = function(_, name, object, db)
+        minimapIcons[name] = { object = object, db = db, shown = not db.hide }
+      end,
+      Show = function(_, name)
+        minimapIcons[name].shown = true
+      end,
+      Hide = function(_, name)
+        minimapIcons[name].shown = false
+      end,
+    },
+  }
+  LibStub = function(name)
+    return libraries[name]
   end
   local menuTitles = {}
   MenuUtil = {
@@ -310,8 +319,10 @@ return function(ns, run)
   ns.E.changed "login"
   print("> ui: settings registered: " .. table.concat(settingNames, "; "))
   run "options"
-  print("> ui: minimap button built: " .. tostring(_G.ExaltedExpatMinimapButton ~= nil))
+  local icon = minimapIcons.ExaltedExpat
+  print("> ui: minimap icon registered: " .. tostring(icon ~= nil and icon.shown) .. ", position: " .. tostring(icon.db.minimapPos))
+  icon.object.OnClick(nil, "RightButton")
   ns.MinimapButton.setShown(false)
-  print("> ui: minimap setting after hiding: " .. tostring(ns.MinimapButton.isShown()))
+  print("> ui: minimap setting after hiding: " .. tostring(ns.MinimapButton.isShown()) .. ", icon shown: " .. tostring(icon.shown))
   ns.MinimapButton.setShown(true)
 end
