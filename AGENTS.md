@@ -113,7 +113,7 @@ comments, issue replies) before it's posted.
 
 - Quest data comes from **QuestieDB at runtime** (Forever build). Don't vendor its data.
   `Blacklist.lua` is the only vendored data. Regenerate it with `tools/gen_blacklist.lua`.
-- `Libs/` holds unmodified copies of LibStub, CallbackHandler-1.0, LibDataBroker-1.1 and
+- `libs/` holds unmodified copies of LibStub, CallbackHandler-1.0, LibDataBroker-1.1 and
   LibDBIcon-1.0. Lint, format and the offline test skip them. Take each one from its upstream
   repo, never from another addon's bundled copy, which can be out of date:
   - LibStub and CallbackHandler-1.0: the Ace3 repo (`repos.curseforge.com/wow/ace3`, mirrored
