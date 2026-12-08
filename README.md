@@ -25,9 +25,12 @@ restyles it. Right-click the minimap button for the settings page.
 - The outlook counts every quest QuestieDB lists for your faction. That includes the share
   some of Forever's new quests give the other cities on your side, because QuestieDB lists
   those shares too.
+- **Current** lists the quests left in the zone you're in, and follows you as you travel.
 - **Next** ranks zones by the rep you can collect there at your level. Click a zone to open it.
-- **By Zone** lists the quests left in one zone: your current zone, or any zone from the
-  dropdown. Hover a quest for its details. Right-click to skip it or print it to chat.
+- **By Zone** lists the quests left in the zone you pick from the dropdown. It starts on your
+  current zone and keeps your pick when you travel.
+
+Hover a quest for its details. Right-click it to skip it or print it to chat.
 
 The window refreshes when you turn in a quest, level up or change zones. Esc closes it.
 The minimap button comes from LibDBIcon, the library most addons use, so it fades in and out

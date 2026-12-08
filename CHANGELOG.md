@@ -11,6 +11,7 @@ Each `## X.Y.Z` section becomes the notes of the GitHub release tagged `vX.Y.Z`.
   - An outlook line gives the level you'd reach Exalted at if you did each quest as it
     unlocks, or how far short every quest left would leave you and how many Runecloth
     turn-ins would cover it.
+  - **Current** lists the quests left in the zone you're in.
   - **Next** ranks zones by the rep you can collect there at your level.
   - **By Zone** lists one zone's quests with rep, quest giver, coordinates and missing
     prerequisites. Hover for details, right-click to skip.
