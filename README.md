@@ -1,13 +1,46 @@
 # Exalted Expat
 
-Chat-only checklist of the reputation quests a character still has left for one faction,
-filtered to that character's race and class. Built for getting another race's mount
+A checklist of the reputation quests a character still has left for one faction, filtered
+to that character's race and class, in a window or in chat. Built for getting another race's mount
 (Darnassus sabers on a Skyborne, Stormwind horses on someone else, and so on) in
 World of Warcraft: Forever.
 
-It's not a quest guide: no map pins, no arrows, no tracker. It does print where each quest
-starts as plain coordinates, which you can turn off with `/expat coords off`. You quest on your own and run
-`/expat` when you think you've finished an area.
+It's not a quest guide: no map pins, no arrows, no tracker. It shows where each quest starts
+as plain coordinates, which `/expat coords off` hides. You quest on your own and check the
+list when you think you've finished an area.
+
+## The window
+
+`/expat ui`, the minimap button, or Exalted Expat in the minimap's addon menu opens a window
+built from Blizzard's own UI templates, so it matches the stock interface and any skin that
+restyles it. Right-click the minimap button for the settings page.
+
+- The header shows the tracked faction and a bar with one segment per rank, Neutral through
+  Revered, each as wide as its share of the rep to Exalted. The solid fill and the white
+  mark are your standing. The blue fill, in the rested XP color, is where every quest left
+  would take you. Hover the bar for the numbers.
+- The outlook line says at which level you'd reach Exalted if you did each quest as it
+  unlocks. When every quest left isn't enough, it says how far short you'd be and how many
+  repeatable Runecloth turn-ins (20 Runecloth each, from level 50) would cover the gap.
+- The outlook counts every quest QuestieDB lists for your faction. That includes the share
+  some of Forever's new quests give the other cities on your side, because QuestieDB lists
+  those shares too.
+- **Current** lists the quests left in the zone you're in, and follows you as you travel.
+- **Next** ranks zones by the rep you can collect there at your level. Click a zone to open it.
+- **By Zone** lists the quests left in the zone you pick from the dropdown. It starts on your
+  current zone and keeps your pick when you travel.
+
+Hover a quest for its details. Right-click it to skip it or print it to chat.
+
+The window refreshes when you turn in a quest, level up or change zones. Esc closes it.
+The minimap button comes from LibDBIcon, the library most addons use, so it fades in and out
+with the other minimap buttons. Drag it around the minimap's edge to move it.
+
+## Settings
+
+Options → AddOns → Exalted Expat (or `/expat options`) has the tracked faction, quest-giver
+coordinates and the minimap button. The faction is per character. The rest apply to the whole
+account.
 
 ## Install
 
@@ -37,14 +70,14 @@ To check QuestieDB loaded: `/run print(QuestDB and QuestDB.name(938))` should pr
 
 | Command | What it does |
 | --- | --- |
+| `/expat ui` | Open or close the window |
+| `/expat options` | Open the settings page |
 | `/expat` | Summary by zone: quests left now, quests that unlock at a higher level, zones complete, listed rep vs. what you need for Exalted |
 | `/expat <zone>` | Every quest left in that zone: level, ID, rep, who starts it and where (coordinates), and any unfinished prerequisite |
 | `/expat <zone> all` | Same, plus the hidden quests and why each is hidden |
 | `/expat here` | `/expat <zone>` for the zone you're standing in |
 | `/expat next [n]` | Where to go next: zones ranked by the rep you can collect there at your level (top 5 by default) |
-| `/expat expiring [levels]` | Zones other than yours whose quests will lose rep within the next few levels (default 3), ranked by rep lost |
 | `/expat coords [on, off]` | Show or hide quest-giver coordinates in the lists (on by default; no arg toggles) |
-| `/expat penalty [levels, off, on, reset]` | Show or change the out-leveled rep rule (see below) |
 | `/expat faction <name>` | Track a faction. Prefix match, shortest name wins (`storm` → Stormwind) |
 | `/expat quest <id>` | Why one quest is or isn't listed |
 | `/expat skip <id>` / `unskip <id>` / `skips` | Your own skip list, for anything the data gets wrong |
@@ -66,25 +99,21 @@ prerequisites aren't done are still listed, with the missing prerequisite named.
 
 ## Out-leveled quests
 
-In Classic, a quest gives full reputation while you're at most 5 levels above it. Each level
-past that costs 20% of the listed value, down to a floor of 10% (so 6 over gives 80%, 9 over
-20%, 10 or more 10%). `next`, `expiring`, the per-quest lines in `/expat <zone>` and the
-"at your level" total in the summary all use this rule. The zone lines in the plain `/expat`
-summary are still listed values.
-
-Nobody has documented Forever's exact behavior yet, and some Classic Era players reported the
-penalty starting earlier after patch 1.14. Treat the rule as an estimate. If a turn-in gives
-less than expected, `/expat penalty 3` (or whatever gap matches) adjusts it;
-`/expat penalty off` ignores the reduction entirely. The setting is account-wide, since the
-game's rule is the same for every character. The tracked faction and skip list stay per
-character.
+Forever gives full reputation for quests you've out-leveled. A level 1 Stormwind quest, A
+Threat Within, paid its full 50 rep to a level 25 character. So every rep figure is the
+quest's listed value, whatever your level.
 
 ## Project layout
 
 | Path | Purpose |
 | --- | --- |
 | `ExaltedExpat.toc` | Addon manifest: interface version, dependency on QuestieDB, saved variables, load order |
-| `ExaltedExpat.lua` | All addon logic: quest classification, zone roll-up, chat output, slash commands |
+| `ExaltedExpat.lua` | Core: saved variables, QuestieDB access, quest classification and the model functions (`ns.E`) that return plain tables |
+| `Chat.lua` | Slash commands and chat output, built on the core |
+| `UI.lua` | The window and the addon-menu entry, built on the core |
+| `Minimap.lua` | The minimap button, registered with LibDBIcon |
+| `Libs/` | Bundled copies of LibStub, CallbackHandler-1.0, LibDataBroker-1.1 and LibDBIcon-1.0, under their own licenses |
+| `Options.lua` | The settings page under Options → AddOns |
 | `Blacklist.lua` | Generated subset of Questie's quest blacklist (see below) |
 | `tools/emulator_test.lua` | Offline smoke test that runs the slash commands against real QuestieDB data |
 | `tools/fixture_completed.txt` | Completed-quest IDs used by the offline test |
@@ -96,7 +125,7 @@ character.
 | `.github/labels.json` | Conventional Commits labels; `.github/workflows/labels.yml` syncs them to GitHub |
 | `.github/workflows/pr-labels.yml` | Labels each PR from its Conventional Commits title |
 
-Only the `.toc`, the two addon `.lua` files and `LICENSE` matter in game; `tools/` is ignored
+Only the `.toc`, the `.lua` files it lists (`Libs/` included) and `LICENSE` matter in game; `tools/` is ignored
 by the client because the TOC doesn't list it.
 
 ## Development
@@ -148,7 +177,8 @@ The tests need Lua 5.1 (`brew install lua@5.1` on macOS, `apt install lua5.1` on
 `tools/emulator_test.lua` loads QuestieDB (Forever, Source mode) in QuestieDB's own client
 emulator, stubs the WoW APIs the addon uses, and runs the commands for a Skyborne Hunter at
 levels 13, 18, 22 and 60. `tools/fixture_completed.txt` marks the Teldrassil and Darnassus
-quests done.
+quests done. `tools/ui_smoke.lua` then runs the window against stand-in frames. It checks
+that every row, tooltip and menu path runs, but not the layout.
 
 ## Data and licensing
 

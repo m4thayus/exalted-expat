@@ -49,7 +49,7 @@ jobs:
       - name: Build the addon zip
         run: |
           mkdir -p dist/ExaltedExpat
-          cp ExaltedExpat.toc ExaltedExpat.lua Blacklist.lua LICENSE README.md dist/ExaltedExpat/
+          cp -r ExaltedExpat.toc *.lua Libs LICENSE README.md dist/ExaltedExpat/
           (cd dist && zip -r "ExaltedExpat-$TAG.zip" ExaltedExpat)
 
       - name: Release notes from the tagged changelog, else from main's

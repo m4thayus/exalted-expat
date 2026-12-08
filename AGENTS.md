@@ -98,24 +98,44 @@ comments, issue replies) before it's posted.
 - Changing `## SavedVariables*` or other TOC lines needs a full client restart, not `/reload`.
   Say so when handing over such a change.
 
+## Code layout
+
+- `ExaltedExpat.lua` is the core (`ns.E`): state, QuestieDB access, classification and model
+  functions that return plain tables. It never formats output.
+- `Chat.lua` turns model results into chat lines and owns the slash commands.
+- `UI.lua` is the window, `Minimap.lua` the minimap button, and `Options.lua` the settings page
+  (Blizzard's Settings API, with proxy settings that call the core's setters).
+- New views (the window) read the same model functions. Don't duplicate quest logic in them.
+- Call `E.changed(reason)` after changing saved state so open views refresh.
+- Files load in TOC order. The offline test reads the TOC, so a new file only needs a TOC line.
+
 ## Data
 
 - Quest data comes from **QuestieDB at runtime** (Forever build). Don't vendor its data.
-  `Blacklist.lua` is the only vendored piece. Regenerate it with `tools/gen_blacklist.lua`.
+  `Blacklist.lua` is the only vendored data. Regenerate it with `tools/gen_blacklist.lua`.
+- `Libs/` holds unmodified copies of LibStub, CallbackHandler-1.0, LibDataBroker-1.1 and
+  LibDBIcon-1.0. Lint, format and the offline test skip them. Take each one from its upstream
+  repo, never from another addon's bundled copy, which can be out of date:
+  - LibStub and CallbackHandler-1.0: the Ace3 repo (`repos.curseforge.com/wow/ace3`, mirrored
+    at `github.com/WoWUIDev/Ace3`).
+  - LibDataBroker-1.1: `github.com/tekkub/libdatabroker-1-1`.
+  - LibDBIcon-1.0: the latest tag in `repos.curseforge.com/wow/libdbicon-1-0`.
+  Update a library by copying a newer release, never by editing it.
 - Saved variables: `ExaltedExpatCharDB` (per character: tracked faction, skip list) and
-  `ExaltedExpatDB` (account: settings that reflect game rules, like the out-level penalty,
-  and display preferences like `coords`). Game-wide rules belong in the account table.
+  `ExaltedExpatDB` (account: display preferences like `coords`, `minimap` and `window`).
+  A setting that's the same for every character belongs in the account table.
 
 ## Scope decisions
 
-- The addon tracks quests whose main reward is the chosen faction's rep. The ~25% share
-  Forever gives the other cities of your side is **intentionally not modeled** beyond what
-  QuestieDB already lists, because it would flood the lists with minor entries.
+- The addon counts the rep QuestieDB lists for each quest, nothing more. Some of Forever's
+  new quests share their rep with the other cities on your side, and QuestieDB lists those
+  shares. In game, Nibbled-On Book paid Stormwind 50 and the other cities 12 or 13, matching
+  QuestieDB's 12.5. Classic quests share nothing: Kobold Camp Cleanup paid Stormwind 100 and
+  Darnassus 0. So don't estimate extra shared rep on top of QuestieDB's data.
 - Rep figures are a planning aid, not an exact count.
-- Open question: whether Forever reduces rep for out-leveled quests. Classic does (full up
-  to 5 levels over, then -20%/level to 10%). Player reports suggest Forever gives full rep.
-  `/expat penalty` and `/expat expiring` depend on the answer, so check before building
-  more on that rule.
+- Forever gives full rep for out-leveled quests. The owner turned in A Threat Within (level 1,
+  +50 Stormwind) at level 25 and got the full 50, where Classic's rule would pay 5. So the
+  addon has no out-level rule, and every figure is the listed rep.
 
 ## Testing
 

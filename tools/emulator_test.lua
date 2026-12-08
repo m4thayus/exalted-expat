@@ -1,8 +1,5 @@
--- Offline smoke test: loads QuestieDB (Forever, Source mode) in QuestieDB's own emulator,
--- stubs the handful of WoW APIs Exalted Expat uses, and runs the slash commands.
--- Run from the QuestieDB repo root:
---   lua <path>/emulator_test.lua <path-to-ExaltedExpat> <completed-ids-file> [level]
 local addonDir, completedFile, level = arg[1], arg[2], tonumber(arg[3] or 13)
+assert(addonDir and completedFile, "usage (from a QuestieDB checkout): lua emulator_test.lua <addon-dir> <completed-ids-file> [level]")
 local client = dofile "emulator/client.lua"
 local emulator = dofile "emulator/metadata.lua"
 local config = dofile "src/config.lua"
@@ -67,12 +64,17 @@ C_Map = {
     return areaNames[id]
   end,
 }
+local reputation = 5260
 C_Reputation = {
   GetFactionDataByID = function(id)
-    return { name = id == 69 and "Darnassus" or nil, currentStanding = 5260, reaction = 5 }
+    return { name = id == 69 and "Darnassus" or nil, currentStanding = reputation, reaction = 5 }
   end,
 }
+FACTION_STANDING_LABEL4 = "Neutral"
 FACTION_STANDING_LABEL5 = "Friendly"
+FACTION_STANDING_LABEL6 = "Honored"
+FACTION_STANDING_LABEL7 = "Revered"
+FACTION_STANDING_LABEL8 = "Exalted"
 UnitRace = function()
   return "Skyborne", "Skyborne", 95
 end
@@ -100,14 +102,28 @@ if not loadstring then
   loadstring = load
 end
 
+function LibStub() end
+
 local ns = {}
-for _, file in ipairs { "Blacklist.lua", "ExaltedExpat.lua" } do
-  assert(loadfile(addonDir .. "/" .. file))("ExaltedExpat", ns)
+local function isVendoredLibrary(file)
+  return file:match "^Libs\\" ~= nil
 end
-ExaltedExpatCharDB = { fullRepGap = 4 } -- 0.2.0 per-character setting, should move to the account
+
+local function loadAddonFilesInTocOrder()
+  for line in io.lines(addonDir .. "/ExaltedExpat.toc") do
+    local file = line:match "^%s*([^#%s][^%s]*%.lua)%s*$"
+    if file and not isVendoredLibrary(file) then
+      assert(loadfile(addonDir .. "/" .. file))("ExaltedExpat", ns)
+    end
+  end
+end
+loadAddonFilesInTocOrder()
+ExaltedExpatCharDB = { fullRepGap = 4, penaltyOff = true }
+ExaltedExpatDB = { classicPenalty = true, fullRepGap = 3, minimap = { angle = 90 } }
 handlers[1](nil, "ADDON_LOADED", "ExaltedExpat")
-assert(ExaltedExpatDB.fullRepGap == 4 and ExaltedExpatCharDB.fullRepGap == nil, "penalty setting not migrated")
-ExaltedExpatDB.fullRepGap = nil
+for _, saved in ipairs { ExaltedExpatCharDB, ExaltedExpatDB } do
+  assert(saved.fullRepGap == nil and saved.penaltyOff == nil and saved.classicPenalty == nil, "out-level settings must be dropped on load")
+end
 handlers[1](nil, "PLAYER_LOGIN")
 
 local function run(cmd)
@@ -137,27 +153,21 @@ run "skips"
 run "darnassus"
 run "here"
 run "next"
-run "penalty"
 level, zoneText = 22, "Darkshore"
 run "next 3"
 run "darkshore"
-run "penalty 3"
-assert(ExaltedExpatDB.fullRepGap == 3 and ExaltedExpatCharDB.fullRepGap == nil, "penalty not account-wide")
-run "next 3"
-run "penalty off"
-run "next 3"
-run "penalty reset"
-run "penalty bogus"
-level, zoneText = 18, "Ashenvale"
+run "penalty"
 run "expiring"
-run "expiring 6"
 level, zoneText = 13, "Teldrassil"
-run "expiring"
-run "penalty off"
-run "expiring"
-run "penalty reset"
-level = 60
-run "expiring"
-level = 13
+reputation = 30000
+run ""
+reputation = 42000
+run ""
+reputation = 5260
 run "faction storm"
 run "faction"
+
+local function enterZone(name)
+  zoneText = name
+end
+dofile(addonDir .. "/tools/ui_smoke.lua")(ns, run, enterZone)

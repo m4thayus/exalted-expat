@@ -2,6 +2,30 @@
 
 Each `## X.Y.Z` section becomes the notes of the GitHub release tagged `vX.Y.Z`.
 
+## 0.4.0
+
+- New window: `/expat ui`, the minimap button, or Exalted Expat in the minimap's addon menu.
+  - The header shows the tracked faction and a bar with one segment per rank, Neutral
+    through Revered, sized by each rank's share of the rep. A white mark shows your standing
+    and a blue fill in the rested XP color shows where every quest left would take you.
+  - An outlook line gives the level you'd reach Exalted at if you did each quest as it
+    unlocks, or how far short every quest left would leave you and how many Runecloth
+    turn-ins would cover it.
+  - **Current** lists the quests left in the zone you're in.
+  - **Next** ranks zones by the rep you can collect there at your level.
+  - **By Zone** lists one zone's quests with rep, quest giver, coordinates and missing
+    prerequisites. Hover for details, right-click to skip.
+  - It refreshes on turn-ins, level-ups and zone changes.
+- New minimap button: left-click for the window, right-click for settings, drag to move. It
+  uses LibDBIcon, so it fades with the other minimap buttons.
+- New settings page under Options → AddOns (`/expat options`): tracked faction, coordinates
+  and the minimap button.
+- The `/expat` summary ends with the same outlook line.
+- Removed `/expat penalty` and `/expat expiring`. Forever gives full rep for out-leveled
+  quests, so every figure is the listed rep and no quest loses rep as you level. Their saved
+  settings are dropped on load.
+- Needs a full game restart after updating (new files and TOC lines), not just `/reload`.
+
 ## 0.3.0
 
 - Quest lists and `/expat quest` show where each quest starts, from QuestieDB's spawn data:
