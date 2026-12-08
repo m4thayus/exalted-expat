@@ -427,13 +427,33 @@ Exalted Expat: tracking Stormwind.
 
 > /expat ui
 
+> ui: Current tab in Durotar, a zone with no Stormwind quests
+  header: Stormwind / Friendly, 36,740 to Exalted
+  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37760.25, of 42000
+  caption: Durotar
+  [note]  |  | No Stormwind quests in Durotar.
+
+> ui: Current tab after entering Elwynn Forest
+  header: Stormwind / Friendly, 36,740 to Exalted
+  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37760.25, of 42000
+  caption: Elwynn Forest
+  [header] 0 done, 62 left, 0 later | +4,425 | 
+  [quest] [1] A Threat Within | +50 | Deputy Willem  48.2, 42.9
+  [quest] [2] Kobold Camp Cleanup | +100 | Needs A Threat Within
+  [quest] [2] Wolves Across the Border | +100 | Eagan Peltskinner  48.9, 40.2
+  [quest] [2] Eagan Peltskinner | +50 | Needs A Threat Within
+  [quest] [2] Nibbled-On Book | +50 | Nibbled-On Book (item drop)
+  [quest] [2] Rascally Rodents | +100 | Needs Book Inventory
+  [quest] [2] Book Inventory | +10 | Needs Nibbled-On Book
+  ... 56 more rows
+
 > ui: Next tab
   header: Stormwind / Friendly, 36,740 to Exalted
   ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37760.25, of 42000
   caption: |cff888888Zones ranked by the rep you can collect there now|r
   [note]  |  | Shortfall: every quest left adds +32,500.25, 4,239.75 short of Exalted. That's about 85 Additional Runecloth turn-ins (1,700 Runecloth) from level 50.
   [header] Where to go next at level 13 | rep available now | 
-  [zone] 1. Elwynn Forest | +4,425 | 62 quests, levels 1-12
+  [zone] 1. Elwynn Forest  you're here | +4,425 | 62 quests, levels 1-12
   [zone] 2. Area 40 | +1,595 | 22 quests, levels 9-18  ·  +475 within 2 levels
   [zone] 3. Stormwind City | +625 | 6 quests, levels 2-60
   [zone] 4. Redridge Mountains | +400 | 5 quests, levels 15-17  ·  +1,300 within 2 levels
@@ -441,7 +461,7 @@ Exalted Expat: tracking Stormwind.
   [zone] 6. Area 1581 | +100 | 1 quest, level 18  ·  +400 within 2 levels
   ... 4 more rows
 
-> ui: Zone tab (current zone)
+> ui: By Zone tab (current zone)
   header: Stormwind / Friendly, 36,740 to Exalted
   ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37760.25, of 42000
   caption: Elwynn Forest

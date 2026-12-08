@@ -21,10 +21,10 @@ local WARN = "|cffffaa33"
 local OK = "|cff55dd55"
 local GOLD = "|cffffd100"
 
-local TAB_NEXT, TAB_ZONE = 1, 2
+local TAB_CURRENT, TAB_NEXT, TAB_ZONE = 1, 2, 3
 
 local window
-local state = { tab = TAB_NEXT, zoneId = nil, dirty = true }
+local state = { tab = TAB_CURRENT, zoneId = nil, dirty = true }
 
 local function difficultyColor(level)
   if GetQuestDifficultyColor and level and level > 0 then
@@ -287,16 +287,8 @@ local function pickZone(factionId, zones)
   return ranked[1] and ranked[1].z or nil
 end
 
-local function zoneElements(factionId)
+local function zoneQuestElements(z)
   local list = {}
-  local zones = E.evaluate(factionId)
-  local z = pickZone(factionId, zones)
-  state.zones = zones
-  state.zoneId = z and z.id or nil
-  if not z then
-    list[#list + 1] = { kind = "note", height = NOTE_HEIGHT, text = "No zones with quests left." }
-    return list
-  end
   table.sort(z.left, E.byLevel)
   table.sort(z.later, E.byLevel)
   list[#list + 1] = {
@@ -329,6 +321,39 @@ local function zoneElements(factionId)
     }
   end
   return list
+end
+
+local function note(text)
+  return { { kind = "note", height = NOTE_HEIGHT, text = text } }
+end
+
+local function zoneElements(factionId)
+  local zones = E.evaluate(factionId)
+  local z = pickZone(factionId, zones)
+  state.zones = zones
+  state.zoneId = z and z.id or nil
+  if not z then
+    return note "No zones with quests left."
+  end
+  return zoneQuestElements(z)
+end
+
+local function hereZone(zones)
+  for _, z in pairs(zones) do
+    if E.isHere(z) then
+      return z
+    end
+  end
+end
+
+local function currentElements(factionId)
+  local zones = E.evaluate(factionId)
+  state.zones = zones
+  local z = hereZone(zones)
+  if not z then
+    return note(string.format("No %s quests in %s.", E.factionDisplayName(factionId), GetZoneText()))
+  end
+  return zoneQuestElements(z)
 end
 
 local function fillBar(bar, rank, value)
@@ -444,6 +469,8 @@ local function updateCaptionRow(factionId)
   window.Caption:SetShown(not (onZoneTab and picker))
   if state.tab == TAB_NEXT and factionId then
     window.Caption:SetText(DIM .. "Zones ranked by the rep you can collect there now|r")
+  elseif state.tab == TAB_CURRENT and factionId then
+    window.Caption:SetText(GetZoneText())
   elseif onZoneTab and current then
     window.Caption:SetText(current.name)
   else
@@ -469,7 +496,7 @@ end
 
 local function buildTabs()
   window.Tabs = {}
-  local names = { "Next", "By Zone" }
+  local names = { "Current", "Next", "By Zone" }
   for i, label in ipairs(names) do
     local tab = CreateFrame("Button", FRAME_NAME .. "Tab" .. i, window, "PanelTabButtonTemplate")
     tab:SetID(i)
@@ -660,6 +687,8 @@ function UI.Refresh()
   if not factionId then
     elements =
       { { kind = "note", height = NOTE_HEIGHT, text = "Pick the faction you're working on with /expat faction <name>, e.g. /expat faction darnassus." } }
+  elseif state.tab == TAB_CURRENT then
+    elements = currentElements(factionId)
   elseif state.tab == TAB_NEXT then
     elements = nextElements(factionId)
   else
@@ -713,9 +742,6 @@ end
 
 E.onChange(function(reason)
   if reason == "faction" then
-    state.zoneId = nil
-  end
-  if reason == "zone" and state.tab == TAB_ZONE then
     state.zoneId = nil
   end
   UI.Refresh()

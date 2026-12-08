@@ -167,4 +167,7 @@ reputation = 5260
 run "faction storm"
 run "faction"
 
-dofile(addonDir .. "/tools/ui_smoke.lua")(ns, run)
+local function enterZone(name)
+  zoneText = name
+end
+dofile(addonDir .. "/tools/ui_smoke.lua")(ns, run, enterZone)

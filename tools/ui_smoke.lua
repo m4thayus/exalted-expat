@@ -1,4 +1,4 @@
-return function(ns, run)
+return function(ns, run, enterZone)
   local texts, tooltip = {}, {}
 
   local function isDataField(key)
@@ -259,10 +259,16 @@ return function(ns, run)
     return scripts
   end
 
+  enterZone "Durotar"
   run "ui"
-  dump "Next tab"
+  dump "Current tab in Durotar, a zone with no Stormwind quests"
+  enterZone "Elwynn Forest"
+  ns.E.changed "zone"
+  dump "Current tab after entering Elwynn Forest"
   UI.SelectTab(2)
-  dump "Zone tab (current zone)"
+  dump "Next tab"
+  UI.SelectTab(3)
+  dump "By Zone tab (current zone)"
 
   print "> ui: tooltip and menu for first quest row"
   local first
@@ -285,7 +291,7 @@ return function(ns, run)
   end
   print()
 
-  UI.SelectTab(1)
+  UI.SelectTab(2)
   local zoneRow
   for _, b in ipairs(rows()) do
     if b.__data.kind == "zone" then
