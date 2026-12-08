@@ -463,11 +463,6 @@ function E.standing(factionId)
   }
 end
 
-local CAPITALS_BY_SIDE = {
-  Alliance = { 72, 47, 54, 69 },
-  Horde = { 76, 81, 68, 530 },
-}
-local SHARED_REP_FRACTION = 0.25
 local RUNECLOTH = 14047
 local RUNECLOTH_PER_TURN_IN = 20
 
@@ -490,30 +485,11 @@ local function repeatableRuneclothTurnIn(factionId)
   return nil
 end
 
-local function sameSideCapitals(factionId)
-  local side = UnitFactionGroup and UnitFactionGroup "player"
-  for _, id in ipairs(CAPITALS_BY_SIDE[side] or {}) do
-    if id == factionId then
-      return CAPITALS_BY_SIDE[side]
-    end
-  end
-  return {}
-end
-
-local function unlockLevel(status, questId)
-  if status == "later" then
-    return quests.requiredLevel(questId)
-  elseif status == "available" or status == "blocked" or status == "inlog" then
-    return player.level
-  end
-  return nil
-end
-
 local function addAt(byLevel, level, rep)
   byLevel[level] = (byLevel[level] or 0) + rep
 end
 
-local function directRepByUnlockLevel(factionId)
+local function repByUnlockLevel(factionId)
   local byLevel, total = {}, 0
   for _, z in pairs(evaluate(factionId)) do
     for _, row in ipairs(z.left) do
@@ -528,32 +504,6 @@ local function directRepByUnlockLevel(factionId)
   return byLevel, total
 end
 
-local function sharedRepByUnlockLevel(factionId, byLevel)
-  local direct = {}
-  for _, entry in ipairs(factionIndex(factionId)) do
-    direct[entry.id] = true
-  end
-  local bestOtherCapitalRep = {}
-  for _, capital in ipairs(sameSideCapitals(factionId)) do
-    if capital ~= factionId then
-      for _, entry in ipairs(factionIndex(capital)) do
-        if not direct[entry.id] and entry.rep > (bestOtherCapitalRep[entry.id] or 0) then
-          bestOtherCapitalRep[entry.id] = entry.rep
-        end
-      end
-    end
-  end
-  local total = 0
-  for questId, rep in pairs(bestOtherCapitalRep) do
-    local level = unlockLevel(classify(questId), questId)
-    if level then
-      addAt(byLevel, level, rep * SHARED_REP_FRACTION)
-      total = total + rep * SHARED_REP_FRACTION
-    end
-  end
-  return total
-end
-
 function E.prospectus(factionId)
   local standing = E.standing(factionId)
   if not standing then
@@ -562,9 +512,8 @@ function E.prospectus(factionId)
   if standing.toExalted <= 0 then
     return { exalted = true }
   end
-  local byLevel, direct = directRepByUnlockLevel(factionId)
-  local shared = sharedRepByUnlockLevel(factionId, byLevel)
-  local outlook = { needed = standing.toExalted, current = standing.current, direct = direct, shared = shared, available = direct + shared }
+  local byLevel, available = repByUnlockLevel(factionId)
+  local outlook = { needed = standing.toExalted, current = standing.current, available = available }
   local levels = {}
   for level in pairs(byLevel) do
     levels[#levels + 1] = level

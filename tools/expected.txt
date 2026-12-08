@@ -46,7 +46,7 @@ Exalted Expat: Darnassus — Friendly, 36,740 to Exalted
   Area 1583: 1 at higher level (+100)
   Area 16667: 1 at higher level (+50)
   Now: 69 quests, +5,447 listed. Later: 188, +13,543.5. Listed total 18,990.5 of 36,740 needed.
-  Shortfall: every quest left adds about +31,662.75 (+18,990.5 from Darnassus quests, about +12,672.25 shared from other cities' quests), 5,077.25 short of Exalted. That's about 102 Additional Runecloth turn-ins (2,040 Runecloth) from level 50.
+  Shortfall: every quest left adds +18,990.5, 17,749.5 short of Exalted. That's about 355 Additional Runecloth turn-ins (7,100 Runecloth) from level 50.
   Zone figures are listed values. /expat next ranks zones, /expat <zone> for details.
 
 > /expat teldrassil all
@@ -498,7 +498,7 @@ Exalted Expat: Darnassus — Friendly, 12,000 to Exalted
   Area 1583: 1 at higher level (+100)
   Area 16667: 1 at higher level (+50)
   Now: 69 quests, +5,447 listed. Later: 188, +13,543.5. Listed total 18,990.5 of 12,000 needed.
-  On track: Exalted around level 18 if you do each quest as it unlocks.
+  On track: Exalted around level 26 if you do each quest as it unlocks.
   Zone figures are listed values. /expat next ranks zones, /expat <zone> for details.
 
 > /expat 
@@ -556,9 +556,9 @@ Exalted Expat: tracking Stormwind.
 
 > ui: Next tab
   header: Stormwind / Friendly, 36,740 to Exalted
-  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 42000, of 42000
+  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37760.25, of 42000
   caption: |cff888888Zones ranked by the rep you can collect there now|r
-  [note]  |  | On track: Exalted around level 48 if you do each quest as it unlocks.
+  [note]  |  | Shortfall: every quest left adds +32,500.25, 4,239.75 short of Exalted. That's about 85 Additional Runecloth turn-ins (1,700 Runecloth) from level 50.
   [header] Where to go next at level 13 | rep at your level | 
   [zone] 1. Elwynn Forest | +4,425 | 62 quests, levels 1-12
   [zone] 2. Area 40 | +1,595 | 22 quests, levels 9-18  ·  +475 within 2 levels
@@ -571,7 +571,7 @@ Exalted Expat: tracking Stormwind.
 
 > ui: Zone tab (current zone)
   header: Stormwind / Friendly, 36,740 to Exalted
-  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 42000, of 42000
+  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37760.25, of 42000
   caption: Elwynn Forest
   [header] 0 done, 62 left, 0 later | +4,425 | 
   [quest] [1] A Threat Within | +50 | Deputy Willem  48.2, 42.9
@@ -597,7 +597,7 @@ Exalted Expat: tracking Stormwind.
 
 > ui: after clicking zone row 1 (Elwynn Forest)
   header: Stormwind / Friendly, 36,740 to Exalted
-  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 42000, of 42000
+  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37760.25, of 42000
   caption: Elwynn Forest
   [header] 0 done, 62 left, 0 later | +4,425 | 
   [quest] [1] A Threat Within | +50 | Deputy Willem  48.2, 42.9
@@ -615,7 +615,7 @@ Exalted Expat: skipping A Threat Within (783).
 
 > ui: Zone tab after skipping that quest
   header: Stormwind / Friendly, 36,740 to Exalted
-  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 42000, of 42000
+  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37710.25, of 42000
   caption: Elwynn Forest
   [header] 0 done, 61 left, 0 later | +4,375 | 
   [quest] [2] Kobold Camp Cleanup | +100 | Needs A Threat Within
@@ -636,7 +636,7 @@ Exalted Expat: hiding quest-giver coordinates.
 
 > ui: Zone tab with coords off
   header: Stormwind / Friendly, 36,740 to Exalted
-  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 42000, of 42000
+  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37760.25, of 42000
   caption: Elwynn Forest
   [header] 0 done, 62 left, 0 later | +4,425 | 
   [quest] [1] A Threat Within | +50 | Deputy Willem
@@ -659,7 +659,7 @@ Exalted Expat: showing quest-giver coordinates.
   tip: Exalted Expat
   tip: Stormwind Friendly, 36,740 to Exalted
   tip: Next: Elwynn Forest, +4,425
-  tip: |cff55dd55On track:|r Exalted around level 48 if you do each quest as it unlocks.
+  tip: |cffffaa33Shortfall:|r every quest left adds +32,500.25, 4,239.75 short of Exalted. That's about 85 Additional Runecloth turn-ins (1,700 Runecloth) from level 50.
   tip: Click to open or close the window. Right-click for settings.
 > ui: window shown after compartment click: true
 > ui: settings registered: Tracked faction; Show quest-giver coordinates; Show minimap button; Reduce rep for out-leveled quests; Full rep up to this many levels over a quest

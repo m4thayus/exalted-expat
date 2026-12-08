@@ -265,15 +265,7 @@ function UI.prospectusText(factionId)
   elseif p.level then
     return string.format("%sOn track:|r Exalted around level %d if you do each quest as it unlocks.", OK, p.level)
   end
-  return string.format(
-    "%sShortfall:|r every quest left adds about +%s (+%s direct, about +%s shared from other cities' quests), %s short of Exalted. %s",
-    WARN,
-    fmtRep(p.available),
-    fmtRep(p.direct),
-    fmtRep(p.shared),
-    fmtRep(p.short),
-    UI.clothText(p)
-  )
+  return string.format("%sShortfall:|r every quest left adds +%s, %s short of Exalted. %s", WARN, fmtRep(p.available), fmtRep(p.short), UI.clothText(p))
 end
 
 local function nextElements(factionId)
@@ -423,18 +415,7 @@ function UI.ShowStandingTooltip(owner)
   if outlook and not outlook.exalted then
     GameTooltip:AddLine " "
     GameTooltip:AddLine("Solid: your standing now.", 0.8, 0.8, 0.8)
-    GameTooltip:AddLine(
-      string.format(
-        "Light: after every quest left, about +%s (+%s direct, about +%s shared).",
-        fmtRep(outlook.available),
-        fmtRep(outlook.direct),
-        fmtRep(outlook.shared)
-      ),
-      0.8,
-      0.8,
-      0.8,
-      true
-    )
+    GameTooltip:AddLine(string.format("Light: after every quest left, +%s.", fmtRep(outlook.available)), 0.8, 0.8, 0.8, true)
     GameTooltip:AddLine(UI.prospectusText(factionId), 1, 1, 1, true)
   end
   GameTooltip:Show()
