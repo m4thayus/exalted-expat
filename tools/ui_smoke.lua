@@ -237,7 +237,6 @@ return function(ns, run)
       end
       print(string.format("  [%s] %s | %s | %s", b.__data.kind, strip(b.Title.__text), strip(b.Value.__text), strip(b.Sub.__text)))
     end
-    print("  footer: " .. tostring(f.RepRule.__text))
     print()
   end
 

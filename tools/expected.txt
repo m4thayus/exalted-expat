@@ -45,9 +45,9 @@ Exalted Expat: Darnassus — Friendly, 36,740 to Exalted
   Area 616: 2 at higher level (+31.25)
   Area 1583: 1 at higher level (+100)
   Area 16667: 1 at higher level (+50)
-  Now: 69 quests, +5,447 listed. Later: 188, +13,543.5. Listed total 18,990.5 of 36,740 needed.
+  Now: 69 quests, +5,447. Later: 188, +13,543.5. Listed total 18,990.5 of 36,740 needed.
   Shortfall: every quest left adds +18,990.5, 17,749.5 short of Exalted. That's about 355 Additional Runecloth turn-ins (7,100 Runecloth) from level 50.
-  Zone figures are listed values. /expat next ranks zones, /expat <zone> for details.
+  /expat next ranks zones, /expat <zone> for details.
 
 > /expat teldrassil all
 Exalted Expat: Teldrassil — Darnassus: 55 done, 0 left, 4 later
@@ -207,165 +207,105 @@ Exalted Expat: where to go next for Darnassus at level 13
   5. Dun Morogh: +37 from 1 quest, level 6
   4 more zones. /expat next 9 to see them.
   Plus +400 from class, profession and other quests (/expat class).
-  Rep shown as listed. /expat penalty for the out-level rule, /expat <zone> for the quests.
-
-> /expat penalty
-Exalted Expat: rep is shown as listed. Forever gives full rep for out-leveled quests.
-  /expat penalty on applies Classic's rule: full rep up to 5 levels over a quest, then -20% per level down to 10%.
-
-> /expat penalty on
-Exalted Expat: Classic's rule is on: full rep while you're up to 5 levels above a quest, then -20% per level down to 10%.
-  /expat penalty <levels> to change the gap, /expat penalty off or reset to show listed rep.
+  /expat <zone> for the quests.
 
 > /expat next 3
 Exalted Expat: where to go next for Darnassus at level 22
-  1. Darkshore [you're here]: +3,913.5 from 60 quests, levels 12-31; 26 already reduced
+  1. Darkshore [you're here]: +5,185 from 60 quests, levels 12-31
   2. Ashenvale: +2,725 from 29 quests, levels 18-30; +325 more within 2 levels
   3. Blackfathom Deeps: +650 from 4 quests, levels 24-27
   12 more zones. /expat next 15 to see them.
-  Plus +130 from class, profession and other quests (/expat class).
-  Rep at your level by Classic's rule: full up to 5 levels over a quest. /expat penalty for the out-level rule, /expat <zone> for the quests.
+  Plus +400 from class, profession and other quests (/expat class).
+  /expat <zone> for the quests.
 
 > /expat darkshore
 Exalted Expat: Darkshore — Darnassus: 0 done, 60 left, 0 later
   [12] The Fall of Ameth'Aran (953) +100 — Sentinel Tysha Moonblade (40.3, 59.7)
-      out-leveled: +10 now (10%)
   [12] Bashal'Aran (954) +75 — Thundris Windweaver (37.4, 40.1)
-      out-leveled: +7.5 now (10%)
   [12] Bashal'Aran (955) +100 — Asterion (44.2, 36.3)
       needs: Bashal'Aran (954)
-      out-leveled: +10 now (10%)
   [12] Tools of the Highborne (958) +100 — Thundris Windweaver (37.4, 40.1)
-      out-leveled: +10 now (10%)
   [13] Bashal'Aran (956) +100 — Asterion (44.2, 36.3)
       needs: Bashal'Aran (955)
-      out-leveled: +20 now (20%)
   [13] Bashal'Aran (957) +75 — Asterion (44.2, 36.3)
       needs: Bashal'Aran (956)
-      out-leveled: +15 now (20%)
   [13] Washed Ashore (3524) +75 — Gwennyth Bly'Leggonde (36.6, 45.6)
-      out-leveled: +15 now (20%)
   [13] Beached Sea Turtle (4722) +50 — Beached Sea Turtle (object) (37.1, 62.2)
       needs: Washed Ashore (4681)
-      out-leveled: +10 now (20%)
   [13] Beached Sea Creature (4723) +50 — Beached Sea Creature (object) (41.9, 31.5)
       needs: Washed Ashore (4681)
-      out-leveled: +10 now (20%)
   [13] WANTED: Jai'vhanel (98025) +150 — WANTED: Murkdeep! (object) (37.2, 44.2)
-      out-leveled: +30 now (20%)
   [14] How Big a Threat? (984) +75 — Terenthis (39.4, 43.5)
-      out-leveled: +30 now (40%)
   [14] How Big a Threat? (985) +100 — Terenthis (39.4, 43.5)
       needs: How Big a Threat? (984)
-      out-leveled: +40 now (40%)
   [14] Plagued Lands (2118) +100 — Tharnariun Treetender (38.8, 43.4)
-      out-leveled: +40 now (40%)
   [14] Washed Ashore (4681) +100 — Gwennyth Bly'Leggonde (36.6, 45.6)
       needs: Washed Ashore (3524)
-      out-leveled: +40 now (40%)
   [14] Beached Sea Creature (4728) +50 — Beached Sea Creature (object) (36, 70.9)
       needs: Washed Ashore (4681)
-      out-leveled: +20 now (40%)
   [14] The Red Crystal (4811) +50 — Sentinel Glynda Nal'Shea (37.7, 43.4)
-      out-leveled: +20 now (40%)
   [14] As Water Cascades (4812) +50 — Sentinel Glynda Nal'Shea (37.7, 43.4)
       needs: The Red Crystal (4811)
-      out-leveled: +20 now (40%)
   [14] The Fragments Within (4813) +100 — Mysterious Red Crystal (object) (47.3, 48.7)
       needs: As Water Cascades (4812)
-      out-leveled: +40 now (40%)
   [15] Beached Sea Turtle (4725) +50 — Beached Sea Turtle (object) (44.2, 20.6)
       needs: Washed Ashore (4681)
-      out-leveled: +30 now (60%)
   [15] Beached Sea Turtle (4727) +50 — Beached Sea Turtle (object) (53.1, 18.1)
       needs: Washed Ashore (4681)
-      out-leveled: +30 now (60%)
   [15] Thundris Windweaver (4761) +10 — Terenthis (39.4, 43.5)
       needs: How Big a Threat? (984)
-      out-leveled: +6 now (60%)
   [15] The Cliffspring River (4762) +75 — Thundris Windweaver (37.4, 40.1)
       needs: Thundris Windweaver (4761)
-      out-leveled: +45 now (60%)
   [15] One Shot.  One Kill. (5713) +100 — Sentinel Aynasha (45.9, 90.3)
-      out-leveled: +60 now (60%)
   [16] For Love Eternal (963) +75 — Cerellean Whiteclaw (35.7, 43.7)
-      out-leveled: +60 now (80%)
   [16] Cleansing of the Infected (2138) +100 — Tharnariun Treetender (38.8, 43.4)
       needs: Plagued Lands (2118)
-      out-leveled: +80 now (80%)
   [16] Beached Sea Creature (4730) +50 — Beached Sea Creature (object) (32.7, 80.8)
       needs: Washed Ashore (4681)
-      out-leveled: +40 now (80%)
   [17] The Master's Glaive (944) +50 — Onu (43.5, 76.3)
       needs: Onu (948)
-      full rep until level 22
   [17] Cave Mushrooms (947) +100 — Barithras Moonshade (37.3, 43.6)
-      full rep until level 22
   [17] Onu (948) +50 — Barithras Moonshade (37.3, 43.6)
       needs: Cave Mushrooms (947)
-      full rep until level 22
   [17] The Twilight Camp (949) +100 — Scrying Bowl (object) (38.6, 86.2)
       needs: The Master's Glaive (944)
-      full rep until level 22
   [17] Return to Onu (950) +75 — Twilight Tome (object) (38.5, 86)
       needs: The Twilight Camp (949)
-      full rep until level 22
   [17] Grove of the Ancients (952) +100 — Arch Druid Fandral Staghelm (Darnassus 34.8, 9.3)
-      full rep until level 22
   [17] Deep Ocean, Vast Sea (982) +100 — Gorbold Steelhand (38.1, 41.2)
-      full rep until level 22
   [17] It's All Fun and Games Until... (98042) +100 — Twilight Tome (object) (38.5, 86)
       needs: The Twilight Camp (949)
-      full rep until level 22
   [18] Therylune's Escape (945) +100 — Therylune (38.6, 87.3)
-      full rep until level 23
   [18] The Tower of Althalaxx (965) +50 — Sentinel Elissa Starbreeze (39, 43.5)
-      full rep until level 23
   [18] The Tower of Althalaxx (966) +100 — Balthule Shadowstrike (55, 24.9)
       needs: The Tower of Althalaxx (965)
-      full rep until level 23
   [18] The Tower of Althalaxx (967) +75 — Balthule Shadowstrike (55, 24.9)
       needs: The Tower of Althalaxx (966)
-      full rep until level 23
   [18] The Powers Below (968) +150 — Book: The Powers Below (item drop)
-      full rep until level 23
   [18] Tharnariun's Hope (2139) +100 — Tharnariun Treetender (38.8, 43.4)
       needs: Cleansing of the Infected (2138)
-      full rep until level 23
   [18] WANTED: Murkdeep! (4740) +150 — WANTED: Murkdeep! (object) (37.2, 44.2)
-      full rep until level 23
   [18] The Blackwood Corrupted (4763) +150 — Thundris Windweaver (37.4, 40.1)
       needs: The Cliffspring River (4762)
-      full rep until level 23
   [19] Beached Sea Turtle (4731) +50 — Beached Sea Turtle (object) (31.7, 83.7)
       needs: Washed Ashore (4681)
-      full rep until level 24
   [19] Beached Sea Turtle (4732) +50 — Beached Sea Turtle (object) (31.2, 85.6)
       needs: Washed Ashore (4681)
-      full rep until level 24
   [19] Beached Sea Creature (4733) +50 — Beached Sea Creature (object) (31.3, 87.4)
       needs: Washed Ashore (4681)
-      full rep until level 24
   [20] Mathystra Relics (951) +150 — Onu (43.5, 76.3)
       needs: Return to Onu (950)
-      full rep until level 25
   [20] A Lost Master (986) +100 — Terenthis (39.4, 43.5)
       needs: How Big a Threat? (985)
-      full rep until level 25
   [20] A Lost Master (993) +50 — Terenthis (39.4, 43.5)
       needs: A Lost Master (986)
-      full rep until level 25
   [20] Escape Through Stealth (995) +50 — Volcor (45, 85.3)
       needs: A Lost Master (993)
-      full rep until level 25
   [20] The Sleeper Has Awakened (5321) +100 — Kerlonian Evershade (44.4, 76.4)
-      full rep until level 25
   [20] Holy Diver (87760) +100 — Gwennyth Bly'Leggonde (36.6, 45.6)
       needs: Beached Sea Turtle (4722), Beached Sea Creature (4723), Beached Sea Turtle (4725), Beached Sea Turtle (4727), Beached Sea Creature (4728), Beached Sea Creature (4730), Beached Sea Turtle (4731), Beached Sea Turtle (4732), Beached Sea Creature (4733)
-      full rep until level 25
   [20] Swelling Forces (98013) +150 — Arbal (43.8, 76.5)
       needs: Return to Onu (950)
-      full rep until level 25
   [21] The Tower of Althalaxx (970) +100 — Delgren the Purifier (Ashenvale 26.2, 38.7)
       needs: The Tower of Althalaxx (967)
   [21] Baron Marinous (98028) +150 — Clouded Water Globe (item drop)
@@ -383,78 +323,11 @@ Exalted Expat: Darkshore — Darnassus: 0 done, 60 left, 0 later
       needs: The Tower of Althalaxx (1167)
   3 hidden (race/class, blacklist, repeatable, skipped). /expat darkshore all to list.
 
-> /expat penalty 3
-Exalted Expat: Classic's rule is on: full rep while you're up to 3 levels above a quest, then -20% per level down to 10%.
-  /expat penalty <levels> to change the gap, /expat penalty off or reset to show listed rep.
-
-> /expat next 3
-Exalted Expat: where to go next for Darnassus at level 22
-  1. Darkshore [you're here]: +3,027 from 60 quests, levels 12-31; 42 already reduced
-  2. Ashenvale: +2,715 from 29 quests, levels 18-30; +325 more within 2 levels; 1 already reduced
-  3. Blackfathom Deeps: +650 from 4 quests, levels 24-27
-  12 more zones. /expat next 15 to see them.
-  Plus +110 from class, profession and other quests (/expat class).
-  Rep at your level by Classic's rule: full up to 3 levels over a quest. /expat penalty for the out-level rule, /expat <zone> for the quests.
-
-> /expat penalty off
-Exalted Expat: rep is shown as listed. Forever gives full rep for out-leveled quests.
-  /expat penalty on applies Classic's rule: full rep up to 5 levels over a quest, then -20% per level down to 10%.
-
-> /expat next 3
-Exalted Expat: where to go next for Darnassus at level 22
-  1. Darkshore [you're here]: +5,185 from 60 quests, levels 12-31
-  2. Ashenvale: +2,725 from 29 quests, levels 18-30; +325 more within 2 levels
-  3. Blackfathom Deeps: +650 from 4 quests, levels 24-27
-  12 more zones. /expat next 15 to see them.
-  Plus +400 from class, profession and other quests (/expat class).
-  Rep shown as listed. /expat penalty for the out-level rule, /expat <zone> for the quests.
-
-> /expat penalty reset
-Exalted Expat: rep is shown as listed. Forever gives full rep for out-leveled quests.
-  /expat penalty on applies Classic's rule: full rep up to 5 levels over a quest, then -20% per level down to 10%.
-
-> /expat penalty bogus
-Exalted Expat: usage: /expat penalty <levels>, off, on or reset
-
-> /expat penalty on
-Exalted Expat: Classic's rule is on: full rep while you're up to 5 levels above a quest, then -20% per level down to 10%.
-  /expat penalty <levels> to change the gap, /expat penalty off or reset to show listed rep.
+> /expat penalty
+Exalted Expat: no Darnassus quests found in a zone matching "penalty".
 
 > /expat expiring
-Exalted Expat: Darnassus rep that drops by level 21, outside Ashenvale
-  Darkshore: 23 quests, +1,710 now, +878 at 21 (-832); first drop at level 19; 4 already reduced
-  Stormwind City: 1 quest, +175 now, +70 at 21 (-105); first drop at level 19
-  Loch Modan: 1 quest, +5 now, +1.25 at 21 (-3.75); first drop at level 19; 1 already reduced
-  Full rep up to 5 levels over a quest (/expat penalty). /expat <zone> shows each quest's last full-rep level.
-
-> /expat expiring 6
-Exalted Expat: Darnassus rep that drops by level 24, outside Ashenvale
-  Darkshore: 42 quests, +3,485 now, +1,402 at 24 (-2,083); first drop at level 19; 4 already reduced
-  Stormwind City: 1 quest, +175 now, +17.5 at 24 (-157.5); first drop at level 19
-  Loch Modan: 4 quests, +80 now, +46.25 at 24 (-33.75); first drop at level 19; 1 already reduced
-  Redridge Mountains: 1 quest, +25 now, +15 at 24 (-10); first drop at level 23
-  Also here in Ashenvale: 1 quest, -10 by level 24.
-  Full rep up to 5 levels over a quest (/expat penalty). /expat <zone> shows each quest's last full-rep level.
-
-> /expat expiring
-Exalted Expat: Darnassus rep that drops by level 16, outside Teldrassil
-  Dun Morogh: 1 quest, +22.2 now, +3.7 at 16 (-18.5); first drop at level 14; 1 already reduced
-  Loch Modan: 1 quest, +12.5 now, +10 at 16 (-2.5); first drop at level 16
-  Full rep up to 5 levels over a quest (/expat penalty). /expat <zone> shows each quest's last full-rep level.
-
-> /expat penalty off
-Exalted Expat: rep is shown as listed. Forever gives full rep for out-leveled quests.
-  /expat penalty on applies Classic's rule: full rep up to 5 levels over a quest, then -20% per level down to 10%.
-
-> /expat expiring
-Exalted Expat: Forever gives full rep for out-leveled quests, so nothing expires. /expat penalty on applies Classic's rule.
-
-> /expat penalty reset
-Exalted Expat: rep is shown as listed. Forever gives full rep for out-leveled quests.
-  /expat penalty on applies Classic's rule: full rep up to 5 levels over a quest, then -20% per level down to 10%.
-
-> /expat expiring
-Exalted Expat: Forever gives full rep for out-leveled quests, so nothing expires. /expat penalty on applies Classic's rule.
+Exalted Expat: no Darnassus quests found in a zone matching "expiring".
 
 > /expat 
 Exalted Expat: Darnassus — Friendly, 12,000 to Exalted
@@ -497,9 +370,9 @@ Exalted Expat: Darnassus — Friendly, 12,000 to Exalted
   Area 616: 2 at higher level (+31.25)
   Area 1583: 1 at higher level (+100)
   Area 16667: 1 at higher level (+50)
-  Now: 69 quests, +5,447 listed. Later: 188, +13,543.5. Listed total 18,990.5 of 12,000 needed.
+  Now: 69 quests, +5,447. Later: 188, +13,543.5. Listed total 18,990.5 of 12,000 needed.
   On track: Exalted around level 26 if you do each quest as it unlocks.
-  Zone figures are listed values. /expat next ranks zones, /expat <zone> for details.
+  /expat next ranks zones, /expat <zone> for details.
 
 > /expat 
 Exalted Expat: Darnassus — Friendly (done!)
@@ -542,9 +415,9 @@ Exalted Expat: Darnassus — Friendly (done!)
   Area 616: 2 at higher level (+31.25)
   Area 1583: 1 at higher level (+100)
   Area 16667: 1 at higher level (+50)
-  Now: 69 quests, +5,447 listed. Later: 188, +13,543.5.
+  Now: 69 quests, +5,447. Later: 188, +13,543.5.
   Exalted.
-  Zone figures are listed values. /expat next ranks zones, /expat <zone> for details.
+  /expat next ranks zones, /expat <zone> for details.
 
 > /expat faction storm
 Exalted Expat: now tracking Stormwind.
@@ -559,7 +432,7 @@ Exalted Expat: tracking Stormwind.
   ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37760.25, of 42000
   caption: |cff888888Zones ranked by the rep you can collect there now|r
   [note]  |  | Shortfall: every quest left adds +32,500.25, 4,239.75 short of Exalted. That's about 85 Additional Runecloth turn-ins (1,700 Runecloth) from level 50.
-  [header] Where to go next at level 13 | rep at your level | 
+  [header] Where to go next at level 13 | rep available now | 
   [zone] 1. Elwynn Forest | +4,425 | 62 quests, levels 1-12
   [zone] 2. Area 40 | +1,595 | 22 quests, levels 9-18  ·  +475 within 2 levels
   [zone] 3. Stormwind City | +625 | 6 quests, levels 2-60
@@ -567,7 +440,6 @@ Exalted Expat: tracking Stormwind.
   [zone] 5. Loch Modan | +112.5 | 5 quests, levels 10-20  ·  +25 within 2 levels
   [zone] 6. Area 1581 | +100 | 1 quest, level 18  ·  +400 within 2 levels
   ... 4 more rows
-  footer: Rep shown as listed.  /expat help
 
 > ui: Zone tab (current zone)
   header: Stormwind / Friendly, 36,740 to Exalted
@@ -582,7 +454,6 @@ Exalted Expat: tracking Stormwind.
   [quest] [2] Rascally Rodents | +100 | Needs Book Inventory
   [quest] [2] Book Inventory | +10 | Needs Nibbled-On Book
   ... 56 more rows
-  footer: Rep shown as listed.  /expat help
 
 > ui: tooltip and menu for first quest row
   tip: A Threat Within
@@ -608,7 +479,6 @@ Exalted Expat: tracking Stormwind.
   [quest] [2] Rascally Rodents | +100 | Needs Book Inventory
   [quest] [2] Book Inventory | +10 | Needs Nibbled-On Book
   ... 56 more rows
-  footer: Rep shown as listed.  /expat help
 
 > /expat skip 783
 Exalted Expat: skipping A Threat Within (783).
@@ -626,7 +496,6 @@ Exalted Expat: skipping A Threat Within (783).
   [quest] [2] Book Inventory | +10 | Needs Nibbled-On Book
   [quest] [3] Investigate Echo Ridge | +100 | Needs Kobold Camp Cleanup
   ... 55 more rows
-  footer: Rep shown as listed.  /expat help
 
 > /expat unskip 783
 Exalted Expat: no longer skipping A Threat Within (783).
@@ -647,7 +516,6 @@ Exalted Expat: hiding quest-giver coordinates.
   [quest] [2] Rascally Rodents | +100 | Needs Book Inventory
   [quest] [2] Book Inventory | +10 | Needs Nibbled-On Book
   ... 56 more rows
-  footer: Rep shown as listed.  /expat help
 
 > /expat coords on
 Exalted Expat: showing quest-giver coordinates.
@@ -662,7 +530,7 @@ Exalted Expat: showing quest-giver coordinates.
   tip: |cffffaa33Shortfall:|r every quest left adds +32,500.25, 4,239.75 short of Exalted. That's about 85 Additional Runecloth turn-ins (1,700 Runecloth) from level 50.
   tip: Click to open or close the window. Right-click for settings.
 > ui: window shown after compartment click: true
-> ui: settings registered: Tracked faction; Show quest-giver coordinates; Show minimap button; Reduce rep for out-leveled quests; Full rep up to this many levels over a quest
+> ui: settings registered: Tracked faction; Show quest-giver coordinates; Show minimap button
 > ui: settings opened at Exalted Expat
 > /expat options
 

@@ -10,7 +10,6 @@ local OTHER_ZONE = -1
 local UNSORTED_ZONE = 0
 local MAX_ZONE_NESTING = 5
 local QUEST_FLAG_DELAY_SECONDS = 0.5
-E.MAX_LEVEL = 60
 E.SOON_WITHIN_LEVELS = 2
 
 function E.fmtRep(n)
@@ -313,48 +312,6 @@ function E.classify(id)
 end
 local classify = E.classify
 
-local FULL_REP_GAP = 5
-local REP_LOSS_PER_LEVEL = 0.2
-local MIN_REP_SHARE = 0.1
-
-function E.repGap()
-  return accountDB.fullRepGap or FULL_REP_GAP
-end
-function E.penaltyOn()
-  return accountDB.classicPenalty == true
-end
-function E.setPenaltyOn(on)
-  accountDB.classicPenalty = on or nil
-  E.changed "penalty"
-end
-function E.setRepGap(levels)
-  accountDB.classicPenalty = true
-  accountDB.fullRepGap = levels
-  E.changed "penalty"
-end
-function E.resetPenalty()
-  accountDB.classicPenalty, accountDB.fullRepGap = nil, nil
-  E.changed "penalty"
-end
-local repGap = E.repGap
-
-function E.repMultiplier(questLevel, level)
-  if not questLevel or questLevel <= 0 or not accountDB.classicPenalty then
-    return 1
-  end
-  local over = level - questLevel - repGap()
-  if over <= 0 then
-    return 1
-  end
-  return math.max(MIN_REP_SHARE, 1 - REP_LOSS_PER_LEVEL * over)
-end
-local repMultiplier = E.repMultiplier
-
-function E.lastFullLevel(questLevel)
-  return questLevel + repGap()
-end
-local lastFullLevel = E.lastFullLevel
-
 function E.blockedByLevel(row)
   if row.status ~= "blocked" then
     return false
@@ -369,7 +326,7 @@ end
 local blockedByLevel = E.blockedByLevel
 
 function E.evaluate(factionId)
-  local zones, totals = {}, { left = 0, leftRep = 0, leftEff = 0, later = 0, laterRep = 0, done = 0, ineligible = 0 }
+  local zones, totals = {}, { left = 0, leftRep = 0, later = 0, laterRep = 0, done = 0, ineligible = 0 }
   for _, entry in ipairs(factionIndex(factionId)) do
     local status, detail = classify(entry.id)
     local zoneId = rollUp(quests.zoneOrSort(entry.id))
@@ -399,12 +356,10 @@ function E.evaluate(factionId)
       z.ineligible[#z.ineligible + 1] = row
       totals.ineligible = totals.ineligible + 1
     else
-      row.mult = repMultiplier(row.level, player.level)
       z.left[#z.left + 1] = row
       z.leftRep = z.leftRep + entry.rep
       totals.left = totals.left + 1
       totals.leftRep = totals.leftRep + entry.rep
-      totals.leftEff = totals.leftEff + entry.rep * row.mult
     end
     if status ~= "ineligible" and status ~= "skipped" and row.req < z.minLevel then
       z.minLevel = row.req
@@ -542,7 +497,6 @@ end
 function E.isHere(z)
   return normalize(z.name) == normalize(GetZoneText and GetZoneText() or "")
 end
-local isHere = E.isHere
 
 function E.zoneMatches(factionId, query)
   local zones = evaluate(factionId)
@@ -563,17 +517,14 @@ function E.nextZones(factionId)
   local zones = evaluate(factionId)
   local ranked, other = {}, nil
   for _, z in pairs(zones) do
-    local e = { z = z, now = 0, n = 0, soon = 0, soonN = 0, reduced = 0, lo = 999, hi = 0 }
+    local e = { z = z, now = 0, n = 0, soon = 0, soonN = 0, lo = 999, hi = 0 }
     for _, row in ipairs(z.left) do
       if blockedByLevel(row) then
         e.soon = e.soon + row.rep
         e.soonN = e.soonN + 1
       else
-        e.now = e.now + row.rep * row.mult
+        e.now = e.now + row.rep
         e.n = e.n + 1
-        if row.mult < 1 then
-          e.reduced = e.reduced + 1
-        end
         if row.level > 0 then
           if row.level < e.lo then
             e.lo = row.level
@@ -608,47 +559,6 @@ function E.nextZones(factionId)
     return a.z.name < b.z.name
   end)
   return ranked, other
-end
-
-function E.expiring(factionId, window)
-  local zones = evaluate(factionId)
-  local future = math.min(player.level + window, E.MAX_LEVEL)
-  local list, hereEntry = {}, nil
-  for _, z in pairs(zones) do
-    if z.id > 0 then
-      local e = { z = z, n = 0, now = 0, after = 0, already = 0, firstDrop = nil }
-      for _, row in ipairs(z.left) do
-        local after = repMultiplier(row.level, future)
-        if after < row.mult then
-          e.n = e.n + 1
-          e.now = e.now + row.rep * row.mult
-          e.after = e.after + row.rep * after
-          if row.mult < 1 then
-            e.already = e.already + 1
-          end
-          local drop = row.mult < 1 and player.level + 1 or lastFullLevel(row.level) + 1
-          if not e.firstDrop or drop < e.firstDrop then
-            e.firstDrop = drop
-          end
-        end
-      end
-      if e.n > 0 then
-        e.lost = e.now - e.after
-        if isHere(z) then
-          hereEntry = e
-        else
-          list[#list + 1] = e
-        end
-      end
-    end
-  end
-  table.sort(list, function(a, b)
-    if a.lost ~= b.lost then
-      return a.lost > b.lost
-    end
-    return a.z.name < b.z.name
-  end)
-  return { future = future, list = list, here = hereEntry }
 end
 
 local function fmtCoord(n)
@@ -746,11 +656,10 @@ local function say(msg)
   DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffExalted Expat:|r " .. msg)
 end
 
-local function dropOutdatedPenaltySettings()
-  if accountDB.fullRepGap == nil then
-    accountDB.fullRepGap = charDB.fullRepGap
+local function dropOutLevelSettings()
+  for _, key in ipairs { "fullRepGap", "penaltyOff", "classicPenalty" } do
+    charDB[key], accountDB[key] = nil, nil
   end
-  charDB.fullRepGap, charDB.penaltyOff, accountDB.penaltyOff = nil, nil, nil
 end
 
 local function changedOnceQuestFlagsUpdate()
@@ -777,7 +686,7 @@ events:SetScript("OnEvent", function(_, event, arg1)
     charDB = ExaltedExpatCharDB
     ExaltedExpatDB = ExaltedExpatDB or {}
     accountDB = ExaltedExpatDB
-    dropOutdatedPenaltySettings()
+    dropOutLevelSettings()
     charDB.skip = charDB.skip or {}
   elseif event == "PLAYER_LOGIN" then
     questie = LibQuestieDB

@@ -77,15 +77,6 @@ local function showQuestTooltip(owner, row)
   for _, r in ipairs(info.reps) do
     GameTooltip:AddDoubleLine(E.factionDisplayName(r.faction), (r.amount > 0 and "+" or "") .. fmtRep(r.amount), 0.8, 0.8, 0.8, 1, 0.82, 0)
   end
-  if row.mult and row.mult < 1 then
-    GameTooltip:AddLine(
-      string.format("Out-leveled: +%s at your level (%d%%)", fmtRep(row.rep * row.mult), math.floor(row.mult * 100 + 0.5)),
-      1,
-      0.67,
-      0.2,
-      true
-    )
-  end
   if info.status == "blocked" and type(info.detail) == "table" then
     GameTooltip:AddLine("Needs: " .. prereqNames(info.detail), 1, 0.67, 0.2, true)
   elseif info.status == "later" then
@@ -109,9 +100,6 @@ local function showZoneTooltip(owner, e)
   end
   if e.soonN > 0 then
     GameTooltip:AddLine(string.format("+%s more within %d levels", fmtRep(e.soon), E.SOON_WITHIN_LEVELS), 0.6, 0.6, 0.6)
-  end
-  if e.reduced > 0 then
-    GameTooltip:AddLine(plural(e.reduced, "quest") .. " already reduced for your level", 1, 0.67, 0.2)
   end
   GameTooltip:AddLine " "
   GameTooltip:AddLine("Click to see the quests", 0.5, 0.5, 0.5)
@@ -218,9 +206,6 @@ local function initRow(button, data)
     if e.soonN > 0 then
       parts[#parts + 1] = DIM .. "+" .. fmtRep(e.soon) .. " within " .. E.SOON_WITHIN_LEVELS .. " levels|r"
     end
-    if e.reduced > 0 then
-      parts[#parts + 1] = WARN .. e.reduced .. " reduced|r"
-    end
     button.Sub:SetText(table.concat(parts, "  ·  "))
   elseif data.kind == "quest" then
     local row = data.row
@@ -232,9 +217,6 @@ local function initRow(button, data)
     else
       button.Title:SetTextColor(difficultyColor(row.level))
       local value = "+" .. fmtRep(row.rep)
-      if row.mult and row.mult < 1 then
-        value = WARN .. "+" .. fmtRep(row.rep * row.mult) .. "|r"
-      end
       button.Value:SetText(GOLD .. value .. "|r")
       local sub = starterLine(row.id, row.zone)
       if row.status == "inlog" then
@@ -280,7 +262,7 @@ local function nextElements(factionId)
   if outlook then
     list[#list + 1] = { kind = "note", height = OUTLOOK_HEIGHT, text = outlook }
   end
-  list[#list + 1] = { kind = "header", height = HEADER_HEIGHT, text = "Where to go next at level " .. E.player.level, value = DIM .. "rep at your level|r" }
+  list[#list + 1] = { kind = "header", height = HEADER_HEIGHT, text = "Where to go next at level " .. E.player.level, value = DIM .. "rep available now|r" }
   for i, e in ipairs(ranked) do
     list[#list + 1] = { kind = "zone", height = ROW_HEIGHT, entry = e, rank = i }
   end
@@ -632,13 +614,6 @@ local function buildList()
   window.ScrollBox = scrollBox
 end
 
-local function buildRepRuleFooter()
-  window.RepRule = window:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-  window.RepRule:SetPoint("BOTTOMLEFT", window, "BOTTOMLEFT", 12, 8)
-  window.RepRule:SetPoint("BOTTOMRIGHT", window, "BOTTOMRIGHT", -12, 8)
-  window.RepRule:SetJustifyH "LEFT"
-end
-
 local function build()
   window = CreateFrame("Frame", FRAME_NAME, UIParent, "ButtonFrameTemplate")
   window:SetSize(400, 540)
@@ -659,7 +634,6 @@ local function build()
   placeInsetBelowHeader()
   buildCaptionAndZonePicker()
   buildList()
-  buildRepRuleFooter()
   buildTabs()
   window:SetScript("OnShow", function()
     if state.dirty then
@@ -697,9 +671,6 @@ function UI.Refresh()
   updateCaptionRow(factionId)
 
   window.ScrollBox:SetDataProvider(CreateDataProvider(elements), ScrollBoxConstants and ScrollBoxConstants.RetainScrollPosition or nil)
-
-  local rule = E.penaltyOn() and string.format("Classic out-level rule: full rep up to %d levels over a quest.", E.repGap()) or "Rep shown as listed."
-  window.RepRule:SetText(rule .. "  /expat help")
 end
 
 function UI.SelectTab(i)

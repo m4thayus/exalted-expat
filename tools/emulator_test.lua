@@ -112,11 +112,12 @@ local function loadAddonFilesInTocOrder()
   end
 end
 loadAddonFilesInTocOrder()
-local characterPenaltySetting = { fullRepGap = 4 }
-ExaltedExpatCharDB = characterPenaltySetting
+ExaltedExpatCharDB = { fullRepGap = 4, penaltyOff = true }
+ExaltedExpatDB = { classicPenalty = true, fullRepGap = 3 }
 handlers[1](nil, "ADDON_LOADED", "ExaltedExpat")
-assert(ExaltedExpatDB.fullRepGap == 4 and ExaltedExpatCharDB.fullRepGap == nil, "a per-character penalty gap must move to the account")
-ExaltedExpatDB.fullRepGap = nil
+for _, saved in ipairs { ExaltedExpatCharDB, ExaltedExpatDB } do
+  assert(saved.fullRepGap == nil and saved.penaltyOff == nil and saved.classicPenalty == nil, "out-level settings must be dropped on load")
+end
 handlers[1](nil, "PLAYER_LOGIN")
 
 local function run(cmd)
@@ -146,30 +147,12 @@ run "skips"
 run "darnassus"
 run "here"
 run "next"
-run "penalty"
-run "penalty on"
 level, zoneText = 22, "Darkshore"
 run "next 3"
 run "darkshore"
-run "penalty 3"
-assert(ExaltedExpatDB.fullRepGap == 3 and ExaltedExpatCharDB.fullRepGap == nil, "penalty not account-wide")
-run "next 3"
-run "penalty off"
-run "next 3"
-run "penalty reset"
-run "penalty bogus"
-run "penalty on"
-level, zoneText = 18, "Ashenvale"
+run "penalty"
 run "expiring"
-run "expiring 6"
 level, zoneText = 13, "Teldrassil"
-run "expiring"
-run "penalty off"
-run "expiring"
-run "penalty reset"
-level = 60
-run "expiring"
-level = 13
 reputation = 30000
 run ""
 reputation = 42000

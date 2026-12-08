@@ -7,7 +7,6 @@ local Options = {}
 ns.Options = Options
 
 local CAPITAL_FACTIONS = { 72, 47, 54, 69, 76, 81, 68, 530 }
-local MAX_REP_GAP = 10
 
 local category
 
@@ -51,18 +50,6 @@ local function addCheckbox(key, name, default, get, set, tooltip)
   createCheckbox(category, proxy(key, Settings.VarType.Boolean, name, default, get, set), tooltip)
 end
 
-local function addRepGapSlider()
-  if not (Settings.CreateSlider and Settings.CreateSliderOptions) then
-    return
-  end
-  local setting = proxy("REP_GAP", Settings.VarType.Number, "Full rep up to this many levels over a quest", 5, E.repGap, E.setRepGap)
-  local options = Settings.CreateSliderOptions(0, MAX_REP_GAP, 1)
-  if MinimalSliderWithSteppersMixin and options.SetLabelFormatter then
-    options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right)
-  end
-  Settings.CreateSlider(category, setting, options, "Classic's rule is 5. Each level past it costs 20% of a quest's rep, down to 10%.")
-end
-
 local function register()
   category = Settings.RegisterVerticalLayoutCategory "Exalted Expat"
   addFactionDropdown()
@@ -75,15 +62,6 @@ local function register()
     ns.MinimapButton.setShown,
     "Left-click opens the window, right-click opens these settings. Drag it around the minimap."
   )
-  addCheckbox(
-    "PENALTY",
-    "Reduce rep for out-leveled quests",
-    false,
-    E.penaltyOn,
-    E.setPenaltyOn,
-    "Applies Classic's out-level rule. Forever gives full rep regardless of level, so leave this off unless that changes."
-  )
-  addRepGapSlider()
   Settings.RegisterAddOnCategory(category)
 end
 
