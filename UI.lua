@@ -11,6 +11,9 @@ local FRAME_NAME = "ExaltedExpatFrame"
 local ICON = "Interface\\Icons\\INV_Misc_Map_01"
 UI.ICON = ICON
 local ROW_HEIGHT, HEADER_HEIGHT, NOTE_HEIGHT, OUTLOOK_HEIGHT = 38, 26, 34, 62
+local RANK_GAP = 2
+local PROJECTED_ALPHA = 0.7
+local PROJECTED_WHITE_MIX = 0.5
 
 local DIM = "|cff888888"
 local WARN = "|cffffaa33"
@@ -263,7 +266,7 @@ function UI.prospectusText(factionId)
     return string.format("%sOn track:|r Exalted around level %d if you do each quest as it unlocks.", OK, p.level)
   end
   return string.format(
-    "%sShort:|r every quest left adds about +%s (+%s direct, about +%s shared from other cities' quests), %s short of Exalted. %s",
+    "%sShortfall:|r every quest left adds about +%s (+%s direct, about +%s shared from other cities' quests), %s short of Exalted. %s",
     WARN,
     fmtRep(p.available),
     fmtRep(p.direct),
@@ -363,7 +366,19 @@ local function fillRankSegment(segment, current, projected, reachedReaction)
   local rank = E.RANKS[segment.index]
   local color = FACTION_BAR_COLORS and FACTION_BAR_COLORS[rank.reaction] or { r = 0, g = 0.6, b = 0.1 }
   fillBar(segment.Current, rank, current, color)
-  fillBar(segment.Projected, rank, projected, color)
+  fillBar(segment.Projected, rank, projected, {
+    r = color.r + (1 - color.r) * PROJECTED_WHITE_MIX,
+    g = color.g + (1 - color.g) * PROJECTED_WHITE_MIX,
+    b = color.b + (1 - color.b) * PROJECTED_WHITE_MIX,
+  })
+  local endsHere = projected > rank.min and projected < rank.max and projected > current
+  segment.ProjectedEnd:SetShown(endsHere)
+  if endsHere then
+    local x = (segment.width or 0) * (projected - rank.min) / (rank.max - rank.min)
+    segment.ProjectedEnd:ClearAllPoints()
+    segment.ProjectedEnd:SetPoint("TOP", segment, "TOPLEFT", x, 0)
+    segment.ProjectedEnd:SetPoint("BOTTOM", segment, "BOTTOMLEFT", x, 0)
+  end
   local label = E.rankLabel(rank.reaction)
   segment.Label:SetText(rank.reaction <= reachedReaction and label or (DIM .. label .. "|r"))
   segment.Label:SetShown(segment.Label:GetStringWidth() + 4 <= (segment.width or 0))
@@ -532,9 +547,6 @@ local function closeOnEscape()
   tinsert(UISpecialFrames, FRAME_NAME)
 end
 
-local RANK_GAP = 2
-local PROJECTED_ALPHA = 0.35
-
 local function newBar(parent, level)
   local bar = CreateFrame("StatusBar", nil, parent)
   bar:SetAllPoints()
@@ -552,6 +564,11 @@ local function buildRankSegment(header, index)
   segment.Projected = newBar(segment, 1)
   segment.Projected:SetAlpha(PROJECTED_ALPHA)
   segment.Current = newBar(segment, 2)
+  segment.ProjectedEnd = segment.Current:CreateTexture(nil, "OVERLAY")
+  segment.ProjectedEnd:SetColorTexture(1, 1, 1, 0.9)
+  segment.ProjectedEnd:SetWidth(2)
+  segment.ProjectedEnd:SetPoint "TOP"
+  segment.ProjectedEnd:SetPoint "BOTTOM"
   segment.Label = segment.Current:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   segment.Label:SetPoint "CENTER"
   segment.index = index

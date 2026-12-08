@@ -74,7 +74,7 @@ local function prospectusText(factionId)
     return string.format("%sOn track:%s Exalted around level %d if you do each quest as it unlocks.", C.ok, C.r, p.level)
   end
   return string.format(
-    "%sShort:%s every quest left adds about +%s (+%s from %s quests, about +%s shared from other cities' quests), %s short of Exalted. %s",
+    "%sShortfall:%s every quest left adds about +%s (+%s from %s quests, about +%s shared from other cities' quests), %s short of Exalted. %s",
     C.warn,
     C.r,
     fmtRep(p.available),
