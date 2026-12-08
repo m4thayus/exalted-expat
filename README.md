@@ -16,15 +16,20 @@ built from Blizzard's own UI templates, so it matches the stock interface and an
 restyles it. Right-click the minimap button for the settings page.
 
 - The header shows the tracked faction and a bar with one segment per rank, Neutral through
-  Revered.
+  Revered, each as wide as its share of the rep to Exalted. The solid fill is your standing.
+  The light fill is where every quest left would take you. Hover the bar for the numbers.
 - The outlook line says at which level you'd reach Exalted if you did each quest as it
   unlocks. When every quest left isn't enough, it says how far short you'd be.
+- The outlook counts the quests that reward your faction directly, plus an estimate of the
+  25% share Forever gives you from the other cities' quests on your side. The quest lists
+  show only direct rep.
 - **Next** ranks zones by the rep you can collect there at your level. Click a zone to open it.
 - **Zone** lists the quests left in one zone: your current zone, or any zone from the
   dropdown. Hover a quest for its details. Right-click to skip it or print it to chat.
 
 The window refreshes when you turn in a quest, level up or change zones. Esc closes it.
-Drag the minimap button around the minimap's edge to move it.
+The minimap button fades in and out with the other minimap controls. Drag it around the
+minimap's edge to move it.
 
 ## Settings
 

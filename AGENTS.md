@@ -120,9 +120,11 @@ comments, issue replies) before it's posted.
 
 ## Scope decisions
 
-- The addon tracks quests whose main reward is the chosen faction's rep. The ~25% share
-  Forever gives the other cities of your side is **intentionally not modeled** beyond what
-  QuestieDB already lists, because it would flood the lists with minor entries.
+- The addon tracks quests whose main reward is the chosen faction's rep. The lists leave out
+  the ~25% share Forever gives the other cities of your side, because it would flood them
+  with minor entries. The Exalted outlook counts that share as an estimate (25% of each
+  same-side capital's quest rep), because leaving it out understates the outlook by
+  thousands of rep.
 - Rep figures are a planning aid, not an exact count.
 - Open question: whether Forever reduces rep for out-leveled quests. Classic does (full up
   to 5 levels over, then -20%/level to 10%). Player reports suggest Forever gives full rep.
