@@ -1,9 +1,9 @@
 [
-  { "name": "feat",     "color": "1d76db", "description": "A new feature" },
-  { "name": "fix",      "color": "d73a4a", "description": "A bug fix" },
-  { "name": "refactor", "color": "c5def5", "description": "Code change that neither fixes a bug nor adds a feature" },
+  { "name": "feat",     "color": "0e8a16", "description": "A new feature" },
+  { "name": "fix",      "color": "d93f0b", "description": "A bug fix" },
+  { "name": "refactor", "color": "fbca04", "description": "Code change that neither fixes a bug nor adds a feature" },
   { "name": "docs",     "color": "0075ca", "description": "Documentation only" },
-  { "name": "test",     "color": "bfd4f2", "description": "Tests only" },
+  { "name": "test",     "color": "006b75", "description": "Tests only" },
   { "name": "ci",       "color": "5319e7", "description": "CI and release workflows" },
   { "name": "chore",    "color": "ededed", "description": "Maintenance that doesn't change the addon" },
   { "name": "breaking", "color": "b60205", "description": "Breaking change (type! or BREAKING CHANGE footer)" }
