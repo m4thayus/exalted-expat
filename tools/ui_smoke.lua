@@ -72,7 +72,7 @@ return function(ns, run)
           return function()
             return "CENTER", nil, "CENTER", 0, 0
           end
-        elseif k == "CreateFontString" or k == "CreateTexture" then
+        elseif k == "CreateFontString" or k == "CreateTexture" or k == "CreateAnimationGroup" or k == "CreateAnimation" then
           return function()
             return stub(k)
           end

@@ -24,8 +24,6 @@ local client = {
   "ScrollBoxConstants",
   "ScrollUtil",
   "Settings",
-  "UIFrameFadeIn",
-  "UIFrameFadeOut",
   "UIParent",
   "UnitClass",
   "UnitFactionGroup",

@@ -8,9 +8,11 @@ ns.MinimapButton = MinimapButton
 
 local DEFAULT_ANGLE = 225
 local RIM_OFFSET = 10
-local FADE_SECONDS = 0.2
+local FADE_OUT_DELAY_SECONDS = 1
+local FADE_OUT_SECONDS = 0.2
 
 local button
+local fadeOut
 local dragging = false
 
 local function settings()
@@ -38,26 +40,26 @@ local function followCursor()
   placeAtAngle(settings().angle)
 end
 
-local function fadeTo(alpha)
-  local from = button:GetAlpha()
-  if alpha > from and UIFrameFadeIn then
-    UIFrameFadeIn(button, FADE_SECONDS, from, alpha)
-  elseif alpha < from and UIFrameFadeOut then
-    UIFrameFadeOut(button, FADE_SECONDS, from, alpha)
-  else
-    button:SetAlpha(alpha)
-  end
+local function buildFadeOut()
+  fadeOut = button:CreateAnimationGroup()
+  local alpha = fadeOut:CreateAnimation "Alpha"
+  alpha:SetFromAlpha(1)
+  alpha:SetToAlpha(0)
+  alpha:SetStartDelay(FADE_OUT_DELAY_SECONDS)
+  alpha:SetDuration(FADE_OUT_SECONDS)
+  fadeOut:SetToFinalAlpha(true)
 end
 
 local function showWithMinimapControls()
-  fadeTo(1)
+  fadeOut:Stop()
+  button:SetAlpha(1)
 end
 
 local function hideWithMinimapControls()
   if dragging or Minimap:IsMouseOver() or button:IsMouseOver() then
     return
   end
-  fadeTo(0)
+  fadeOut:Play()
 end
 
 local function build()
@@ -108,6 +110,7 @@ local function build()
   end)
   Minimap:HookScript("OnEnter", showWithMinimapControls)
   Minimap:HookScript("OnLeave", hideWithMinimapControls)
+  buildFadeOut()
   button:SetAlpha(0)
   placeAtAngle(settings().angle or DEFAULT_ANGLE)
 end
