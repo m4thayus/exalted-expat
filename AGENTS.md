@@ -77,6 +77,11 @@ comments, issue replies) before it's posted.
 - Releases: push an annotated tag `vX.Y.Z` that matches the TOC version. The Release
   workflow builds the zip and publishes it. Don't tag without the owner's go-ahead.
 - Don't rewrite pushed history unless the owner asks.
+- PRs merge by squash. The PR title becomes the commit subject on `main` and the description
+  becomes its body, so the title follows Conventional Commits and the description holds the why.
+  Commits inside a PR still stay small, because the review reads them one by one.
+- Update a PR branch from `main` by merging `main` into it. The squash discards those merge
+  commits, so rebasing a pushed branch gains nothing.
 
 ## Runtime constraints
 
