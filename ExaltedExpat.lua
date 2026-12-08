@@ -320,22 +320,26 @@ local MIN_REP_SHARE = 0.1
 function E.repGap()
   return accountDB.fullRepGap or FULL_REP_GAP
 end
-function E.penaltyOff()
-  return accountDB.penaltyOff == true
+function E.penaltyOn()
+  return accountDB.classicPenalty == true
 end
-function E.setPenaltyOff(off)
-  accountDB.penaltyOff = off or nil
+function E.setPenaltyOn(on)
+  accountDB.classicPenalty = on or nil
   E.changed "penalty"
 end
 function E.setRepGap(levels)
-  accountDB.penaltyOff = nil
+  accountDB.classicPenalty = true
   accountDB.fullRepGap = levels
+  E.changed "penalty"
+end
+function E.resetPenalty()
+  accountDB.classicPenalty, accountDB.fullRepGap = nil, nil
   E.changed "penalty"
 end
 local repGap = E.repGap
 
 function E.repMultiplier(questLevel, level)
-  if not questLevel or questLevel <= 0 or accountDB.penaltyOff then
+  if not questLevel or questLevel <= 0 or not accountDB.classicPenalty then
     return 1
   end
   local over = level - questLevel - repGap()
@@ -793,14 +797,11 @@ local function say(msg)
   DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffExalted Expat:|r " .. msg)
 end
 
-local function movePenaltySettingFromCharacterToAccount()
-  if charDB.fullRepGap == nil and charDB.penaltyOff == nil then
-    return
+local function dropOutdatedPenaltySettings()
+  if accountDB.fullRepGap == nil then
+    accountDB.fullRepGap = charDB.fullRepGap
   end
-  if accountDB.fullRepGap == nil and accountDB.penaltyOff == nil then
-    accountDB.fullRepGap, accountDB.penaltyOff = charDB.fullRepGap, charDB.penaltyOff
-  end
-  charDB.fullRepGap, charDB.penaltyOff = nil, nil
+  charDB.fullRepGap, charDB.penaltyOff, accountDB.penaltyOff = nil, nil, nil
 end
 
 local function changedOnceQuestFlagsUpdate()
@@ -827,7 +828,7 @@ events:SetScript("OnEvent", function(_, event, arg1)
     charDB = ExaltedExpatCharDB
     ExaltedExpatDB = ExaltedExpatDB or {}
     accountDB = ExaltedExpatDB
-    movePenaltySettingFromCharacterToAccount()
+    dropOutdatedPenaltySettings()
     charDB.skip = charDB.skip or {}
   elseif event == "PLAYER_LOGIN" then
     questie = LibQuestieDB

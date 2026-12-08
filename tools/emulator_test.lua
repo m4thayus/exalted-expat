@@ -115,7 +115,7 @@ loadAddonFilesInTocOrder()
 local characterPenaltySetting = { fullRepGap = 4 }
 ExaltedExpatCharDB = characterPenaltySetting
 handlers[1](nil, "ADDON_LOADED", "ExaltedExpat")
-assert(ExaltedExpatDB.fullRepGap == 4 and ExaltedExpatCharDB.fullRepGap == nil, "a per-character penalty setting must move to the account")
+assert(ExaltedExpatDB.fullRepGap == 4 and ExaltedExpatCharDB.fullRepGap == nil, "a per-character penalty gap must move to the account")
 ExaltedExpatDB.fullRepGap = nil
 handlers[1](nil, "PLAYER_LOGIN")
 
@@ -147,6 +147,7 @@ run "darnassus"
 run "here"
 run "next"
 run "penalty"
+run "penalty on"
 level, zoneText = 22, "Darkshore"
 run "next 3"
 run "darkshore"
@@ -157,6 +158,7 @@ run "penalty off"
 run "next 3"
 run "penalty reset"
 run "penalty bogus"
+run "penalty on"
 level, zoneText = 18, "Ashenvale"
 run "expiring"
 run "expiring 6"

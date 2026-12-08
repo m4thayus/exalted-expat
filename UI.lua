@@ -717,7 +717,7 @@ function UI.Refresh()
 
   window.ScrollBox:SetDataProvider(CreateDataProvider(elements), ScrollBoxConstants and ScrollBoxConstants.RetainScrollPosition or nil)
 
-  local rule = E.penaltyOff() and "Rep shown as listed." or string.format("Rep at your level: full up to %d levels over a quest.", E.repGap())
+  local rule = E.penaltyOn() and string.format("Classic out-level rule: full rep up to %d levels over a quest.", E.repGap()) or "Rep shown as listed."
   window.RepRule:SetText(rule .. "  /expat help")
 end
 

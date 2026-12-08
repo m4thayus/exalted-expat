@@ -75,11 +75,14 @@ local function register()
     ns.MinimapButton.setShown,
     "Left-click opens the window, right-click opens these settings. Drag it around the minimap."
   )
-  addCheckbox("PENALTY", "Reduce rep for out-leveled quests", true, function()
-    return not E.penaltyOff()
-  end, function(on)
-    E.setPenaltyOff(not on)
-  end, "Estimates rep with Classic's out-level rule. Forever may give full rep regardless of level.")
+  addCheckbox(
+    "PENALTY",
+    "Reduce rep for out-leveled quests",
+    false,
+    E.penaltyOn,
+    E.setPenaltyOn,
+    "Applies Classic's out-level rule. Forever gives full rep regardless of level, so leave this off unless that changes."
+  )
   addRepGapSlider()
   Settings.RegisterAddOnCategory(category)
 end

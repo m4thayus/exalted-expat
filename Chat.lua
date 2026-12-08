@@ -122,7 +122,7 @@ local function printSummary(factionId)
   if outlook then
     out("  " .. outlook)
   end
-  out(C.dim .. "  Zone figures are listed values; out-leveled quests give less. /expat next ranks zones, /expat <zone> for details." .. C.r)
+  out(C.dim .. "  Zone figures are listed values. /expat next ranks zones, /expat <zone> for details." .. C.r)
 end
 
 local function printRow(row)
@@ -238,14 +238,14 @@ local function printNext(factionId, count)
   if other and other.n > 0 then
     out(string.format("  %sPlus +%s from class, profession and other quests (/expat class).%s", C.dim, fmtRep(other.now), C.r))
   end
-  local rule = E.penaltyOff() and "out-level reduction off" or string.format("full rep up to %d levels over a quest", E.repGap())
-  out(C.dim .. "  Rep shown at your level (" .. rule .. "; /expat penalty). /expat <zone> for the quests." .. C.r)
+  local rule = E.penaltyOn() and string.format("Rep at your level by Classic's rule: full up to %d levels over a quest.", E.repGap()) or "Rep shown as listed."
+  out(C.dim .. "  " .. rule .. " /expat penalty for the out-level rule, /expat <zone> for the quests." .. C.r)
 end
 
 local function printExpiring(factionId, window)
   local x = E.expiring(factionId, window)
-  if E.penaltyOff() then
-    say "the out-level reduction is off (/expat penalty on), so nothing expires."
+  if not E.penaltyOn() then
+    say "Forever gives full rep for out-leveled quests, so nothing expires. /expat penalty on applies Classic's rule."
     return
   end
   if x.future <= E.player.level then
@@ -306,11 +306,12 @@ local function printExpiring(factionId, window)
 end
 
 local function printPenalty()
-  if E.penaltyOff() then
-    say "out-level reduction is off; all figures are listed values. /expat penalty on to turn it back on."
+  if not E.penaltyOn() then
+    say "rep is shown as listed. Forever gives full rep for out-leveled quests."
+    out(C.dim .. "  /expat penalty on applies Classic's rule: full rep up to 5 levels over a quest, then -20% per level down to 10%." .. C.r)
   else
-    say(string.format("full rep while you're up to %d levels above a quest, then -20%% per level down to 10%%.", E.repGap()))
-    out(C.dim .. "  /expat penalty <levels> to change, /expat penalty off to ignore it, /expat penalty reset for 5." .. C.r)
+    say(string.format("Classic's rule is on: full rep while you're up to %d levels above a quest, then -20%% per level down to 10%%.", E.repGap()))
+    out(C.dim .. "  /expat penalty <levels> to change the gap, /expat penalty off or reset to show listed rep." .. C.r)
   end
 end
 
@@ -434,11 +435,11 @@ local function handle(msg)
   elseif cmd == "penalty" then
     local arg = rest:lower()
     if arg == "off" then
-      E.setPenaltyOff(true)
+      E.setPenaltyOn(false)
     elseif arg == "on" then
-      E.setPenaltyOff(false)
+      E.setPenaltyOn(true)
     elseif arg == "reset" then
-      E.setRepGap(nil)
+      E.resetPenalty()
     elseif tonumber(arg) and tonumber(arg) >= 0 and tonumber(arg) <= 60 then
       E.setRepGap(math.floor(tonumber(arg)))
     elseif arg ~= "" then

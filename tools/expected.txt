@@ -45,9 +45,9 @@ Exalted Expat: Darnassus — Friendly, 36,740 to Exalted
   Area 616: 2 at higher level (+31.25)
   Area 1583: 1 at higher level (+100)
   Area 16667: 1 at higher level (+50)
-  Now: 69 quests, +5,447 listed, +5,400.95 at your level. Later: 188, +13,543.5. Listed total 18,990.5 of 36,740 needed.
+  Now: 69 quests, +5,447 listed. Later: 188, +13,543.5. Listed total 18,990.5 of 36,740 needed.
   Shortfall: every quest left adds about +31,662.75 (+18,990.5 from Darnassus quests, about +12,672.25 shared from other cities' quests), 5,077.25 short of Exalted. That's about 102 Additional Runecloth turn-ins (2,040 Runecloth) from level 50.
-  Zone figures are listed values; out-leveled quests give less. /expat next ranks zones, /expat <zone> for details.
+  Zone figures are listed values. /expat next ranks zones, /expat <zone> for details.
 
 > /expat teldrassil all
 Exalted Expat: Teldrassil — Darnassus: 55 done, 0 left, 4 later
@@ -204,14 +204,18 @@ Exalted Expat: where to go next for Darnassus at level 13
   2. Stormwind City: +175 from 1 quest, level 13
   3. Darnassus: +150 from 1 quest, level 60
   4. Loch Modan: +112.5 from 5 quests, levels 10-20; +25 more within 2 levels
-  5. Redridge Mountains: +25 from 1 quest, level 17; +25 more within 2 levels
+  5. Dun Morogh: +37 from 1 quest, level 6
   4 more zones. /expat next 9 to see them.
-  Plus +380 from class, profession and other quests (/expat class).
-  Rep shown at your level (full rep up to 5 levels over a quest; /expat penalty). /expat <zone> for the quests.
+  Plus +400 from class, profession and other quests (/expat class).
+  Rep shown as listed. /expat penalty for the out-level rule, /expat <zone> for the quests.
 
 > /expat penalty
-Exalted Expat: full rep while you're up to 5 levels above a quest, then -20% per level down to 10%.
-  /expat penalty <levels> to change, /expat penalty off to ignore it, /expat penalty reset for 5.
+Exalted Expat: rep is shown as listed. Forever gives full rep for out-leveled quests.
+  /expat penalty on applies Classic's rule: full rep up to 5 levels over a quest, then -20% per level down to 10%.
+
+> /expat penalty on
+Exalted Expat: Classic's rule is on: full rep while you're up to 5 levels above a quest, then -20% per level down to 10%.
+  /expat penalty <levels> to change the gap, /expat penalty off or reset to show listed rep.
 
 > /expat next 3
 Exalted Expat: where to go next for Darnassus at level 22
@@ -220,7 +224,7 @@ Exalted Expat: where to go next for Darnassus at level 22
   3. Blackfathom Deeps: +650 from 4 quests, levels 24-27
   12 more zones. /expat next 15 to see them.
   Plus +130 from class, profession and other quests (/expat class).
-  Rep shown at your level (full rep up to 5 levels over a quest; /expat penalty). /expat <zone> for the quests.
+  Rep at your level by Classic's rule: full up to 5 levels over a quest. /expat penalty for the out-level rule, /expat <zone> for the quests.
 
 > /expat darkshore
 Exalted Expat: Darkshore — Darnassus: 0 done, 60 left, 0 later
@@ -380,8 +384,8 @@ Exalted Expat: Darkshore — Darnassus: 0 done, 60 left, 0 later
   3 hidden (race/class, blacklist, repeatable, skipped). /expat darkshore all to list.
 
 > /expat penalty 3
-Exalted Expat: full rep while you're up to 3 levels above a quest, then -20% per level down to 10%.
-  /expat penalty <levels> to change, /expat penalty off to ignore it, /expat penalty reset for 5.
+Exalted Expat: Classic's rule is on: full rep while you're up to 3 levels above a quest, then -20% per level down to 10%.
+  /expat penalty <levels> to change the gap, /expat penalty off or reset to show listed rep.
 
 > /expat next 3
 Exalted Expat: where to go next for Darnassus at level 22
@@ -390,10 +394,11 @@ Exalted Expat: where to go next for Darnassus at level 22
   3. Blackfathom Deeps: +650 from 4 quests, levels 24-27
   12 more zones. /expat next 15 to see them.
   Plus +110 from class, profession and other quests (/expat class).
-  Rep shown at your level (full rep up to 3 levels over a quest; /expat penalty). /expat <zone> for the quests.
+  Rep at your level by Classic's rule: full up to 3 levels over a quest. /expat penalty for the out-level rule, /expat <zone> for the quests.
 
 > /expat penalty off
-Exalted Expat: out-level reduction is off; all figures are listed values. /expat penalty on to turn it back on.
+Exalted Expat: rep is shown as listed. Forever gives full rep for out-leveled quests.
+  /expat penalty on applies Classic's rule: full rep up to 5 levels over a quest, then -20% per level down to 10%.
 
 > /expat next 3
 Exalted Expat: where to go next for Darnassus at level 22
@@ -402,14 +407,18 @@ Exalted Expat: where to go next for Darnassus at level 22
   3. Blackfathom Deeps: +650 from 4 quests, levels 24-27
   12 more zones. /expat next 15 to see them.
   Plus +400 from class, profession and other quests (/expat class).
-  Rep shown at your level (out-level reduction off; /expat penalty). /expat <zone> for the quests.
+  Rep shown as listed. /expat penalty for the out-level rule, /expat <zone> for the quests.
 
 > /expat penalty reset
-Exalted Expat: full rep while you're up to 5 levels above a quest, then -20% per level down to 10%.
-  /expat penalty <levels> to change, /expat penalty off to ignore it, /expat penalty reset for 5.
+Exalted Expat: rep is shown as listed. Forever gives full rep for out-leveled quests.
+  /expat penalty on applies Classic's rule: full rep up to 5 levels over a quest, then -20% per level down to 10%.
 
 > /expat penalty bogus
 Exalted Expat: usage: /expat penalty <levels>, off, on or reset
+
+> /expat penalty on
+Exalted Expat: Classic's rule is on: full rep while you're up to 5 levels above a quest, then -20% per level down to 10%.
+  /expat penalty <levels> to change the gap, /expat penalty off or reset to show listed rep.
 
 > /expat expiring
 Exalted Expat: Darnassus rep that drops by level 21, outside Ashenvale
@@ -434,17 +443,18 @@ Exalted Expat: Darnassus rep that drops by level 16, outside Teldrassil
   Full rep up to 5 levels over a quest (/expat penalty). /expat <zone> shows each quest's last full-rep level.
 
 > /expat penalty off
-Exalted Expat: out-level reduction is off; all figures are listed values. /expat penalty on to turn it back on.
+Exalted Expat: rep is shown as listed. Forever gives full rep for out-leveled quests.
+  /expat penalty on applies Classic's rule: full rep up to 5 levels over a quest, then -20% per level down to 10%.
 
 > /expat expiring
-Exalted Expat: the out-level reduction is off (/expat penalty on), so nothing expires.
+Exalted Expat: Forever gives full rep for out-leveled quests, so nothing expires. /expat penalty on applies Classic's rule.
 
 > /expat penalty reset
-Exalted Expat: full rep while you're up to 5 levels above a quest, then -20% per level down to 10%.
-  /expat penalty <levels> to change, /expat penalty off to ignore it, /expat penalty reset for 5.
+Exalted Expat: rep is shown as listed. Forever gives full rep for out-leveled quests.
+  /expat penalty on applies Classic's rule: full rep up to 5 levels over a quest, then -20% per level down to 10%.
 
 > /expat expiring
-Exalted Expat: you're at the level cap; rep from quests won't drop any further.
+Exalted Expat: Forever gives full rep for out-leveled quests, so nothing expires. /expat penalty on applies Classic's rule.
 
 > /expat 
 Exalted Expat: Darnassus — Friendly, 12,000 to Exalted
@@ -487,9 +497,9 @@ Exalted Expat: Darnassus — Friendly, 12,000 to Exalted
   Area 616: 2 at higher level (+31.25)
   Area 1583: 1 at higher level (+100)
   Area 16667: 1 at higher level (+50)
-  Now: 69 quests, +5,447 listed, +5,400.95 at your level. Later: 188, +13,543.5. Listed total 18,990.5 of 12,000 needed.
+  Now: 69 quests, +5,447 listed. Later: 188, +13,543.5. Listed total 18,990.5 of 12,000 needed.
   On track: Exalted around level 18 if you do each quest as it unlocks.
-  Zone figures are listed values; out-leveled quests give less. /expat next ranks zones, /expat <zone> for details.
+  Zone figures are listed values. /expat next ranks zones, /expat <zone> for details.
 
 > /expat 
 Exalted Expat: Darnassus — Friendly (done!)
@@ -532,9 +542,9 @@ Exalted Expat: Darnassus — Friendly (done!)
   Area 616: 2 at higher level (+31.25)
   Area 1583: 1 at higher level (+100)
   Area 16667: 1 at higher level (+50)
-  Now: 69 quests, +5,447 listed, +5,400.95 at your level. Later: 188, +13,543.5.
+  Now: 69 quests, +5,447 listed. Later: 188, +13,543.5.
   Exalted.
-  Zone figures are listed values; out-leveled quests give less. /expat next ranks zones, /expat <zone> for details.
+  Zone figures are listed values. /expat next ranks zones, /expat <zone> for details.
 
 > /expat faction storm
 Exalted Expat: now tracking Stormwind.
@@ -550,36 +560,35 @@ Exalted Expat: tracking Stormwind.
   caption: |cff888888Zones ranked by the rep you can collect there now|r
   [note]  |  | On track: Exalted around level 48 if you do each quest as it unlocks.
   [header] Where to go next at level 13 | rep at your level | 
-  [zone] 1. Elwynn Forest | +3,091 | 62 quests, levels 1-12  ·  36 reduced
+  [zone] 1. Elwynn Forest | +4,425 | 62 quests, levels 1-12
   [zone] 2. Area 40 | +1,595 | 22 quests, levels 9-18  ·  +475 within 2 levels
-  [zone] 3. Stormwind City | +445 | 6 quests, levels 2-60  ·  3 reduced
+  [zone] 3. Stormwind City | +625 | 6 quests, levels 2-60
   [zone] 4. Redridge Mountains | +400 | 5 quests, levels 15-17  ·  +1,300 within 2 levels
   [zone] 5. Loch Modan | +112.5 | 5 quests, levels 10-20  ·  +25 within 2 levels
   [zone] 6. Area 1581 | +100 | 1 quest, level 18  ·  +400 within 2 levels
   ... 4 more rows
-  footer: Rep at your level: full up to 5 levels over a quest.  /expat help
+  footer: Rep shown as listed.  /expat help
 
 > ui: Zone tab (current zone)
   header: Stormwind / Friendly, 36,740 to Exalted
   ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 42000, of 42000
   caption: Elwynn Forest
   [header] 0 done, 62 left, 0 later | +4,425 | 
-  [quest] [1] A Threat Within | +5 | Deputy Willem  48.2, 42.9
-  [quest] [2] Kobold Camp Cleanup | +10 | Needs A Threat Within
-  [quest] [2] Wolves Across the Border | +10 | Eagan Peltskinner  48.9, 40.2
-  [quest] [2] Eagan Peltskinner | +5 | Needs A Threat Within
-  [quest] [2] Nibbled-On Book | +5 | Nibbled-On Book (item drop)
-  [quest] [2] Rascally Rodents | +10 | Needs Book Inventory
-  [quest] [2] Book Inventory | +1 | Needs Nibbled-On Book
+  [quest] [1] A Threat Within | +50 | Deputy Willem  48.2, 42.9
+  [quest] [2] Kobold Camp Cleanup | +100 | Needs A Threat Within
+  [quest] [2] Wolves Across the Border | +100 | Eagan Peltskinner  48.9, 40.2
+  [quest] [2] Eagan Peltskinner | +50 | Needs A Threat Within
+  [quest] [2] Nibbled-On Book | +50 | Nibbled-On Book (item drop)
+  [quest] [2] Rascally Rodents | +100 | Needs Book Inventory
+  [quest] [2] Book Inventory | +10 | Needs Nibbled-On Book
   ... 56 more rows
-  footer: Rep at your level: full up to 5 levels over a quest.  /expat help
+  footer: Rep shown as listed.  /expat help
 
 > ui: tooltip and menu for first quest row
   tip: A Threat Within
   tip: Level 1, requires 1  (ID 783)
   tip: Starts with Deputy Willem (48.2, 42.9)
   tip: Stormwind +50
-  tip: Out-leveled: +5 at your level (10%)
   tip:  
   tip: Right-click for options
   menu: A Threat Within
@@ -591,15 +600,15 @@ Exalted Expat: tracking Stormwind.
   ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 42000, of 42000
   caption: Elwynn Forest
   [header] 0 done, 62 left, 0 later | +4,425 | 
-  [quest] [1] A Threat Within | +5 | Deputy Willem  48.2, 42.9
-  [quest] [2] Kobold Camp Cleanup | +10 | Needs A Threat Within
-  [quest] [2] Wolves Across the Border | +10 | Eagan Peltskinner  48.9, 40.2
-  [quest] [2] Eagan Peltskinner | +5 | Needs A Threat Within
-  [quest] [2] Nibbled-On Book | +5 | Nibbled-On Book (item drop)
-  [quest] [2] Rascally Rodents | +10 | Needs Book Inventory
-  [quest] [2] Book Inventory | +1 | Needs Nibbled-On Book
+  [quest] [1] A Threat Within | +50 | Deputy Willem  48.2, 42.9
+  [quest] [2] Kobold Camp Cleanup | +100 | Needs A Threat Within
+  [quest] [2] Wolves Across the Border | +100 | Eagan Peltskinner  48.9, 40.2
+  [quest] [2] Eagan Peltskinner | +50 | Needs A Threat Within
+  [quest] [2] Nibbled-On Book | +50 | Nibbled-On Book (item drop)
+  [quest] [2] Rascally Rodents | +100 | Needs Book Inventory
+  [quest] [2] Book Inventory | +10 | Needs Nibbled-On Book
   ... 56 more rows
-  footer: Rep at your level: full up to 5 levels over a quest.  /expat help
+  footer: Rep shown as listed.  /expat help
 
 > /expat skip 783
 Exalted Expat: skipping A Threat Within (783).
@@ -609,15 +618,15 @@ Exalted Expat: skipping A Threat Within (783).
   ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 42000, of 42000
   caption: Elwynn Forest
   [header] 0 done, 61 left, 0 later | +4,375 | 
-  [quest] [2] Kobold Camp Cleanup | +10 | Needs A Threat Within
-  [quest] [2] Wolves Across the Border | +10 | Eagan Peltskinner  48.9, 40.2
-  [quest] [2] Eagan Peltskinner | +5 | Needs A Threat Within
-  [quest] [2] Nibbled-On Book | +5 | Nibbled-On Book (item drop)
-  [quest] [2] Rascally Rodents | +10 | Needs Book Inventory
-  [quest] [2] Book Inventory | +1 | Needs Nibbled-On Book
-  [quest] [3] Investigate Echo Ridge | +10 | Needs Kobold Camp Cleanup
+  [quest] [2] Kobold Camp Cleanup | +100 | Needs A Threat Within
+  [quest] [2] Wolves Across the Border | +100 | Eagan Peltskinner  48.9, 40.2
+  [quest] [2] Eagan Peltskinner | +50 | Needs A Threat Within
+  [quest] [2] Nibbled-On Book | +50 | Nibbled-On Book (item drop)
+  [quest] [2] Rascally Rodents | +100 | Needs Book Inventory
+  [quest] [2] Book Inventory | +10 | Needs Nibbled-On Book
+  [quest] [3] Investigate Echo Ridge | +100 | Needs Kobold Camp Cleanup
   ... 55 more rows
-  footer: Rep at your level: full up to 5 levels over a quest.  /expat help
+  footer: Rep shown as listed.  /expat help
 
 > /expat unskip 783
 Exalted Expat: no longer skipping A Threat Within (783).
@@ -630,15 +639,15 @@ Exalted Expat: hiding quest-giver coordinates.
   ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 42000, of 42000
   caption: Elwynn Forest
   [header] 0 done, 62 left, 0 later | +4,425 | 
-  [quest] [1] A Threat Within | +5 | Deputy Willem
-  [quest] [2] Kobold Camp Cleanup | +10 | Needs A Threat Within
-  [quest] [2] Wolves Across the Border | +10 | Eagan Peltskinner
-  [quest] [2] Eagan Peltskinner | +5 | Needs A Threat Within
-  [quest] [2] Nibbled-On Book | +5 | Nibbled-On Book (item drop)
-  [quest] [2] Rascally Rodents | +10 | Needs Book Inventory
-  [quest] [2] Book Inventory | +1 | Needs Nibbled-On Book
+  [quest] [1] A Threat Within | +50 | Deputy Willem
+  [quest] [2] Kobold Camp Cleanup | +100 | Needs A Threat Within
+  [quest] [2] Wolves Across the Border | +100 | Eagan Peltskinner
+  [quest] [2] Eagan Peltskinner | +50 | Needs A Threat Within
+  [quest] [2] Nibbled-On Book | +50 | Nibbled-On Book (item drop)
+  [quest] [2] Rascally Rodents | +100 | Needs Book Inventory
+  [quest] [2] Book Inventory | +10 | Needs Nibbled-On Book
   ... 56 more rows
-  footer: Rep at your level: full up to 5 levels over a quest.  /expat help
+  footer: Rep shown as listed.  /expat help
 
 > /expat coords on
 Exalted Expat: showing quest-giver coordinates.
@@ -649,7 +658,7 @@ Exalted Expat: showing quest-giver coordinates.
 > ui: addon compartment tooltip
   tip: Exalted Expat
   tip: Stormwind Friendly, 36,740 to Exalted
-  tip: Next: Elwynn Forest, +3,091
+  tip: Next: Elwynn Forest, +4,425
   tip: |cff55dd55On track:|r Exalted around level 48 if you do each quest as it unlocks.
   tip: Click to open or close the window. Right-click for settings.
 > ui: window shown after compartment click: true
