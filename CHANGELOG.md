@@ -2,6 +2,16 @@
 
 Each `## X.Y.Z` section becomes the notes of the GitHub release tagged `vX.Y.Z`.
 
+## 0.4.0
+
+- New window: `/expat ui`, or Exalted Expat in the minimap's addon menu.
+  - The header shows the tracked faction and a standing bar toward Exalted.
+  - **Next** ranks zones by the rep you can collect there at your level.
+  - **Zone** lists one zone's quests with rep, quest giver, coordinates and missing
+    prerequisites. Hover for details, right-click to skip.
+  - It refreshes on turn-ins, level-ups and zone changes.
+- Needs a full game restart after updating (new files and TOC lines), not just `/reload`.
+
 ## 0.3.0
 
 - Quest lists and `/expat quest` show where each quest starts, from QuestieDB's spawn data:

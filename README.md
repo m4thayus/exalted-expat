@@ -1,13 +1,25 @@
 # Exalted Expat
 
-Chat-only checklist of the reputation quests a character still has left for one faction,
-filtered to that character's race and class. Built for getting another race's mount
+A checklist of the reputation quests a character still has left for one faction, filtered
+to that character's race and class, in a window or in chat. Built for getting another race's mount
 (Darnassus sabers on a Skyborne, Stormwind horses on someone else, and so on) in
 World of Warcraft: Forever.
 
-It's not a quest guide: no map pins, no arrows, no tracker. It does print where each quest
-starts as plain coordinates, which you can turn off with `/expat coords off`. You quest on your own and run
-`/expat` when you think you've finished an area.
+It's not a quest guide: no map pins, no arrows, no tracker. It shows where each quest starts
+as plain coordinates, which `/expat coords off` hides. You quest on your own and check the
+list when you think you've finished an area.
+
+## The window
+
+`/expat ui`, or Exalted Expat in the minimap's addon menu, opens a window built from
+Blizzard's own UI templates, so it matches the stock interface and any skin that restyles it.
+
+- The header shows the tracked faction and a standing bar toward Exalted.
+- **Next** ranks zones by the rep you can collect there at your level. Click a zone to open it.
+- **Zone** lists the quests left in one zone: your current zone, or any zone from the
+  dropdown. Hover a quest for its details. Right-click to skip it or print it to chat.
+
+The window refreshes when you turn in a quest, level up or change zones. Esc closes it.
 
 ## Install
 
@@ -37,6 +49,7 @@ To check QuestieDB loaded: `/run print(QuestDB and QuestDB.name(938))` should pr
 
 | Command | What it does |
 | --- | --- |
+| `/expat ui` | Open or close the window |
 | `/expat` | Summary by zone: quests left now, quests that unlock at a higher level, zones complete, listed rep vs. what you need for Exalted |
 | `/expat <zone>` | Every quest left in that zone: level, ID, rep, who starts it and where (coordinates), and any unfinished prerequisite |
 | `/expat <zone> all` | Same, plus the hidden quests and why each is hidden |
@@ -86,6 +99,7 @@ character.
 | `ExaltedExpat.toc` | Addon manifest: interface version, dependency on QuestieDB, saved variables, load order |
 | `ExaltedExpat.lua` | Core: saved variables, QuestieDB access, quest classification and the model functions (`ns.E`) that return plain tables |
 | `Chat.lua` | Slash commands and chat output, built on the core |
+| `UI.lua` | The window and the addon-menu entry, built on the core |
 | `Blacklist.lua` | Generated subset of Questie's quest blacklist (see below) |
 | `tools/emulator_test.lua` | Offline smoke test that runs the slash commands against real QuestieDB data |
 | `tools/fixture_completed.txt` | Completed-quest IDs used by the offline test |
@@ -149,7 +163,8 @@ The tests need Lua 5.1 (`brew install lua@5.1` on macOS, `apt install lua5.1` on
 `tools/emulator_test.lua` loads QuestieDB (Forever, Source mode) in QuestieDB's own client
 emulator, stubs the WoW APIs the addon uses, and runs the commands for a Skyborne Hunter at
 levels 13, 18, 22 and 60. `tools/fixture_completed.txt` marks the Teldrassil and Darnassus
-quests done.
+quests done. `tools/ui_smoke.lua` then runs the window against stand-in frames. It checks
+that every row, tooltip and menu path runs, but not the layout.
 
 ## Data and licensing
 
