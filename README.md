@@ -21,9 +21,9 @@ restyles it. Right-click the minimap button for the settings page.
 - The outlook line says at which level you'd reach Exalted if you did each quest as it
   unlocks. When every quest left isn't enough, it says how far short you'd be and how many
   repeatable Runecloth turn-ins (20 Runecloth each, from level 50) would cover the gap.
-- The outlook counts the quests that reward your faction directly, plus an estimate of the
-  25% share Forever gives you from the other cities' quests on your side. The quest lists
-  show only direct rep.
+- The outlook counts every quest QuestieDB lists for your faction. That includes the share
+  some of Forever's new quests give the other cities on your side, because QuestieDB lists
+  those shares too.
 - **Next** ranks zones by the rep you can collect there at your level. Click a zone to open it.
 - **Zone** lists the quests left in one zone: your current zone, or any zone from the
   dropdown. Hover a quest for its details. Right-click to skip it or print it to chat.
