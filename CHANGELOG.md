@@ -17,12 +17,12 @@ Each `## X.Y.Z` section becomes the notes of the GitHub release tagged `vX.Y.Z`.
   - It refreshes on turn-ins, level-ups and zone changes.
 - New minimap button: left-click for the window, right-click for settings, drag to move. It
   fades with the other minimap controls.
-- New settings page under Options → AddOns (`/expat options`): tracked faction, coordinates,
-  minimap button, and the out-level rep rule.
+- New settings page under Options → AddOns (`/expat options`): tracked faction, coordinates
+  and the minimap button.
 - The `/expat` summary ends with the same outlook line.
-- Rep figures are listed values by default, because Forever gives full rep for out-leveled
-  quests. Classic's out-level rule is an opt-in (`/expat penalty on` or the settings page).
-  An earlier `/expat penalty off` choice is dropped, since off is the default.
+- Removed `/expat penalty` and `/expat expiring`. Forever gives full rep for out-leveled
+  quests, so every figure is the listed rep and no quest loses rep as you level. Their saved
+  settings are dropped on load.
 - Needs a full game restart after updating (new files and TOC lines), not just `/reload`.
 
 ## 0.3.0

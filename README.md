@@ -35,8 +35,8 @@ minimap's edge to move it.
 ## Settings
 
 Options → AddOns → Exalted Expat (or `/expat options`) has the tracked faction, quest-giver
-coordinates, the minimap button, and the out-level rep rule. The faction is per character.
-The rest apply to the whole account.
+coordinates and the minimap button. The faction is per character. The rest apply to the whole
+account.
 
 ## Install
 
@@ -73,9 +73,7 @@ To check QuestieDB loaded: `/run print(QuestDB and QuestDB.name(938))` should pr
 | `/expat <zone> all` | Same, plus the hidden quests and why each is hidden |
 | `/expat here` | `/expat <zone>` for the zone you're standing in |
 | `/expat next [n]` | Where to go next: zones ranked by the rep you can collect there at your level (top 5 by default) |
-| `/expat expiring [levels]` | Zones other than yours whose quests will lose rep within the next few levels (default 3), ranked by rep lost |
 | `/expat coords [on, off]` | Show or hide quest-giver coordinates in the lists (on by default; no arg toggles) |
-| `/expat penalty [levels, off, on, reset]` | Show or change the out-leveled rep rule (see below) |
 | `/expat faction <name>` | Track a faction. Prefix match, shortest name wins (`storm` → Stormwind) |
 | `/expat quest <id>` | Why one quest is or isn't listed |
 | `/expat skip <id>` / `unskip <id>` / `skips` | Your own skip list, for anything the data gets wrong |
@@ -98,14 +96,8 @@ prerequisites aren't done are still listed, with the missing prerequisite named.
 ## Out-leveled quests
 
 Forever gives full reputation for quests you've out-leveled. A level 1 Stormwind quest, A
-Threat Within, paid its full 50 rep to a character far above level 10. So every rep figure
-is the quest's listed value.
-
-Classic used a different rule: full rep up to 5 levels over a quest, then 20% less per
-level, down to 10% of the listed value. `/expat penalty on`, or the settings page, applies
-that rule in case Forever adopts it. `/expat penalty <levels>` changes the gap, and
-`/expat penalty off` or `reset` goes back to listed rep. `/expat expiring` only reports
-anything while the rule is on. The setting is account-wide.
+Threat Within, paid its full 50 rep to a level 25 character. So every rep figure is the
+quest's listed value, whatever your level.
 
 ## Project layout
 

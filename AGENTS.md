@@ -114,9 +114,8 @@ comments, issue replies) before it's posted.
 - Quest data comes from **QuestieDB at runtime** (Forever build). Don't vendor its data.
   `Blacklist.lua` is the only vendored piece. Regenerate it with `tools/gen_blacklist.lua`.
 - Saved variables: `ExaltedExpatCharDB` (per character: tracked faction, skip list) and
-  `ExaltedExpatDB` (account: settings that reflect game rules, like the out-level penalty,
-  and display preferences like `coords`, `minimap` and `window`). Game-wide rules belong in
-  the account table.
+  `ExaltedExpatDB` (account: display preferences like `coords`, `minimap` and `window`).
+  A setting that's the same for every character belongs in the account table.
 
 ## Scope decisions
 
@@ -127,9 +126,8 @@ comments, issue replies) before it's posted.
   Darnassus 0. So don't estimate extra shared rep on top of QuestieDB's data.
 - Rep figures are a planning aid, not an exact count.
 - Forever gives full rep for out-leveled quests. The owner turned in A Threat Within (level 1,
-  +50 Stormwind) far above level 10 and got the full 50, where Classic's rule would pay 5.
-  Classic's rule stays as an opt-in setting, off by default. `/expat expiring` depends on it,
-  so it only reports anything while the rule is on.
+  +50 Stormwind) at level 25 and got the full 50, where Classic's rule would pay 5. So the
+  addon has no out-level rule, and every figure is the listed rep.
 
 ## Testing
 
