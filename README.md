@@ -22,9 +22,8 @@ restyles it. Right-click the minimap button for the settings page.
 - The outlook line says at which level you'd reach Exalted if you did each quest as it
   unlocks. When every quest left isn't enough, it says how far short you'd be and how many
   repeatable Runecloth turn-ins (20 Runecloth each, from level 50) would cover the gap.
-- The outlook counts every quest QuestieDB lists for your faction. That includes the share
-  some of Forever's new quests give the other cities on your side, because QuestieDB lists
-  those shares too.
+- The outlook counts every quest QuestieDB lists for your faction, plus the shared rep
+  QuestieDB leaves out (see Shared city rep below).
 - **Current** lists the quests left in the zone you're in, and follows you as you travel.
 - **Next** ranks zones by the rep you can collect there at your level. Click a zone to open it.
 - **By Zone** lists the quests left in the zone you pick from the dropdown. It starts on your
@@ -84,8 +83,8 @@ To check QuestieDB loaded: `/run print(QuestDB and QuestDB.name(938))` should pr
 
 ## What counts
 
-A quest is listed if QuestieDB says it rewards the faction, and it is hidden when any of these
-is true:
+A quest is listed if QuestieDB says it rewards the faction or the quest earns shared city rep
+(see below), and it is hidden when any of these is true:
 
 - your race or class isn't allowed (`requiredRaces` / `requiredClasses`; Skyborne masks use bits 32/33)
 - it's on Questie's blacklist (duplicates and quests not in the game; see `Blacklist.lua`)
@@ -96,6 +95,18 @@ is true:
 
 Quests whose required level is above yours are counted separately as "later". Quests whose
 prerequisites aren't done are still listed, with the missing prerequisite named.
+
+## Shared city rep
+
+In Forever, a quest for one Alliance capital also pays a quarter of its rep to the other
+Alliance capitals: Stormwind, Ironforge, Gnomeregan Exiles and Darnassus. QuestieDB lists
+only some of these shares. When it lists no rep for your faction, the addon adds 25% of the
+largest Alliance capital rep the quest lists. When QuestieDB does list rep for your faction,
+the addon uses that number.
+
+Quests that start in Northshire Valley, Coldridge Valley or Shadowglen pay no share, so the
+addon adds none there. In game, Redridge quests paying Stormwind 25, 50, 75 and 100 paid
+Darnassus 6, 13, 19 and 25. Horde cities get no inferred share.
 
 ## Out-leveled quests
 
