@@ -41,6 +41,7 @@ local areaNames = {
   [33] = "Stranglethorn Vale",
   [36] = "Alterac Mountains",
   [38] = "Loch Modan",
+  [9] = "Northshire Valley",
   [44] = "Redridge Mountains",
   [46] = "Burning Steppes",
   [51] = "Searing Gorge",
@@ -166,6 +167,12 @@ run ""
 reputation = 5260
 run "faction storm"
 run "faction"
+run "faction darn"
+run "redridge"
+run "quest 125"
+run "northshire"
+run "faction storm"
+run "redridge"
 
 local function enterZone(name)
   zoneText = name

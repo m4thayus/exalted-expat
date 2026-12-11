@@ -6,47 +6,64 @@ Exalted Expat: now tracking Darnassus.
 
 > /expat 
 Exalted Expat: Darnassus — Friendly, 36,740 to Exalted
-  Class, profession and other: 4 left (+400)
-  Darnassus: 1 left (+150), 9 at higher level (+690)
-  Elwynn Forest: 1 left (+12.5)
+  Class, profession and other: 9 left (+512.5)
+  Darnassus: 1 left (+150), 11 at higher level (+705)
+  Dun Morogh: 38 left (+754.5), 11 at higher level (+242.5)
+  Elwynn Forest: 50 left (+885)
+  Stormwind City: 7 left (+312.5), 45 at higher level (+1,417.5)
   Teldrassil: 4 at higher level (+260)
-  Dun Morogh: 1 left (+37)
-  Darkshore: 55 left (+4,535), 5 at higher level (+650)
-  Stormwind City: 1 left (+175), 9 at higher level (+637.5)
-  Loch Modan: 5 left (+112.5), 1 at higher level (+25)
-  Redridge Mountains: 1 left (+25), 3 at higher level (+87.5)
-  Ashenvale: 43 at higher level (+3,800)
+  Darkshore: 60 left (+4,672.5), 13 at higher level (+862.5)
+  Loch Modan: 25 left (+515), 13 at higher level (+306.25)
+  Area 40: 25 left (+436.25), 6 at higher level (+118.75)
+  Area 1581: 1 left (+25), 5 at higher level (+150)
+  Area 16919: 2 left (+50)
+  Redridge Mountains: 6 left (+112.5), 30 at higher level (+712.5)
+  Ironforge: 3 left (+81.25), 32 at higher level (+693.5)
+  Ashenvale: 46 at higher level (+3,843.75)
   The Barrens: 3 at higher level (+287.5)
-  Stonetalon Mountains: 6 at higher level (+475)
-  Blackfathom Deeps: 4 at higher level (+650)
-  Wetlands: 11 at higher level (+283.75)
+  Area 717: 6 at higher level (+187.5)
+  Area 10: 52 at higher level (+831.25)
+  Stonetalon Mountains: 16 at higher level (+700)
+  Blackfathom Deeps: 6 at higher level (+712.5)
+  Wetlands: 43 at higher level (+940)
   Unsorted: 1 at higher level (+100)
   Area 16732: 1 at higher level (+12.5)
-  Ironforge: 4 at higher level (+46)
-  Thousand Needles: 2 at higher level (+50)
-  Alterac Mountains: 1 at higher level (+18.75)
+  Thousand Needles: 3 at higher level (+75)
+  Area 267: 8 at higher level (+181.25)
+  Alterac Mountains: 13 at higher level (+243.75)
+  Area 796: 2 at higher level (+87.5)
   Area 16550: 3 at higher level (+87.5)
-  Desolace: 5 at higher level (+500)
-  Stranglethorn Vale: 2 at higher level (+50)
-  Area 722: 1 at higher level (+37.5)
+  Area 3: 25 at higher level (+656.25)
+  Area 45: 10 at higher level (+293.75)
+  Area 8: 4 at higher level (+93.75)
+  Desolace: 15 at higher level (+731.25)
+  Dustwallow Marsh: 10 at higher level (+187.5)
+  Stranglethorn Vale: 17 at higher level (+375)
+  Area 722: 2 at higher level (+75)
   Area 16591: 3 at higher level (+81.25)
-  Dustwallow Marsh: 4 at higher level (+75)
-  Tanaris: 4 at higher level (+243.75)
+  Tanaris: 5 at higher level (+281.25)
   Feralas: 30 at higher level (+2,250)
-  Searing Gorge: 1 at higher level (+150)
+  Area 47: 3 at higher level (+37.5)
+  Area 2100: 1 at higher level (+37.5)
+  Area 721: 1 at higher level (+50)
+  Searing Gorge: 6 at higher level (+312.5)
+  Area 1417: 1 at higher level (+50)
   Area 16554: 2 at higher level (+300)
   Azshara: 11 at higher level (+710)
   Area 16620: 4 at higher level (+143.75)
-  Area 1584: 1 at higher level (+150)
-  Burning Steppes: 2 at higher level (+175)
+  Area 1584: 10 at higher level (+400)
+  Area 25: 1 at higher level (+25)
+  Burning Steppes: 8 at higher level (+318.75)
   Felwood: 2 at higher level (+160)
-  Western Plaguelands: 1 at higher level (+100)
-  Winterspring: 1 at higher level (+75)
+  Western Plaguelands: 14 at higher level (+365)
+  Area 2597: 16 at higher level (+442.5)
+  Winterspring: 3 at higher level (+102.5)
   Area 616: 2 at higher level (+31.25)
-  Area 1583: 1 at higher level (+100)
-  Area 16667: 1 at higher level (+50)
-  Now: 69 quests, +5,447. Later: 188, +13,543.5. Listed total 18,990.5 of 36,740 needed.
-  Shortfall: every quest left adds +18,990.5, 17,749.5 short of Exalted. That's about 355 Additional Runecloth turn-ins (7,100 Runecloth) from level 50.
+  Area 1583: 7 at higher level (+221.25)
+  Area 16667: 3 at higher level (+106)
+  Area 139: 1 at higher level (+50)
+  Now: 227 quests, +8,507. Later: 590, +22,647. Listed total 31,154 of 36,740 needed.
+  Shortfall: every quest left adds +31,154, 5,586 short of Exalted. That's about 447 Additional Runecloth turn-ins (8,940 Runecloth) from level 50.
   /expat next ranks zones, /expat <zone> for details.
 
 > /expat teldrassil all
@@ -54,12 +71,15 @@ Exalted Expat: Teldrassil — Darnassus: 55 done, 0 left, 4 later
   Later: Favored of Elune? (42, +100); Moontouched Wildkin (52, +100); Starfall (53, +10); Find Ranshalla (52, +50)
 
 > /expat darkshore
-Exalted Expat: Darkshore — Darnassus: 0 done, 55 left, 5 later
+Exalted Expat: Darkshore — Darnassus: 0 done, 60 left, 13 later
+  [10] Buzzbox 827 (983) +25 — Wizbang Cranktoggle (37, 44.1)
   [12] The Fall of Ameth'Aran (953) +100 — Sentinel Tysha Moonblade (40.3, 59.7)
   [12] Bashal'Aran (954) +75 — Thundris Windweaver (37.4, 40.1)
   [12] Bashal'Aran (955) +100 — Asterion (44.2, 36.3)
       needs: Bashal'Aran (954)
   [12] Tools of the Highborne (958) +100 — Thundris Windweaver (37.4, 40.1)
+  [12] Buzzbox 411 (1001) +37.5 — Buzzbox 827 (object) (36.6, 46.3)
+      needs: Buzzbox 827 (983)
   [13] Bashal'Aran (956) +100 — Asterion (44.2, 36.3)
       needs: Bashal'Aran (955)
   [13] Bashal'Aran (957) +75 — Asterion (44.2, 36.3)
@@ -73,6 +93,9 @@ Exalted Expat: Darkshore — Darnassus: 0 done, 55 left, 5 later
   [14] How Big a Threat? (984) +75 — Terenthis (39.4, 43.5)
   [14] How Big a Threat? (985) +100 — Terenthis (39.4, 43.5)
       needs: How Big a Threat? (984)
+  [14] Buzzbox 323 (1002) +25 — Buzzbox 411 (object) (42, 28.6)
+      needs: Buzzbox 411 (1001)
+  [14] The Family and the Fishing Pole (1141) +25 — Gubber Blump (36.1, 44.9)
   [14] Plagued Lands (2118) +100 — Tharnariun Treetender (38.8, 43.4)
   [14] Washed Ashore (4681) +100 — Gwennyth Bly'Leggonde (36.6, 45.6)
       needs: Washed Ashore (3524)
@@ -93,6 +116,8 @@ Exalted Expat: Darkshore — Darnassus: 0 done, 55 left, 5 later
       needs: Thundris Windweaver (4761)
   [15] One Shot.  One Kill. (5713) +100 — Sentinel Aynasha (45.9, 90.3)
   [16] For Love Eternal (963) +75 — Cerellean Whiteclaw (35.7, 43.7)
+  [16] Buzzbox 525 (1003) +25 — Buzzbox 323 (object) (51.3, 24.6)
+      needs: Buzzbox 323 (1002)
   [16] Cleansing of the Infected (2138) +100 — Tharnariun Treetender (38.8, 43.4)
       needs: Plagued Lands (2118)
   [16] Beached Sea Creature (4730) +50 — Beached Sea Creature (object) (32.7, 80.8)
@@ -149,13 +174,13 @@ Exalted Expat: Darkshore — Darnassus: 0 done, 55 left, 5 later
       needs: The Tower of Althalaxx (1143)
   [31] The Tower of Althalaxx (1143) +100 — Balthule Shadowstrike (55, 24.9)
       needs: The Tower of Althalaxx (1167)
-  Later: WANTED: Murkdeep! (15, +150); The Blackwood Corrupted (15, +150); The Sleeper Has Awakened (17, +100); Holy Diver (15, +100); Baron Marinous (17, +150)
+  Later: Fruit of the Sea (15, +25); WANTED: Murkdeep! (15, +150); The Blackwood Corrupted (15, +150); The Absent Minded Prospector (15, +18.75); The Absent Minded Prospector (15, +37.5); The Absent Minded Prospector (15, +18.75); The Absent Minded Prospector (15, +25); Gyromast's Revenge (14, +25); Gyromast's Retrieval (14, +25); The Sleeper Has Awakened (17, +100); Holy Diver (15, +100); Baron Marinous (17, +150); The Absent Minded Prospector (15, +37.5)
   3 hidden (race/class, blacklist, repeatable, skipped). /expat darkshore all to list.
 
 > /expat quest 953
 Exalted Expat: The Fall of Ameth'Aran (953): available
   level 12 (requires 9), Darkshore, from Sentinel Tysha Moonblade (40.3, 59.7)
-  rewards: Darnassus +100
+  rewards: Ironforge +25 (shared), Gnomeregan Exiles +25 (shared), Darnassus +100, Stormwind +25 (shared)
 
 > /expat coords
 Exalted Expat: hiding quest-giver coordinates.
@@ -163,7 +188,7 @@ Exalted Expat: hiding quest-giver coordinates.
 > /expat quest 953
 Exalted Expat: The Fall of Ameth'Aran (953): available
   level 12 (requires 9), Darkshore, from Sentinel Tysha Moonblade
-  rewards: Darnassus +100
+  rewards: Ironforge +25 (shared), Gnomeregan Exiles +25 (shared), Darnassus +100, Stormwind +25 (shared)
 
 > /expat coords bogus
 Exalted Expat: usage: /expat coords [on, off]
@@ -174,12 +199,12 @@ Exalted Expat: showing quest-giver coordinates.
 > /expat quest 6344
 Exalted Expat: Nessa Shadowsong (6344): ineligible — race
   level 10 (requires 10), Darnassus, from Mydrannul (70.7, 45.4)
-  rewards: Darnassus +25
+  rewards: Ironforge +6.25 (shared), Gnomeregan Exiles +6.25 (shared), Darnassus +25, Stormwind +6.25 (shared)
 
 > /expat quest 934
 Exalted Expat: Crown of the Earth (934): done
   level 11 (requires 1), Teldrassil, from unknown starter
-  rewards: Darnassus +75
+  rewards: Ironforge +18.75 (shared), Gnomeregan Exiles +18.75 (shared), Darnassus +75, Stormwind +18.75 (shared)
 
 > /expat skip 938
 Exalted Expat: skipping Mist (938).
@@ -189,9 +214,9 @@ Exalted Expat: skipped:
   Mist (938)
 
 > /expat darnassus
-Exalted Expat: Darnassus — Darnassus: 5 done, 1 left, 9 later
+Exalted Expat: Darnassus — Darnassus: 5 done, 1 left, 11 later
   [60] A Donation of Wool (7792) +150 — Raedon Duskstriker (64, 23)
-  Later: Assisting Arch Druid Staghelm (47, +10); Un'Goro Soil (47, +100); Morrowgrain Research (47, +10); Morrowgrain Research (47, +100); March of the Silithid (50, +10); The New Frontier (54, +10); A Donation of Silk (26, +150); A Donation of Mageweave (40, +150); A Donation of Runecloth (50, +150)
+  Later: Trouble In Darkshore? (14, +12.5); Assisting Arch Druid Staghelm (47, +10); Un'Goro Soil (47, +100); Morrowgrain Research (47, +10); Morrowgrain Research (47, +100); A Call to Arms: The Plaguelands! (50, +2.5); March of the Silithid (50, +10); The New Frontier (54, +10); A Donation of Silk (26, +150); A Donation of Mageweave (40, +150); A Donation of Runecloth (50, +150)
   7 hidden (race/class, blacklist, repeatable, skipped). /expat darnassus all to list.
 
 > /expat here
@@ -200,31 +225,34 @@ Exalted Expat: Teldrassil — Darnassus: 55 done, 0 left, 4 later
 
 > /expat next
 Exalted Expat: where to go next for Darnassus at level 13
-  1. Darkshore: +4,535 from 55 quests, levels 12-31; +400 more within 2 levels
-  2. Stormwind City: +175 from 1 quest, level 13
-  3. Darnassus: +150 from 1 quest, level 60
-  4. Loch Modan: +112.5 from 5 quests, levels 10-20; +25 more within 2 levels
-  5. Dun Morogh: +37 from 1 quest, level 6
-  4 more zones. /expat next 9 to see them.
-  Plus +400 from class, profession and other quests (/expat class).
+  1. Darkshore: +4,672.5 from 60 quests, levels 10-31; +612.5 more within 2 levels
+  2. Elwynn Forest: +885 from 50 quests, levels 2-12
+  3. Dun Morogh: +754.5 from 38 quests, levels 5-16
+  4. Loch Modan: +515 from 25 quests, levels 10-20; +62.5 more within 2 levels
+  5. Area 40: +436.25 from 25 quests, levels 9-18; +118.75 more within 2 levels
+  8 more zones. /expat next 13 to see them.
+  Plus +512.5 from class, profession and other quests (/expat class).
   /expat <zone> for the quests.
 
 > /expat next 3
 Exalted Expat: where to go next for Darnassus at level 22
-  1. Darkshore [you're here]: +5,185 from 60 quests, levels 12-31
-  2. Ashenvale: +2,725 from 29 quests, levels 18-30; +325 more within 2 levels
-  3. Blackfathom Deeps: +650 from 4 quests, levels 24-27
-  12 more zones. /expat next 15 to see them.
-  Plus +400 from class, profession and other quests (/expat class).
+  1. Darkshore [you're here]: +5,535 from 73 quests, levels 10-31
+  2. Ashenvale: +2,731.25 from 30 quests, levels 18-30; +325 more within 2 levels
+  3. Elwynn Forest: +885 from 50 quests, levels 2-12
+  17 more zones. /expat next 20 to see them.
+  Plus +512.5 from class, profession and other quests (/expat class).
   /expat <zone> for the quests.
 
 > /expat darkshore
-Exalted Expat: Darkshore — Darnassus: 0 done, 60 left, 0 later
+Exalted Expat: Darkshore — Darnassus: 0 done, 73 left, 0 later
+  [10] Buzzbox 827 (983) +25 — Wizbang Cranktoggle (37, 44.1)
   [12] The Fall of Ameth'Aran (953) +100 — Sentinel Tysha Moonblade (40.3, 59.7)
   [12] Bashal'Aran (954) +75 — Thundris Windweaver (37.4, 40.1)
   [12] Bashal'Aran (955) +100 — Asterion (44.2, 36.3)
       needs: Bashal'Aran (954)
   [12] Tools of the Highborne (958) +100 — Thundris Windweaver (37.4, 40.1)
+  [12] Buzzbox 411 (1001) +37.5 — Buzzbox 827 (object) (36.6, 46.3)
+      needs: Buzzbox 827 (983)
   [13] Bashal'Aran (956) +100 — Asterion (44.2, 36.3)
       needs: Bashal'Aran (955)
   [13] Bashal'Aran (957) +75 — Asterion (44.2, 36.3)
@@ -238,6 +266,9 @@ Exalted Expat: Darkshore — Darnassus: 0 done, 60 left, 0 later
   [14] How Big a Threat? (984) +75 — Terenthis (39.4, 43.5)
   [14] How Big a Threat? (985) +100 — Terenthis (39.4, 43.5)
       needs: How Big a Threat? (984)
+  [14] Buzzbox 323 (1002) +25 — Buzzbox 411 (object) (42, 28.6)
+      needs: Buzzbox 411 (1001)
+  [14] The Family and the Fishing Pole (1141) +25 — Gubber Blump (36.1, 44.9)
   [14] Plagued Lands (2118) +100 — Tharnariun Treetender (38.8, 43.4)
   [14] Washed Ashore (4681) +100 — Gwennyth Bly'Leggonde (36.6, 45.6)
       needs: Washed Ashore (3524)
@@ -258,6 +289,8 @@ Exalted Expat: Darkshore — Darnassus: 0 done, 60 left, 0 later
       needs: Thundris Windweaver (4761)
   [15] One Shot.  One Kill. (5713) +100 — Sentinel Aynasha (45.9, 90.3)
   [16] For Love Eternal (963) +75 — Cerellean Whiteclaw (35.7, 43.7)
+  [16] Buzzbox 525 (1003) +25 — Buzzbox 323 (object) (51.3, 24.6)
+      needs: Buzzbox 323 (1002)
   [16] Cleansing of the Infected (2138) +100 — Tharnariun Treetender (38.8, 43.4)
       needs: Plagued Lands (2118)
   [16] Beached Sea Creature (4730) +50 — Beached Sea Creature (object) (32.7, 80.8)
@@ -273,6 +306,7 @@ Exalted Expat: Darkshore — Darnassus: 0 done, 60 left, 0 later
       needs: The Twilight Camp (949)
   [17] Grove of the Ancients (952) +100 — Arch Druid Fandral Staghelm (Darnassus 34.8, 9.3)
   [17] Deep Ocean, Vast Sea (982) +100 — Gorbold Steelhand (38.1, 41.2)
+  [17] Fruit of the Sea (1138) +25 — Gubber Blump (36.1, 44.9)
   [17] It's All Fun and Games Until... (98042) +100 — Twilight Tome (object) (38.5, 86)
       needs: The Twilight Camp (949)
   [18] Therylune's Escape (945) +100 — Therylune (38.6, 87.3)
@@ -293,6 +327,13 @@ Exalted Expat: Darkshore — Darnassus: 0 done, 60 left, 0 later
       needs: Washed Ashore (4681)
   [19] Beached Sea Creature (4733) +50 — Beached Sea Creature (object) (31.3, 87.4)
       needs: Washed Ashore (4681)
+  [20] The Absent Minded Prospector (729) +18.75 — Archaeologist Hollee (37.4, 41.8)
+  [20] The Absent Minded Prospector (731) +37.5 — Prospector Remtravel (35.7, 83.7)
+      needs: The Absent Minded Prospector (729)
+  [20] The Absent Minded Prospector (741) +18.75 — Archaeologist Hollee (37.4, 41.8)
+      needs: The Absent Minded Prospector (731)
+  [20] The Absent Minded Prospector (942) +25 — Chief Archaeologist Greywhisker (Darnassus 31.2, 84.5)
+      needs: The Absent Minded Prospector (741)
   [20] Mathystra Relics (951) +150 — Onu (43.5, 76.3)
       needs: Return to Onu (950)
   [20] A Lost Master (986) +100 — Terenthis (39.4, 43.5)
@@ -301,6 +342,9 @@ Exalted Expat: Darkshore — Darnassus: 0 done, 60 left, 0 later
       needs: A Lost Master (986)
   [20] Escape Through Stealth (995) +50 — Volcor (45, 85.3)
       needs: A Lost Master (993)
+  [20] Gyromast's Revenge (2078) +25 — Gelkak Gyromast (56.7, 13.5)
+      needs: Gyromast's Retrieval (2098)
+  [20] Gyromast's Retrieval (2098) +25 — Gelkak Gyromast (56.7, 13.5)
   [20] The Sleeper Has Awakened (5321) +100 — Kerlonian Evershade (44.4, 76.4)
   [20] Holy Diver (87760) +100 — Gwennyth Bly'Leggonde (36.6, 45.6)
       needs: Beached Sea Turtle (4722), Beached Sea Creature (4723), Beached Sea Turtle (4725), Beached Sea Turtle (4727), Beached Sea Creature (4728), Beached Sea Creature (4730), Beached Sea Turtle (4731), Beached Sea Turtle (4732), Beached Sea Creature (4733)
@@ -311,6 +355,8 @@ Exalted Expat: Darkshore — Darnassus: 0 done, 60 left, 0 later
   [21] Baron Marinous (98028) +150 — Clouded Water Globe (item drop)
   [22] Escape Through Force (994) +100 — Volcor (45, 85.3)
       needs: A Lost Master (993)
+  [24] The Absent Minded Prospector (943) +37.5 — Archaeologist Flagongut (Wetlands 10.8, 60.4)
+      needs: The Absent Minded Prospector (942)
   [24] The Tower of Althalaxx (973) +100 — Delgren the Purifier (Ashenvale 26.2, 38.7)
       needs: The Tower of Althalaxx (970)
   [28] The Tower of Althalaxx (1140) +100 — Delgren the Purifier (Ashenvale 26.2, 38.7)
@@ -331,91 +377,125 @@ Exalted Expat: no Darnassus quests found in a zone matching "expiring".
 
 > /expat 
 Exalted Expat: Darnassus — Friendly, 12,000 to Exalted
-  Class, profession and other: 4 left (+400)
-  Darnassus: 1 left (+150), 9 at higher level (+690)
-  Elwynn Forest: 1 left (+12.5)
+  Class, profession and other: 9 left (+512.5)
+  Darnassus: 1 left (+150), 11 at higher level (+705)
+  Dun Morogh: 38 left (+754.5), 11 at higher level (+242.5)
+  Elwynn Forest: 50 left (+885)
+  Stormwind City: 7 left (+312.5), 45 at higher level (+1,417.5)
   Teldrassil: 4 at higher level (+260)
-  Dun Morogh: 1 left (+37)
-  Darkshore: 55 left (+4,535), 5 at higher level (+650)
-  Stormwind City: 1 left (+175), 9 at higher level (+637.5)
-  Loch Modan: 5 left (+112.5), 1 at higher level (+25)
-  Redridge Mountains: 1 left (+25), 3 at higher level (+87.5)
-  Ashenvale: 43 at higher level (+3,800)
+  Darkshore: 60 left (+4,672.5), 13 at higher level (+862.5)
+  Loch Modan: 25 left (+515), 13 at higher level (+306.25)
+  Area 40: 25 left (+436.25), 6 at higher level (+118.75)
+  Area 1581: 1 left (+25), 5 at higher level (+150)
+  Area 16919: 2 left (+50)
+  Redridge Mountains: 6 left (+112.5), 30 at higher level (+712.5)
+  Ironforge: 3 left (+81.25), 32 at higher level (+693.5)
+  Ashenvale: 46 at higher level (+3,843.75)
   The Barrens: 3 at higher level (+287.5)
-  Stonetalon Mountains: 6 at higher level (+475)
-  Blackfathom Deeps: 4 at higher level (+650)
-  Wetlands: 11 at higher level (+283.75)
+  Area 717: 6 at higher level (+187.5)
+  Area 10: 52 at higher level (+831.25)
+  Stonetalon Mountains: 16 at higher level (+700)
+  Blackfathom Deeps: 6 at higher level (+712.5)
+  Wetlands: 43 at higher level (+940)
   Unsorted: 1 at higher level (+100)
   Area 16732: 1 at higher level (+12.5)
-  Ironforge: 4 at higher level (+46)
-  Thousand Needles: 2 at higher level (+50)
-  Alterac Mountains: 1 at higher level (+18.75)
+  Thousand Needles: 3 at higher level (+75)
+  Area 267: 8 at higher level (+181.25)
+  Alterac Mountains: 13 at higher level (+243.75)
+  Area 796: 2 at higher level (+87.5)
   Area 16550: 3 at higher level (+87.5)
-  Desolace: 5 at higher level (+500)
-  Stranglethorn Vale: 2 at higher level (+50)
-  Area 722: 1 at higher level (+37.5)
+  Area 3: 25 at higher level (+656.25)
+  Area 45: 10 at higher level (+293.75)
+  Area 8: 4 at higher level (+93.75)
+  Desolace: 15 at higher level (+731.25)
+  Dustwallow Marsh: 10 at higher level (+187.5)
+  Stranglethorn Vale: 17 at higher level (+375)
+  Area 722: 2 at higher level (+75)
   Area 16591: 3 at higher level (+81.25)
-  Dustwallow Marsh: 4 at higher level (+75)
-  Tanaris: 4 at higher level (+243.75)
+  Tanaris: 5 at higher level (+281.25)
   Feralas: 30 at higher level (+2,250)
-  Searing Gorge: 1 at higher level (+150)
+  Area 47: 3 at higher level (+37.5)
+  Area 2100: 1 at higher level (+37.5)
+  Area 721: 1 at higher level (+50)
+  Searing Gorge: 6 at higher level (+312.5)
+  Area 1417: 1 at higher level (+50)
   Area 16554: 2 at higher level (+300)
   Azshara: 11 at higher level (+710)
   Area 16620: 4 at higher level (+143.75)
-  Area 1584: 1 at higher level (+150)
-  Burning Steppes: 2 at higher level (+175)
+  Area 1584: 10 at higher level (+400)
+  Area 25: 1 at higher level (+25)
+  Burning Steppes: 8 at higher level (+318.75)
   Felwood: 2 at higher level (+160)
-  Western Plaguelands: 1 at higher level (+100)
-  Winterspring: 1 at higher level (+75)
+  Western Plaguelands: 14 at higher level (+365)
+  Area 2597: 16 at higher level (+442.5)
+  Winterspring: 3 at higher level (+102.5)
   Area 616: 2 at higher level (+31.25)
-  Area 1583: 1 at higher level (+100)
-  Area 16667: 1 at higher level (+50)
-  Now: 69 quests, +5,447. Later: 188, +13,543.5. Listed total 18,990.5 of 12,000 needed.
-  On track: Exalted around level 26 if you do each quest as it unlocks.
+  Area 1583: 7 at higher level (+221.25)
+  Area 16667: 3 at higher level (+106)
+  Area 139: 1 at higher level (+50)
+  Now: 227 quests, +8,507. Later: 590, +22,647. Listed total 31,154 of 12,000 needed.
+  On track: Exalted around level 18 if you do each quest as it unlocks.
   /expat next ranks zones, /expat <zone> for details.
 
 > /expat 
 Exalted Expat: Darnassus — Friendly (done!)
-  Class, profession and other: 4 left (+400)
-  Darnassus: 1 left (+150), 9 at higher level (+690)
-  Elwynn Forest: 1 left (+12.5)
+  Class, profession and other: 9 left (+512.5)
+  Darnassus: 1 left (+150), 11 at higher level (+705)
+  Dun Morogh: 38 left (+754.5), 11 at higher level (+242.5)
+  Elwynn Forest: 50 left (+885)
+  Stormwind City: 7 left (+312.5), 45 at higher level (+1,417.5)
   Teldrassil: 4 at higher level (+260)
-  Dun Morogh: 1 left (+37)
-  Darkshore: 55 left (+4,535), 5 at higher level (+650)
-  Stormwind City: 1 left (+175), 9 at higher level (+637.5)
-  Loch Modan: 5 left (+112.5), 1 at higher level (+25)
-  Redridge Mountains: 1 left (+25), 3 at higher level (+87.5)
-  Ashenvale: 43 at higher level (+3,800)
+  Darkshore: 60 left (+4,672.5), 13 at higher level (+862.5)
+  Loch Modan: 25 left (+515), 13 at higher level (+306.25)
+  Area 40: 25 left (+436.25), 6 at higher level (+118.75)
+  Area 1581: 1 left (+25), 5 at higher level (+150)
+  Area 16919: 2 left (+50)
+  Redridge Mountains: 6 left (+112.5), 30 at higher level (+712.5)
+  Ironforge: 3 left (+81.25), 32 at higher level (+693.5)
+  Ashenvale: 46 at higher level (+3,843.75)
   The Barrens: 3 at higher level (+287.5)
-  Stonetalon Mountains: 6 at higher level (+475)
-  Blackfathom Deeps: 4 at higher level (+650)
-  Wetlands: 11 at higher level (+283.75)
+  Area 717: 6 at higher level (+187.5)
+  Area 10: 52 at higher level (+831.25)
+  Stonetalon Mountains: 16 at higher level (+700)
+  Blackfathom Deeps: 6 at higher level (+712.5)
+  Wetlands: 43 at higher level (+940)
   Unsorted: 1 at higher level (+100)
   Area 16732: 1 at higher level (+12.5)
-  Ironforge: 4 at higher level (+46)
-  Thousand Needles: 2 at higher level (+50)
-  Alterac Mountains: 1 at higher level (+18.75)
+  Thousand Needles: 3 at higher level (+75)
+  Area 267: 8 at higher level (+181.25)
+  Alterac Mountains: 13 at higher level (+243.75)
+  Area 796: 2 at higher level (+87.5)
   Area 16550: 3 at higher level (+87.5)
-  Desolace: 5 at higher level (+500)
-  Stranglethorn Vale: 2 at higher level (+50)
-  Area 722: 1 at higher level (+37.5)
+  Area 3: 25 at higher level (+656.25)
+  Area 45: 10 at higher level (+293.75)
+  Area 8: 4 at higher level (+93.75)
+  Desolace: 15 at higher level (+731.25)
+  Dustwallow Marsh: 10 at higher level (+187.5)
+  Stranglethorn Vale: 17 at higher level (+375)
+  Area 722: 2 at higher level (+75)
   Area 16591: 3 at higher level (+81.25)
-  Dustwallow Marsh: 4 at higher level (+75)
-  Tanaris: 4 at higher level (+243.75)
+  Tanaris: 5 at higher level (+281.25)
   Feralas: 30 at higher level (+2,250)
-  Searing Gorge: 1 at higher level (+150)
+  Area 47: 3 at higher level (+37.5)
+  Area 2100: 1 at higher level (+37.5)
+  Area 721: 1 at higher level (+50)
+  Searing Gorge: 6 at higher level (+312.5)
+  Area 1417: 1 at higher level (+50)
   Area 16554: 2 at higher level (+300)
   Azshara: 11 at higher level (+710)
   Area 16620: 4 at higher level (+143.75)
-  Area 1584: 1 at higher level (+150)
-  Burning Steppes: 2 at higher level (+175)
+  Area 1584: 10 at higher level (+400)
+  Area 25: 1 at higher level (+25)
+  Burning Steppes: 8 at higher level (+318.75)
   Felwood: 2 at higher level (+160)
-  Western Plaguelands: 1 at higher level (+100)
-  Winterspring: 1 at higher level (+75)
+  Western Plaguelands: 14 at higher level (+365)
+  Area 2597: 16 at higher level (+442.5)
+  Winterspring: 3 at higher level (+102.5)
   Area 616: 2 at higher level (+31.25)
-  Area 1583: 1 at higher level (+100)
-  Area 16667: 1 at higher level (+50)
-  Now: 69 quests, +5,447. Later: 188, +13,543.5.
+  Area 1583: 7 at higher level (+221.25)
+  Area 16667: 3 at higher level (+106)
+  Area 139: 1 at higher level (+50)
+  Now: 227 quests, +8,507. Later: 590, +22,647.
   Exalted.
   /expat next ranks zones, /expat <zone> for details.
 
@@ -425,17 +505,57 @@ Exalted Expat: now tracking Stormwind.
 > /expat faction
 Exalted Expat: tracking Stormwind.
 
+> /expat faction darn
+Exalted Expat: now tracking Darnassus.
+
+> /expat redridge
+Exalted Expat: Redridge Mountains — Darnassus: 0 done, 6 left, 30 later
+  [15] Dry Times (116) +25 — Barkeep Daniels (21.4, 44)
+  [15] Hilary's Necklace (3741) +25 — Shawn (24.2, 53.6)
+  [16] Encroaching Gnolls (244) +6.25 — Guard Parker (10.4, 71.3)
+  [17] Assessing the Threat (246) +18.75 — Deputy Feldon (25.6, 60)
+      needs: Encroaching Gnolls (244)
+  [17] Show of Force (98407) +25 — Deputy Feldon (25.6, 60)
+      needs: Encroaching Gnolls (244)
+  [18] Return to Verner (119) +12.5 — Smith Argus (Elwynn Forest 41.7, 65.5)
+      needs: The Price of Shoes (118)
+  Later: Messenger to Stormwind (14, +12.5); Messenger to Stormwind (14, +6.25); Messenger to Westfall (14, +12.5); Messenger to Westfall (14, +6.25); The Lost Tools (15, +18.75); Redridge Goulash (15, +25); The Price of Shoes (14, +6.25); Underbelly Scales (14, +37.5); Messenger to Darkshire (18, +18.75); Messenger to Darkshire (18, +6.25); The Everstill Bridge (15, +25); A Baying of Gnolls (15, +18.75); Murloc Poachers (20, +25); Blackrock Menace (18, +25); Selling Fish (16, +18.75); Alther's Mill (15, +25); Blackrock Blockade (18, +25); Looking Further (20, +18.75); Solomon's Law (17, +25); Shadow Magic (18, +37.5); Theocritus' Retrieval (15, +18.75); An Unwelcome Guest (18, +25); Tharil'zun (18, +37.5); Howling in the Hills (15, +25); Blackrock Bounty (20, +25); Missing In Action (19, +37.5); WANTED: Incinerator Gar'im (16, +37.5); WANTED: Gath'Ilzogg (15, +37.5); WANTED: Lieutenant Fangore (15, +37.5); Morganth (20, +37.5)
+
+> /expat quest 125
+Exalted Expat: The Lost Tools (125): later — level 15
+  level 16 (requires 15), Redridge Mountains, from Foreman Oslow (27.1, 48.6)
+  rewards: Ironforge +18.75 (shared), Gnomeregan Exiles +18.75 (shared), Darnassus +18.75 (shared), Stormwind +75
+
+> /expat northshire
+Exalted Expat: no Darnassus quests found in a zone matching "northshire".
+
+> /expat faction storm
+Exalted Expat: now tracking Stormwind.
+
+> /expat redridge
+Exalted Expat: Redridge Mountains — Stormwind: 0 done, 6 left, 30 later
+  [15] Dry Times (116) +100 — Barkeep Daniels (21.4, 44)
+  [15] Hilary's Necklace (3741) +100 — Shawn (24.2, 53.6)
+  [16] Encroaching Gnolls (244) +25 — Guard Parker (10.4, 71.3)
+  [17] Assessing the Threat (246) +75 — Deputy Feldon (25.6, 60)
+      needs: Encroaching Gnolls (244)
+  [17] Show of Force (98407) +100 — Deputy Feldon (25.6, 60)
+      needs: Encroaching Gnolls (244)
+  [18] Return to Verner (119) +50 — Smith Argus (Elwynn Forest 41.7, 65.5)
+      needs: The Price of Shoes (118)
+  Later: Messenger to Stormwind (14, +50); Messenger to Stormwind (14, +25); Messenger to Westfall (14, +50); Messenger to Westfall (14, +25); The Lost Tools (15, +75); Redridge Goulash (15, +100); The Price of Shoes (14, +25); Underbelly Scales (14, +150); Messenger to Darkshire (18, +75); Messenger to Darkshire (18, +25); The Everstill Bridge (15, +100); A Baying of Gnolls (15, +75); Murloc Poachers (20, +100); Blackrock Menace (18, +100); Selling Fish (16, +75); Alther's Mill (15, +100); Blackrock Blockade (18, +100); Looking Further (20, +75); Solomon's Law (17, +100); Shadow Magic (18, +150); Theocritus' Retrieval (15, +75); An Unwelcome Guest (18, +100); Tharil'zun (18, +150); Howling in the Hills (15, +100); Blackrock Bounty (20, +100); Missing In Action (19, +150); WANTED: Incinerator Gar'im (16, +150); WANTED: Gath'Ilzogg (15, +150); WANTED: Lieutenant Fangore (15, +150); Morganth (20, +150)
+
 > /expat ui
 
 > ui: Current tab in Durotar, a zone with no Stormwind quests
   header: Stormwind / Friendly, 36,740 to Exalted
-  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37760.25, of 42000
+  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 42000, of 42000
   caption: Durotar
   [note]  |  | No Stormwind quests in Durotar.
 
 > ui: Current tab after entering Elwynn Forest
   header: Stormwind / Friendly, 36,740 to Exalted
-  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37760.25, of 42000
+  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 42000, of 42000
   caption: Elwynn Forest
   [header] 0 done, 62 left, 0 later | +4,425 | 
   [quest] [1] A Threat Within | +50 | Deputy Willem  48.2, 42.9
@@ -449,21 +569,21 @@ Exalted Expat: tracking Stormwind.
 
 > ui: Next tab
   header: Stormwind / Friendly, 36,740 to Exalted
-  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37760.25, of 42000
+  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 42000, of 42000
   caption: |cff888888Zones ranked by the rep you can collect there now|r
-  [note]  |  | Shortfall: every quest left adds +32,500.25, 4,239.75 short of Exalted. That's about 85 Additional Runecloth turn-ins (1,700 Runecloth) from level 50.
+  [note]  |  | On track: Exalted around level 50 if you do each quest as it unlocks.
   [header] Where to go next at level 13 | rep available now | 
   [zone] 1. Elwynn Forest  you're here | +4,425 | 62 quests, levels 1-12
-  [zone] 2. Area 40 | +1,595 | 22 quests, levels 9-18  ·  +475 within 2 levels
-  [zone] 3. Stormwind City | +625 | 6 quests, levels 2-60
-  [zone] 4. Redridge Mountains | +400 | 5 quests, levels 15-17  ·  +1,300 within 2 levels
-  [zone] 5. Loch Modan | +112.5 | 5 quests, levels 10-20  ·  +25 within 2 levels
-  [zone] 6. Area 1581 | +100 | 1 quest, level 18  ·  +400 within 2 levels
-  ... 4 more rows
+  [zone] 2. Area 40 | +1,632.5 | 25 quests, levels 9-18  ·  +475 within 2 levels
+  [zone] 3. Darkshore | +1,271.25 | 60 quests, levels 10-31  ·  +312.5 within 2 levels
+  [zone] 4. Dun Morogh | +754.5 | 38 quests, levels 5-16
+  [zone] 5. Stormwind City | +650 | 7 quests, levels 2-60
+  [zone] 6. Loch Modan | +515 | 25 quests, levels 10-20  ·  +62.5 within 2 levels
+  ... 8 more rows
 
 > ui: By Zone tab (current zone)
   header: Stormwind / Friendly, 36,740 to Exalted
-  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37760.25, of 42000
+  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 42000, of 42000
   caption: Elwynn Forest
   [header] 0 done, 62 left, 0 later | +4,425 | 
   [quest] [1] A Threat Within | +50 | Deputy Willem  48.2, 42.9
@@ -488,7 +608,7 @@ Exalted Expat: tracking Stormwind.
 
 > ui: after clicking zone row 1 (Elwynn Forest)
   header: Stormwind / Friendly, 36,740 to Exalted
-  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37760.25, of 42000
+  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 42000, of 42000
   caption: Elwynn Forest
   [header] 0 done, 62 left, 0 later | +4,425 | 
   [quest] [1] A Threat Within | +50 | Deputy Willem  48.2, 42.9
@@ -505,7 +625,7 @@ Exalted Expat: skipping A Threat Within (783).
 
 > ui: Zone tab after skipping that quest
   header: Stormwind / Friendly, 36,740 to Exalted
-  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37710.25, of 42000
+  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 42000, of 42000
   caption: Elwynn Forest
   [header] 0 done, 61 left, 0 later | +4,375 | 
   [quest] [2] Kobold Camp Cleanup | +100 | Needs A Threat Within
@@ -525,7 +645,7 @@ Exalted Expat: hiding quest-giver coordinates.
 
 > ui: Zone tab with coords off
   header: Stormwind / Friendly, 36,740 to Exalted
-  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 37760.25, of 42000
+  ranks: Neutral now 3000, projected 3000, of 3000 | Friendly now 5260, projected 9000, of 9000 | Honored now 9000, projected 21000, of 21000 | Revered now 21000, projected 42000, of 42000
   caption: Elwynn Forest
   [header] 0 done, 62 left, 0 later | +4,425 | 
   [quest] [1] A Threat Within | +50 | Deputy Willem
@@ -547,7 +667,7 @@ Exalted Expat: showing quest-giver coordinates.
   tip: Exalted Expat
   tip: Stormwind Friendly, 36,740 to Exalted
   tip: Next: Elwynn Forest, +4,425
-  tip: |cffffaa33Shortfall:|r every quest left adds +32,500.25, 4,239.75 short of Exalted. That's about 85 Additional Runecloth turn-ins (1,700 Runecloth) from level 50.
+  tip: |cff55dd55On track:|r Exalted around level 50 if you do each quest as it unlocks.
   tip: Click to open or close the window. Right-click for settings.
 > ui: window shown after compartment click: true
 > ui: settings registered: Tracked faction; Show quest-giver coordinates; Show minimap button

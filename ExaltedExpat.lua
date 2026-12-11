@@ -214,19 +214,56 @@ function E.setCoords(on)
   E.changed "coords"
 end
 
+local ALLIANCE_CAPITAL_KEYS = { "stormwind", "ironforge", "gnomereganexiles", "darnassus" }
+local STARTER_ZONE_IDS = { [9] = true, [132] = true, [188] = true }
+local SHARED_REP_FRACTION = 0.25
+
+local function allianceCapitalIds()
+  local ids = {}
+  for _, key in ipairs(ALLIANCE_CAPITAL_KEYS) do
+    local id = factionIdByEnumKey[key]
+    if id then
+      ids[id] = true
+    end
+  end
+  return ids
+end
+
+local function listedRep(rewards, factionId)
+  for _, pair in ipairs(rewards) do
+    if pair[1] == factionId and pair[2] > 0 then
+      return pair[2]
+    end
+  end
+end
+
+local function sharedRep(id, rewards, capitals)
+  if STARTER_ZONE_IDS[quests.zoneOrSort(id)] then
+    return nil
+  end
+  local largest
+  for _, pair in ipairs(rewards) do
+    if capitals[pair[1]] and pair[2] > 0 and (not largest or pair[2] > largest) then
+      largest = pair[2]
+    end
+  end
+  return largest and largest * SHARED_REP_FRACTION
+end
+
 local function factionIndex(factionId)
   if questsByFaction[factionId] then
     return questsByFaction[factionId]
   end
+  local capitals = allianceCapitalIds()
+  local shares = capitals[factionId]
   local list = {}
   for _, id in ipairs(quests.GetAllIds()) do
     local rewards = quests.reputationReward(id)
     if rewards then
-      for _, pair in ipairs(rewards) do
-        if pair[1] == factionId and pair[2] > 0 then
-          list[#list + 1] = { id = id, rep = pair[2] }
-          break
-        end
+      local rep = listedRep(rewards, factionId)
+      local shared = shares and not rep and sharedRep(id, rewards, capitals)
+      if rep or shared then
+        list[#list + 1] = { id = id, rep = rep or shared }
       end
     end
   end
@@ -632,8 +669,21 @@ function E.questInfo(id)
   end
   local status, detail = classify(id)
   local reps = {}
-  for _, pair in ipairs(quests.reputationReward(id) or {}) do
+  local rewards = quests.reputationReward(id) or {}
+  for _, pair in ipairs(rewards) do
     reps[#reps + 1] = { faction = pair[1], amount = pair[2] }
+  end
+  local capitals = allianceCapitalIds()
+  local shared = sharedRep(id, rewards, capitals)
+  if shared then
+    for capital in pairs(capitals) do
+      if not listedRep(rewards, capital) then
+        reps[#reps + 1] = { faction = capital, amount = shared, shared = true }
+      end
+    end
+    table.sort(reps, function(a, b)
+      return a.faction < b.faction
+    end)
   end
   local zone = rollUp(quests.zoneOrSort(id))
   return {
