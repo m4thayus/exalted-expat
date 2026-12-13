@@ -121,8 +121,12 @@ comments, issue replies) before it's posted.
   - LibDataBroker-1.1: `github.com/tekkub/libdatabroker-1-1`.
   - LibDBIcon-1.0: the latest tag in `repos.curseforge.com/wow/libdbicon-1-0`.
   Update a library by copying a newer release, never by editing it.
-- Saved variables: `ExaltedExpatCharDB` (per character: tracked faction, skip list) and
-  `ExaltedExpatDB` (account: display preferences like `coords`, `minimap` and `window`).
+- `STARTING_REP_BY_RACE` in `ExaltedExpat.lua` holds starting rep for the four Alliance
+  capitals, from Wowcalc's Forever reputation pages. The owner's Skyborne started Darnassus
+  at Neutral, which matches Wowcalc's 500.
+- Saved variables: `ExaltedExpatCharDB` (per character: tracked faction, skip list, starting
+  rep overrides in `startRep`, turn-in check log in `repChecks`) and `ExaltedExpatDB`
+  (account: display preferences like `coords`, `minimap`, `window` and `repCheck`).
   A setting that's the same for every character belongs in the account table.
 
 ## Scope decisions
@@ -136,7 +140,11 @@ comments, issue replies) before it's posted.
   Darnassus 0. `STARTER_ZONE_IDS` in `ExaltedExpat.lua` holds Northshire Valley, Coldridge
   Valley and Shadowglen.
 - Horde factions get no inferred share. No in-game test covers them.
-- Rep figures are a planning aid, not an exact count.
+- Rep figures are a planning aid, not an exact count. The audit and the turn-in check round
+  each quest's rep to a whole number, half up: in game, 6.25 paid 6, 12.5 paid 13 and 18.75
+  paid 19. The lists keep the unrounded figures.
+- The turn-in check doesn't apply racial rep bonuses. Classic gave Humans 10% more rep, and no
+  in-game test covers Forever. A Human whose checks all come out 10% high is the test.
 - Forever gives full rep for out-leveled quests. The owner turned in A Threat Within (level 1,
   +50 Stormwind) at level 25 and got the full 50, where Classic's rule would pay 5. So the
   addon has no out-level rule, and every figure is the listed rep.

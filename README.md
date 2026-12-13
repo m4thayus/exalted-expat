@@ -38,7 +38,7 @@ with the other minimap buttons. Drag it around the minimap's edge to move it.
 ## Settings
 
 Options → AddOns → Exalted Expat (or `/expat options`) has the tracked faction, quest-giver
-coordinates and the minimap button. The faction is per character. The rest apply to the whole
+coordinates, the turn-in rep check and the minimap button. The faction is per character. The rest apply to the whole
 account.
 
 ## Install
@@ -80,6 +80,9 @@ To check QuestieDB loaded: `/run print(QuestDB and QuestDB.name(938))` should pr
 | `/expat faction <name>` | Track a faction. Prefix match, shortest name wins (`storm` → Stormwind) |
 | `/expat quest <id>` | Why one quest is or isn't listed |
 | `/expat skip <id>` / `unskip <id>` / `skips` | Your own skip list, for anything the data gets wrong |
+| `/expat audit` | Compare your standing with your starting rep plus every completed quest (also the window's Audit rep button) |
+| `/expat audit start <n>` / `start reset` | Set your starting rep for the tracked faction, or go back to the race default |
+| `/expat check [on, off]` | Check the rep from each turn-in against the addon's numbers (on by default; no arg toggles) |
 
 ## What counts
 
@@ -107,6 +110,38 @@ the addon uses that number.
 Quests that start in Northshire Valley, Coldridge Valley or Shadowglen pay no share, so the
 addon adds none there. In game, Redridge quests paying Stormwind 25, 50, 75 and 100 paid
 Darnassus 6, 13, 19 and 25. Horde cities get no inferred share.
+
+## Checking the numbers
+
+Two tools test the addon's rep numbers against the game.
+
+**Audit** (`/expat audit` or the window's Audit rep button) adds up:
+
+1. your starting rep for the tracked faction,
+2. the rep of every completed quest the addon lists for it, each rounded to a whole number,
+
+and compares the sum with your standing. More rep than expected usually means sources the
+addon can't see, such as repeatable turn-ins and mob kills. Less rep than expected means the
+addon counts quests too high. The audit also shows rep by zone and the logged turn-in checks.
+
+Starting rep comes from Wowcalc's race tables for the four Alliance capitals:
+
+| Race | Stormwind | Ironforge | Gnomeregan Exiles | Darnassus |
+| --- | --- | --- | --- | --- |
+| Human | 4,000 | 3,100 | 3,100 | 3,100 |
+| Dwarf | 3,100 | 4,000 | 3,100 | 3,100 |
+| Gnome | 3,100 | 3,100 | 4,000 | 3,100 |
+| Night Elf | 3,100 | 3,100 | 3,100 | 4,000 |
+| High Order Skyborne | 3,100 | 2,000 | 2,000 | 500 |
+
+Values count from the start of Neutral, so 3,100 is Friendly 100. For other races and
+factions the audit shows the implied starting rep: your standing minus the completed quests.
+`/expat audit start <n>` sets a known value.
+
+**Turn-in check** (`/expat check`, on by default) records your standing with each Alliance
+capital and the tracked faction when the quest reward window opens. One second after the
+turn-in it prints what each faction gained next to what the addon expected, and logs any
+mismatch for the audit. A quest turned in without the reward window gets no check.
 
 ## Out-leveled quests
 
