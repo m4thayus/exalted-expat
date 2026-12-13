@@ -141,9 +141,10 @@ comments, issue replies) before it's posted.
   Darnassus 0. `STARTER_ZONE_IDS` in `ExaltedExpat.lua` holds Northshire Valley, Coldridge
   Valley and Shadowglen.
 - Horde factions get no inferred share. No in-game test covers them.
-- Rep figures are a planning aid, not an exact count. The audit and the turn-in check round
-  each quest's rep to a whole number, half up: in game, 6.25 paid 6, 12.5 paid 13 and 18.75
-  paid 19. The lists keep the unrounded figures.
+- Rep figures are a planning aid, not an exact count.
+- The game keeps fractional rep and shows the change in whole points. In game, a 12.5 share
+  showed as 13 on Messenger to Westfall and as 12 on Dusky Crab Cakes. So the audit adds exact
+  amounts, and the turn-in check accepts the whole number below or above a fractional share.
 - No race gets a rep bonus. Forever removed the Human Diplomacy bonus (10% more rep in
   Classic) in its racial overhaul, so the audit and the turn-in check apply none.
 - Forever gives full rep for out-leveled quests. The owner turned in A Threat Within (level 1,

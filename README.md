@@ -119,15 +119,19 @@ Two tools test the addon's rep numbers against the game.
 **Audit** (`/expat audit` or the window's Audit button) adds up:
 
 1. your starting rep for the tracked faction,
-2. the rep of every completed quest the addon lists for it, each rounded to a whole number,
+2. the rep of every completed quest the addon lists for it,
 
 and compares the sum with your standing. More rep than expected usually means sources the
 addon can't see, such as repeatable turn-ins and mob kills. Less rep than expected means the
 addon counts quests too high. The audit also shows rep by zone and the logged turn-in checks.
 
-The full audit lists every counted quest with its ID, level, zone, name and rep. Rep shows
-the rounded amount, plus the unrounded figure when QuestieDB lists a fraction or the rep is an
-inferred share. Two places hold it:
+The game keeps fractional rep, so the audit adds exact amounts such as 12.5. Your standing
+shows only whole points, and the chat line for a gain shows the change in whole points. A
+12.5 share therefore shows as 12 or 13, depending on the fraction left over from earlier gains.
+The turn-in check accepts either.
+
+The full audit lists every counted quest with its ID, level, zone, name and rep, and marks
+inferred shares. Two places hold it:
 
 - **Report window** (`/expat report`, or the Audit button): select all, then Ctrl+C.
 - **Saved variables**: each audit stores the report in `ExaltedExpatCharDB.auditReport`. WoW
