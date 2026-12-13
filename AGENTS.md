@@ -143,8 +143,8 @@ comments, issue replies) before it's posted.
 - Rep figures are a planning aid, not an exact count. The audit and the turn-in check round
   each quest's rep to a whole number, half up: in game, 6.25 paid 6, 12.5 paid 13 and 18.75
   paid 19. The lists keep the unrounded figures.
-- The turn-in check doesn't apply racial rep bonuses. Classic gave Humans 10% more rep, and no
-  in-game test covers Forever. A Human whose checks all come out 10% high is the test.
+- No race gets a rep bonus. Forever removed the Human Diplomacy bonus (10% more rep in
+  Classic) in its racial overhaul, so the audit and the turn-in check apply none.
 - Forever gives full rep for out-leveled quests. The owner turned in A Threat Within (level 1,
   +50 Stormwind) at level 25 and got the full 50, where Classic's rule would pay 5. So the
   addon has no out-level rule, and every figure is the listed rep.

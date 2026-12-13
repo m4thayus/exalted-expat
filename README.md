@@ -80,7 +80,7 @@ To check QuestieDB loaded: `/run print(QuestDB and QuestDB.name(938))` should pr
 | `/expat faction <name>` | Track a faction. Prefix match, shortest name wins (`storm` → Stormwind) |
 | `/expat quest <id>` | Why one quest is or isn't listed |
 | `/expat skip <id>` / `unskip <id>` / `skips` | Your own skip list, for anything the data gets wrong |
-| `/expat audit` | Compare your standing with your starting rep plus every completed quest (also the window's Audit rep button) |
+| `/expat audit` | Compare your standing with your starting rep plus every completed quest (also the window's Audit button) |
 | `/expat audit start <n>` / `start reset` | Set your starting rep for the tracked faction, or go back to the race default |
 | `/expat check [on, off]` | Check the rep from each turn-in against the addon's numbers (on by default; no arg toggles) |
 
@@ -115,7 +115,7 @@ Darnassus 6, 13, 19 and 25. Horde cities get no inferred share.
 
 Two tools test the addon's rep numbers against the game.
 
-**Audit** (`/expat audit` or the window's Audit rep button) adds up:
+**Audit** (`/expat audit` or the window's Audit button) adds up:
 
 1. your starting rep for the tracked faction,
 2. the rep of every completed quest the addon lists for it, each rounded to a whole number,
@@ -137,6 +137,11 @@ Starting rep comes from Wowcalc's race tables for the four Alliance capitals:
 Values count from the start of Neutral, so 3,100 is Friendly 100. For other races and
 factions the audit shows the implied starting rep: your standing minus the completed quests.
 `/expat audit start <n>` sets a known value.
+
+Every race earns rep at the same rate, so the audit and the turn-in check apply no racial
+bonus. WoW Forever humans do not get a reputation gain bonus: the racial Diplomacy bonus was
+removed in the racial overhaul, so humans earn faction reputation at the same base rate as
+other races.
 
 **Turn-in check** (`/expat check`, on by default) records your standing with each Alliance
 capital and the tracked faction when the quest reward window opens. One second after the
