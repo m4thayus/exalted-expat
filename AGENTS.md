@@ -103,7 +103,8 @@ comments, issue replies) before it's posted.
 - `ExaltedExpat.lua` is the core (`ns.E`): state, QuestieDB access, classification and model
   functions that return plain tables. It never formats output.
 - `Chat.lua` turns model results into chat lines and owns the slash commands.
-- `UI.lua` is the window, `Minimap.lua` the minimap button, and `Options.lua` the settings page
+- `UI.lua` is the window, `Report.lua` the copyable audit report, `Minimap.lua` the minimap
+  button, and `Options.lua` the settings page
   (Blizzard's Settings API, with proxy settings that call the core's setters).
 - New views (the window) read the same model functions. Don't duplicate quest logic in them.
 - Call `E.changed(reason)` after changing saved state so open views refresh.
@@ -125,7 +126,7 @@ comments, issue replies) before it's posted.
   capitals, from Wowcalc's Forever reputation pages. The owner's Skyborne started Darnassus
   at Neutral, which matches Wowcalc's 500.
 - Saved variables: `ExaltedExpatCharDB` (per character: tracked faction, skip list, starting
-  rep overrides in `startRep`, turn-in check log in `repChecks`) and `ExaltedExpatDB`
+  rep overrides in `startRep`, turn-in check log in `repChecks`, last audit in `auditReport`) and `ExaltedExpatDB`
   (account: display preferences like `coords`, `minimap`, `window` and `repCheck`).
   A setting that's the same for every character belongs in the account table.
 

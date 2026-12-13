@@ -81,6 +81,7 @@ To check QuestieDB loaded: `/run print(QuestDB and QuestDB.name(938))` should pr
 | `/expat quest <id>` | Why one quest is or isn't listed |
 | `/expat skip <id>` / `unskip <id>` / `skips` | Your own skip list, for anything the data gets wrong |
 | `/expat audit` | Compare your standing with your starting rep plus every completed quest (also the window's Audit button) |
+| `/expat report` | The full audit, quest by quest, in a window you can copy from |
 | `/expat audit start <n>` / `start reset` | Set your starting rep for the tracked faction, or go back to the race default |
 | `/expat check [on, off]` | Check the rep from each turn-in against the addon's numbers (on by default; no arg toggles) |
 
@@ -124,6 +125,15 @@ and compares the sum with your standing. More rep than expected usually means so
 addon can't see, such as repeatable turn-ins and mob kills. Less rep than expected means the
 addon counts quests too high. The audit also shows rep by zone and the logged turn-in checks.
 
+The full audit lists every counted quest with its ID, level, zone, name and rep. Rep shows
+the rounded amount, plus the unrounded figure when QuestieDB lists a fraction or the rep is an
+inferred share. Two places hold it:
+
+- **Report window** (`/expat report`, or the Audit button): select all, then Ctrl+C.
+- **Saved variables**: each audit stores the report in `ExaltedExpatCharDB.auditReport`. WoW
+  writes it to `WTF\Account\<account>\<realm>\<character>\SavedVariables\ExaltedExpat.lua`
+  on `/reload` or logout, ready to compare with Wowhead, Wowcalc or other quest databases.
+
 Starting rep comes from Wowcalc's race tables for the four Alliance capitals:
 
 | Race | Stormwind | Ironforge | Gnomeregan Exiles | Darnassus |
@@ -162,6 +172,7 @@ quest's listed value, whatever your level.
 | `ExaltedExpat.lua` | Core: saved variables, QuestieDB access, quest classification and the model functions (`ns.E`) that return plain tables |
 | `Chat.lua` | Slash commands and chat output, built on the core |
 | `UI.lua` | The window and the addon-menu entry, built on the core |
+| `Report.lua` | The audit report window, with text you can select and copy |
 | `Minimap.lua` | The minimap button, registered with LibDBIcon |
 | `libs/` | Bundled copies of LibStub, CallbackHandler-1.0, LibDataBroker-1.1 and LibDBIcon-1.0, under their own licenses |
 | `Options.lua` | The settings page under Options → AddOns |
