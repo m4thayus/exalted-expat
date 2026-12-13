@@ -674,11 +674,6 @@ local STARTING_REP_BY_RACE = {
   gnomereganexiles = { [RACE.HUMAN] = 3100, [RACE.DWARF] = 3100, [RACE.NIGHT_ELF] = 3100, [RACE.GNOME] = 4000, [RACE.SKYBORNE] = 2000 },
 }
 
-local function roundRep(rep)
-  return math.floor(rep + 0.5)
-end
-E.roundRep = roundRep
-
 local function enumKeyOf(factionId)
   for key, id in pairs(factionIdByEnumKey) do
     if id == factionId then
@@ -730,7 +725,7 @@ local function auditRow(id, factionId, rep)
     zone = zoneName(rollUp(quests.zoneOrSort(id))),
     listed = listed,
     shared = not listed and rep or nil,
-    counted = roundRep(rep),
+    counted = rep,
   }
 end
 
@@ -800,7 +795,7 @@ end
 local function expectedGains(questId)
   local gains = {}
   for _, rep in ipairs(E.questInfo(questId).reps) do
-    gains[rep.faction] = roundRep(rep.amount)
+    gains[rep.faction] = rep.amount
   end
   return gains
 end
@@ -860,7 +855,7 @@ local function compareStandings(pending)
     local expected = pending.gains[factionId] or 0
     local got = standing and (standing.current - before)
     if got and before < EXALTED_STANDING and (got ~= 0 or expected ~= 0) then
-      local ok = got == expected
+      local ok = got == math.floor(expected) or got == math.ceil(expected)
       matched = matched and ok
       lines[#lines + 1] = { faction = factionId, name = E.factionDisplayName(factionId), got = got, expected = expected, ok = ok }
     end

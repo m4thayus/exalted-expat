@@ -298,7 +298,7 @@ local function printAudit(factionId)
   if a.start then
     out("  Starting rep: " .. startText(a))
   end
-  out(string.format("  Completed quests: %d, %s after rounding", a.quests, signed(a.earned)))
+  out(string.format("  Completed quests: %d, %s", a.quests, signed(a.earned)))
   if not a.actual then
     out(C.dim .. "  The client didn't return your standing, so there's nothing to compare." .. C.r)
   elseif a.expected then

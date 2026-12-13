@@ -13,7 +13,8 @@ Needs a full client restart: the TOC loads a new file, `Report.lua`.
   can copy from. Each audit also stores the report in the saved variables file.
 - After each turn-in, the addon prints the rep each Alliance capital and your tracked faction
   gained next to what it expected. Mismatches are logged and shown in the audit. Turn it off
-  with `/expat check off` or in the settings.
+  with `/expat check off` or in the settings. A fractional share such as 12.5 passes as 12 or
+  13, because the game keeps the fraction and shows whole points.
 
 ## 0.5.0
 

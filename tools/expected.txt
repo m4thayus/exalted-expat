@@ -551,7 +551,7 @@ Exalted Expat: now tracking Darnassus.
 > /expat audit
 Exalted Expat: Darnassus audit
   Starting rep: 500 (Skyborne, from Wowcalc)
-  Completed quests: 60, +5,420 after rounding
+  Completed quests: 60, +5,420
   Expected standing: 5,920
   Actual standing: 5,260, 660 less than expected
   The addon counts more than you got. Turn-in checks show which quests pay less.
@@ -565,7 +565,7 @@ Exalted Expat: starting rep for Darnassus set to 1,000.
 > /expat audit
 Exalted Expat: Darnassus audit
   Starting rep: 1,000 (set with /expat audit start)
-  Completed quests: 60, +5,420 after rounding
+  Completed quests: 60, +5,420
   Expected standing: 6,420
   Actual standing: 5,260, 1,160 less than expected
   The addon counts more than you got. Turn-in checks show which quests pay less.
@@ -584,8 +584,11 @@ Exalted Expat: usage: /expat audit, /expat audit start <n>, /expat audit start r
 > turn in 121: every city paid what the addon expects
 Exalted Expat: rep check, Messenger to Stormwind (121): Darnassus +6 ok · Gnomeregan Exiles +6 ok · Ironforge +6 ok · Stormwind +25 ok
 
+> turn in 93: a 12.5 share shows as 12 or 13
+Exalted Expat: rep check, Dusky Crab Cakes (93): Darnassus +12 ok · Gnomeregan Exiles +12 ok · Ironforge +13 ok · Stormwind +50 ok
+
 > turn in 244: only Stormwind paid
-Exalted Expat: rep check, Encroaching Gnolls (244): Darnassus +0, expected +6 · Gnomeregan Exiles +0, expected +6 · Ironforge +0, expected +6 · Stormwind +25 ok
+Exalted Expat: rep check, Encroaching Gnolls (244): Darnassus +0, expected +6.25 · Gnomeregan Exiles +0, expected +6.25 · Ironforge +0, expected +6.25 · Stormwind +25 ok
 
 > turn in 244: no reward window before the turn-in
 Exalted Expat: rep check, Encroaching Gnolls (244): no reward window seen, so nothing to compare.
@@ -604,25 +607,25 @@ Exalted Expat: checking rep after each turn-in.
 > /expat audit
 Exalted Expat: Darnassus audit
   Starting rep: 500 (Skyborne, from Wowcalc)
-  Completed quests: 60, +5,420 after rounding
+  Completed quests: 60, +5,420
   Expected standing: 5,920
   Actual standing: 5,260, 660 less than expected
   The addon counts more than you got. Turn-in checks show which quests pay less.
   By zone: Teldrassil 55, +5,075; Darnassus 5, +345
-  Turn-in checks: 2 matched, 1 off.
-    Encroaching Gnolls (244): Darnassus +0, expected +6 · Gnomeregan Exiles +0, expected +6 · Ironforge +0, expected +6
+  Turn-in checks: 3 matched, 1 off.
+    Encroaching Gnolls (244): Darnassus +0, expected +6.25 · Gnomeregan Exiles +0, expected +6.25 · Ironforge +0, expected +6.25
   Full report: /expat report. It reaches the saved variables file on /reload or logout.
 
 > /expat audit
 Exalted Expat: Darnassus audit
   Starting rep: 500 (Skyborne, from Wowcalc)
-  Completed quests: 60, +5,420 after rounding
+  Completed quests: 60, +5,420
   Expected standing: 5,920
   Actual standing: 3,000, 2,920 less than expected
   The addon counts more than you got. Turn-in checks show which quests pay less.
   By zone: Teldrassil 55, +5,075; Darnassus 5, +345
-  Turn-in checks: 2 matched, 1 off.
-    Encroaching Gnolls (244): Darnassus +0, expected +6 · Gnomeregan Exiles +0, expected +6 · Ironforge +0, expected +6
+  Turn-in checks: 3 matched, 1 off.
+    Encroaching Gnolls (244): Darnassus +0, expected +6.25 · Gnomeregan Exiles +0, expected +6.25 · Ironforge +0, expected +6.25
   Full report: /expat report. It reaches the saved variables file on /reload or logout.
 
 > /expat faction storm
@@ -760,20 +763,20 @@ Exalted Expat: now tracking Darnassus.
 > ui: audit button clicked
 Exalted Expat: Darnassus audit
   Starting rep: 500 (Skyborne, from Wowcalc)
-  Completed quests: 60, +5,420 after rounding
+  Completed quests: 60, +5,420
   Expected standing: 5,920
   Actual standing: 5,260, 660 less than expected
   The addon counts more than you got. Turn-in checks show which quests pay less.
   By zone: Teldrassil 55, +5,075; Darnassus 5, +345
-  Turn-in checks: 2 matched, 1 off.
-    Encroaching Gnolls (244): Darnassus +0, expected +6 · Gnomeregan Exiles +0, expected +6 · Ironforge +0, expected +6
+  Turn-in checks: 3 matched, 1 off.
+    Encroaching Gnolls (244): Darnassus +0, expected +6.25 · Gnomeregan Exiles +0, expected +6.25 · Ironforge +0, expected +6.25
   Full report: /expat report. It reaches the saved variables file on /reload or logout.
 
 > ui: report window shown: true, 72 lines
   Exalted Expat audit: Darnassus
   Character: Skyborne, level 13
   Starting rep: 500 (Skyborne, from Wowcalc)
-  Completed quests: 60, +5,420 after rounding
+  Completed quests: 60, +5,420
   Expected standing: 5,920
   Actual standing: 5,260
   Difference: -660
@@ -788,8 +791,8 @@ Exalted Expat: Darnassus audit
   941 · level 12 · Teldrassil · Planting the Heart · +100
   98403 · level 12 · Teldrassil · Twisted Hatred · +150
   
-  Turn-in checks: 2 matched, 1 off
-  244 · Encroaching Gnolls · Darnassus +0, expected +6, Gnomeregan Exiles +0, expected +6, Ironforge +0, expected +6
+  Turn-in checks: 3 matched, 1 off
+  244 · Encroaching Gnolls · Darnassus +0, expected +6.25, Gnomeregan Exiles +0, expected +6.25, Ironforge +0, expected +6.25
 
 > /expat faction storm
 Exalted Expat: now tracking Stormwind.

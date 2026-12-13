@@ -19,13 +19,7 @@ local function signed(n)
 end
 
 local function repText(row)
-  local counted = signed(row.counted)
-  if row.shared then
-    return string.format("%s (shared, %s)", counted, fmtRep(row.shared))
-  elseif row.listed ~= row.counted then
-    return string.format("%s (listed %s)", counted, fmtRep(row.listed))
-  end
-  return counted
+  return signed(row.counted) .. (row.shared and " (shared)" or "")
 end
 
 local function startText(r)
@@ -44,7 +38,7 @@ local function summaryLines(r)
     lines[#lines + 1] = "Saved: " .. r.savedAt
   end
   lines[#lines + 1] = "Starting rep: " .. startText(r)
-  lines[#lines + 1] = string.format("Completed quests: %d, %s after rounding", r.quests, signed(r.earned))
+  lines[#lines + 1] = string.format("Completed quests: %d, %s", r.quests, signed(r.earned))
   if r.expected then
     lines[#lines + 1] = "Expected standing: " .. fmtRep(r.expected)
   end

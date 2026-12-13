@@ -217,6 +217,7 @@ print(
 print()
 run "audit start lots"
 turnIn(121, { [69] = 6, [72] = 25, [47] = 6, [54] = 6 }, "every city paid what the addon expects")
+turnIn(93, { [72] = 50, [69] = 12, [47] = 13, [54] = 12 }, "a 12.5 share shows as 12 or 13")
 turnIn(244, { [72] = 25 }, "only Stormwind paid")
 turnIn(244, { [72] = 25 }, "no reward window before the turn-in", false)
 turnIn(7, { [72] = 100 }, "starter valley quest, no shares expected")
