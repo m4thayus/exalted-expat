@@ -4,7 +4,7 @@ Each `## X.Y.Z` section becomes the notes of the GitHub release tagged `vX.Y.Z`.
 
 ## 0.6.0
 
-- `/expat audit` and the window's Audit rep button compare your standing with your starting
+- `/expat audit` and the window's Audit button compare your standing with your starting
   rep plus every completed quest. Starting rep for the four Alliance capitals comes from
   Wowcalc's race tables. `/expat audit start <n>` sets your own value.
 - After each turn-in, the addon prints the rep each Alliance capital and your tracked faction

@@ -747,7 +747,7 @@ Exalted Expat: showing quest-giver coordinates.
   tip: |cff55dd55On track:|r Exalted around level 50 if you do each quest as it unlocks.
   tip: Click to open or close the window. Right-click for settings.
 > ui: window shown after compartment click: true
-> ui: audit button: Audit rep
+> ui: audit button: Audit
 > /expat faction darn
 Exalted Expat: now tracking Darnassus.
 

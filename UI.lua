@@ -640,9 +640,9 @@ end
 
 local function buildAuditButton()
   local button = CreateFrame("Button", nil, window, "UIPanelButtonTemplate")
-  button:SetSize(110, 22)
+  button:SetSize(80, 22)
   button:SetPoint("BOTTOMRIGHT", window, "BOTTOMRIGHT", -8, 3)
-  button:SetText "Audit rep"
+  button:SetText "Audit"
   button:SetScript("OnClick", UI.Audit)
   window.AuditButton = button
 end
