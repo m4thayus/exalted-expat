@@ -557,6 +557,7 @@ Exalted Expat: Darnassus audit
   The addon counts more than you got. Turn-in checks show which quests pay less.
   By zone: Teldrassil 55, +5,075; Darnassus 5, +345
   Turn-in checks: none yet. They run after each turn-in while /expat check is on.
+  Full report: /expat report. It reaches the saved variables file on /reload or logout.
 
 > /expat audit start 1000
 Exalted Expat: starting rep for Darnassus set to 1,000.
@@ -570,9 +571,12 @@ Exalted Expat: Darnassus audit
   The addon counts more than you got. Turn-in checks show which quests pay less.
   By zone: Teldrassil 55, +5,075; Darnassus 5, +345
   Turn-in checks: none yet. They run after each turn-in while /expat check is on.
+  Full report: /expat report. It reaches the saved variables file on /reload or logout.
 
 > /expat audit start reset
 Exalted Expat: starting rep for Darnassus follows your race again.
+
+> saved report: Darnassus, 60 quests, first 2519 The Temple of the Moon (Darnassus, counted 10)
 
 > /expat audit start lots
 Exalted Expat: usage: /expat audit, /expat audit start <n>, /expat audit start reset
@@ -607,6 +611,7 @@ Exalted Expat: Darnassus audit
   By zone: Teldrassil 55, +5,075; Darnassus 5, +345
   Turn-in checks: 2 matched, 1 off.
     Encroaching Gnolls (244): Darnassus +0, expected +6 · Gnomeregan Exiles +0, expected +6 · Ironforge +0, expected +6
+  Full report: /expat report. It reaches the saved variables file on /reload or logout.
 
 > /expat audit
 Exalted Expat: Darnassus audit
@@ -618,6 +623,7 @@ Exalted Expat: Darnassus audit
   By zone: Teldrassil 55, +5,075; Darnassus 5, +345
   Turn-in checks: 2 matched, 1 off.
     Encroaching Gnolls (244): Darnassus +0, expected +6 · Gnomeregan Exiles +0, expected +6 · Ironforge +0, expected +6
+  Full report: /expat report. It reaches the saved variables file on /reload or logout.
 
 > /expat faction storm
 Exalted Expat: now tracking Stormwind.
@@ -761,6 +767,29 @@ Exalted Expat: Darnassus audit
   By zone: Teldrassil 55, +5,075; Darnassus 5, +345
   Turn-in checks: 2 matched, 1 off.
     Encroaching Gnolls (244): Darnassus +0, expected +6 · Gnomeregan Exiles +0, expected +6 · Ironforge +0, expected +6
+  Full report: /expat report. It reaches the saved variables file on /reload or logout.
+
+> ui: report window shown: true, 72 lines
+  Exalted Expat audit: Darnassus
+  Character: Skyborne, level 13
+  Starting rep: 500 (Skyborne, from Wowcalc)
+  Completed quests: 60, +5,420 after rounding
+  Expected standing: 5,920
+  Actual standing: 5,260
+  Difference: -660
+  
+  Quests (ID, level, zone, name, rep counted)
+  2519 · level 10 · Darnassus · The Temple of the Moon · +10
+  98391 · level 10 · Darnassus · The Sisterhood of Elune · +10
+  98067 · level 11 · Darnassus · Eyes of the Sentinels · +75
+  2518 · level 12 · Darnassus · Tears of the Moon · +150
+  2520 · level 12 · Darnassus · Sathrah's Sacrifice · +100
+  ...
+  941 · level 12 · Teldrassil · Planting the Heart · +100
+  98403 · level 12 · Teldrassil · Twisted Hatred · +150
+  
+  Turn-in checks: 2 matched, 1 off
+  244 · Encroaching Gnolls · Darnassus +0, expected +6, Gnomeregan Exiles +0, expected +6, Ironforge +0, expected +6
 
 > /expat faction storm
 Exalted Expat: now tracking Stormwind.

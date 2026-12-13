@@ -711,36 +711,63 @@ local function byRepDescending(a, b)
   return a.name < b.name
 end
 
+local function byZoneLevelId(a, b)
+  if a.zone ~= b.zone then
+    return a.zone < b.zone
+  end
+  if a.level ~= b.level then
+    return a.level < b.level
+  end
+  return a.id < b.id
+end
+
+local function auditRow(id, factionId, rep)
+  local listed = listedRep(quests.reputationReward(id), factionId)
+  return {
+    id = id,
+    name = questName(id),
+    level = quests.questLevel(id),
+    zone = zoneName(rollUp(quests.zoneOrSort(id))),
+    listed = listed,
+    shared = not listed and rep or nil,
+    counted = roundRep(rep),
+  }
+end
+
 function E.audit(factionId)
-  local byZone, zones = {}, {}
-  local counted, earned = 0, 0
+  local byZone, zones, rows = {}, {}, {}
+  local earned = 0
   for _, entry in ipairs(factionIndex(factionId)) do
     if isDone(entry.id) then
-      local gain = roundRep(entry.rep)
-      local zoneId = rollUp(quests.zoneOrSort(entry.id))
-      local z = byZone[zoneId]
+      local row = auditRow(entry.id, factionId, entry.rep)
+      local z = byZone[row.zone]
       if not z then
-        z = { id = zoneId, name = zoneName(zoneId), quests = 0, rep = 0 }
-        byZone[zoneId] = z
+        z = { name = row.zone, quests = 0, rep = 0 }
+        byZone[row.zone] = z
         zones[#zones + 1] = z
       end
       z.quests = z.quests + 1
-      z.rep = z.rep + gain
-      counted = counted + 1
-      earned = earned + gain
+      z.rep = z.rep + row.counted
+      rows[#rows + 1] = row
+      earned = earned + row.counted
     end
   end
   table.sort(zones, byRepDescending)
+  table.sort(rows, byZoneLevelId)
   local standing = E.standing(factionId)
   local start, startSource = E.startingRep(factionId)
   local actual = standing and standing.current
   local result = {
-    quests = counted,
+    faction = factionId,
+    factionName = E.factionDisplayName(factionId),
+    quests = #rows,
+    rows = rows,
     earned = earned,
     zones = zones,
     start = start,
     startSource = startSource,
     raceName = player.raceName,
+    level = player.level,
     actual = actual,
     checks = charDB.repChecks,
   }
@@ -752,6 +779,22 @@ function E.audit(factionId)
     end
   end
   return result
+end
+
+function E.saveAuditReport(audit)
+  local report = {}
+  for key, value in pairs(audit) do
+    if key ~= "zones" and key ~= "checks" then
+      report[key] = value
+    end
+  end
+  report.savedAt = date and date "%Y-%m-%d %H:%M"
+  charDB.auditReport = report
+  return report
+end
+
+function E.auditReport()
+  return charDB.auditReport
 end
 
 local function expectedGains(questId)

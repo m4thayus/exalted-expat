@@ -332,6 +332,20 @@ return function(ns, run, enterZone)
   UI.Audit()
   DEFAULT_CHAT_FRAME.AddMessage = chat
   print()
+  local report = _G.ExaltedExpatReportFrame
+  local reportLines = {}
+  for line in (report.Text.__text .. "\n"):gmatch "(.-)\n" do
+    reportLines[#reportLines + 1] = line
+  end
+  print("> ui: report window shown: " .. tostring(report:IsShown()) .. ", " .. #reportLines .. " lines")
+  for i = 1, 14 do
+    print("  " .. reportLines[i])
+  end
+  print "  ..."
+  for i = #reportLines - 4, #reportLines do
+    print("  " .. reportLines[i])
+  end
+  print()
   run "faction storm"
   ns.E.changed "login"
   print("> ui: settings registered: " .. table.concat(settingNames, "; "))

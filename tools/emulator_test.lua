@@ -202,6 +202,19 @@ run "audit"
 run "audit start 1000"
 run "audit"
 run "audit start reset"
+local saved = ExaltedExpatCharDB.auditReport
+print(
+  string.format(
+    "> saved report: %s, %d quests, first %d %s (%s, counted %d)",
+    saved.factionName,
+    #saved.rows,
+    saved.rows[1].id,
+    saved.rows[1].name,
+    saved.rows[1].zone,
+    saved.rows[1].counted
+  )
+)
+print()
 run "audit start lots"
 turnIn(121, { [69] = 6, [72] = 25, [47] = 6, [54] = 6 }, "every city paid what the addon expects")
 turnIn(244, { [72] = 25 }, "only Stormwind paid")

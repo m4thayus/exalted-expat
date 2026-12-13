@@ -293,6 +293,7 @@ end
 
 local function printAudit(factionId)
   local a = E.audit(factionId)
+  E.saveAuditReport(a)
   say(factionDisplayName(factionId) .. " audit")
   if a.start then
     out("  Starting rep: " .. startText(a))
@@ -324,6 +325,16 @@ local function printAudit(factionId)
     out(C.dim .. "  By zone: " .. table.concat(parts, "; ") .. C.r)
   end
   printChecks(a.checks)
+  out(C.dim .. "  Full report: /expat report. It reaches the saved variables file on /reload or logout." .. C.r)
+end
+
+local function showReport(factionId)
+  local report = E.saveAuditReport(E.audit(factionId))
+  if ns.Report then
+    ns.Report.Show(report)
+  else
+    say "the report window isn't available."
+  end
 end
 
 local function repCheckText(line)
@@ -346,7 +357,7 @@ E.onRepCheck(function(result)
   say(head .. table.concat(parts, " · "))
 end)
 
-function Chat.PrintAudit()
+function Chat.Audit()
   if not E.ready() then
     say "QuestieDB isn't available, so there's nothing to check."
     return
@@ -354,6 +365,7 @@ function Chat.PrintAudit()
   local factionId = E.charDB().faction
   if factionId then
     printAudit(factionId)
+    showReport(factionId)
   else
     say "no faction set. Use /expat faction <name>, e.g. /expat faction darnassus"
   end
@@ -373,6 +385,7 @@ local function help()
   out "  /expat skip <id> | unskip <id> | skips — your manual skip list"
   out "  /expat audit — compare completed quests and starting rep with your standing"
   out "  /expat audit start <n>, reset — set or clear your starting rep for the tracked faction"
+  out "  /expat report — the full audit in a window you can copy from"
   out "  /expat check [on, off] — check the rep from each turn-in (on by default)"
 end
 
@@ -455,6 +468,11 @@ local function handle(msg)
       say(string.format("starting rep for %s set to %s.", factionDisplayName(factionId), fmtRep(tonumber(value))))
     else
       say "usage: /expat audit, /expat audit start <n>, /expat audit start reset"
+    end
+  elseif cmd == "report" then
+    local factionId = needFaction()
+    if factionId then
+      showReport(factionId)
     end
   elseif cmd == "check" then
     local arg = rest:lower()

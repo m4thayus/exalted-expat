@@ -648,8 +648,8 @@ local function buildAuditButton()
 end
 
 function UI.Audit()
-  if ns.Chat and ns.Chat.PrintAudit then
-    ns.Chat.PrintAudit()
+  if ns.Chat and ns.Chat.Audit then
+    ns.Chat.Audit()
   end
 end
 
