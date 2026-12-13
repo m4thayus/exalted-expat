@@ -2,6 +2,14 @@
 
 Each `## X.Y.Z` section becomes the notes of the GitHub release tagged `vX.Y.Z`.
 
+## 0.5.0
+
+- Shared city rep: when QuestieDB lists no rep for your Alliance faction on a quest that
+  pays another Alliance capital, the addon counts 25% of the largest capital amount. In game,
+  Redridge quests paying Stormwind 25, 50, 75 and 100 paid Darnassus 6, 13, 19 and 25.
+- Quests that start in Northshire Valley, Coldridge Valley or Shadowglen get no inferred share.
+- Rep totals and the outlook line rise for every Alliance faction. Horde factions don't change.
+
 ## 0.4.0
 
 - New window: `/expat ui`, the minimap button, or Exalted Expat in the minimap's addon menu.

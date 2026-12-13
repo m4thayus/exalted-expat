@@ -127,11 +127,15 @@ comments, issue replies) before it's posted.
 
 ## Scope decisions
 
-- The addon counts the rep QuestieDB lists for each quest, nothing more. Some of Forever's
-  new quests share their rep with the other cities on your side, and QuestieDB lists those
-  shares. In game, Nibbled-On Book paid Stormwind 50 and the other cities 12 or 13, matching
-  QuestieDB's 12.5. Classic quests share nothing: Kobold Camp Cleanup paid Stormwind 100 and
-  Darnassus 0. So don't estimate extra shared rep on top of QuestieDB's data.
+- The addon counts the rep QuestieDB lists for each quest. For Alliance factions it adds one
+  inferred amount: 25% of the largest Alliance capital rep a quest lists, when QuestieDB lists
+  no rep for the tracked faction. QuestieDB records only some of Forever's city shares. In game,
+  Redridge quests paying Stormwind 25, 50, 75 and 100 paid Darnassus 6, 13, 19 and 25, and
+  Nibbled-On Book paid Stormwind 50 and the other cities 12 or 13, matching QuestieDB's 12.5.
+- Quests in the starter valleys pay no share. Kobold Camp Cleanup paid Stormwind 100 and
+  Darnassus 0. `STARTER_ZONE_IDS` in `ExaltedExpat.lua` holds Northshire Valley, Coldridge
+  Valley and Shadowglen.
+- Horde factions get no inferred share. No in-game test covers them.
 - Rep figures are a planning aid, not an exact count.
 - Forever gives full rep for out-leveled quests. The owner turned in A Threat Within (level 1,
   +50 Stormwind) at level 25 and got the full 50, where Classic's rule would pay 5. So the

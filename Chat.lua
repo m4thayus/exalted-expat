@@ -233,7 +233,8 @@ local function printQuest(id)
   end
   local reps = {}
   for _, r in ipairs(info.reps) do
-    reps[#reps + 1] = factionDisplayName(r.faction) .. " " .. (r.amount > 0 and "+" or "") .. fmtRep(r.amount)
+    local text = factionDisplayName(r.faction) .. " " .. (r.amount > 0 and "+" or "") .. fmtRep(r.amount)
+    reps[#reps + 1] = r.shared and (text .. " (shared)") or text
   end
   say(string.format("%s (%d): %s%s", info.name, id, info.status, detail and (" — " .. detail) or ""))
   out(string.format("  level %d (requires %d), %s, from %s", info.level, info.req, info.zoneName, starterText(id, info.zone)))
