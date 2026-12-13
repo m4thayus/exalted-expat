@@ -545,6 +545,83 @@ Exalted Expat: Redridge Mountains — Stormwind: 0 done, 6 left, 30 later
       needs: The Price of Shoes (118)
   Later: Messenger to Stormwind (14, +50); Messenger to Stormwind (14, +25); Messenger to Westfall (14, +50); Messenger to Westfall (14, +25); The Lost Tools (15, +75); Redridge Goulash (15, +100); The Price of Shoes (14, +25); Underbelly Scales (14, +150); Messenger to Darkshire (18, +75); Messenger to Darkshire (18, +25); The Everstill Bridge (15, +100); A Baying of Gnolls (15, +75); Murloc Poachers (20, +100); Blackrock Menace (18, +100); Selling Fish (16, +75); Alther's Mill (15, +100); Blackrock Blockade (18, +100); Looking Further (20, +75); Solomon's Law (17, +100); Shadow Magic (18, +150); Theocritus' Retrieval (15, +75); An Unwelcome Guest (18, +100); Tharil'zun (18, +150); Howling in the Hills (15, +100); Blackrock Bounty (20, +100); Missing In Action (19, +150); WANTED: Incinerator Gar'im (16, +150); WANTED: Gath'Ilzogg (15, +150); WANTED: Lieutenant Fangore (15, +150); Morganth (20, +150)
 
+> /expat faction darn
+Exalted Expat: now tracking Darnassus.
+
+> /expat audit
+Exalted Expat: Darnassus audit
+  Starting rep: 500 (Skyborne, from Wowcalc)
+  Completed quests: 60, +5,420 after rounding
+  Expected standing: 5,920
+  Actual standing: 5,260, 660 less than expected
+  The addon counts more than you got. Turn-in checks show which quests pay less.
+  By zone: Teldrassil 55, +5,075; Darnassus 5, +345
+  Turn-in checks: none yet. They run after each turn-in while /expat check is on.
+
+> /expat audit start 1000
+Exalted Expat: starting rep for Darnassus set to 1,000.
+
+> /expat audit
+Exalted Expat: Darnassus audit
+  Starting rep: 1,000 (set with /expat audit start)
+  Completed quests: 60, +5,420 after rounding
+  Expected standing: 6,420
+  Actual standing: 5,260, 1,160 less than expected
+  The addon counts more than you got. Turn-in checks show which quests pay less.
+  By zone: Teldrassil 55, +5,075; Darnassus 5, +345
+  Turn-in checks: none yet. They run after each turn-in while /expat check is on.
+
+> /expat audit start reset
+Exalted Expat: starting rep for Darnassus follows your race again.
+
+> /expat audit start lots
+Exalted Expat: usage: /expat audit, /expat audit start <n>, /expat audit start reset
+
+> turn in 121: every city paid what the addon expects
+Exalted Expat: rep check, Messenger to Stormwind (121): Darnassus +6 ok · Gnomeregan Exiles +6 ok · Ironforge +6 ok · Stormwind +25 ok
+
+> turn in 244: only Stormwind paid
+Exalted Expat: rep check, Encroaching Gnolls (244): Darnassus +0, expected +6 · Gnomeregan Exiles +0, expected +6 · Ironforge +0, expected +6 · Stormwind +25 ok
+
+> turn in 244: no reward window before the turn-in
+Exalted Expat: rep check, Encroaching Gnolls (244): no reward window seen, so nothing to compare.
+
+> turn in 7: starter valley quest, no shares expected
+Exalted Expat: rep check, Kobold Camp Cleanup (7): Stormwind +100 ok
+
+> /expat check off
+Exalted Expat: not checking rep after turn-ins.
+
+> turn in 244: checks off
+
+> /expat check
+Exalted Expat: checking rep after each turn-in.
+
+> /expat audit
+Exalted Expat: Darnassus audit
+  Starting rep: 500 (Skyborne, from Wowcalc)
+  Completed quests: 60, +5,420 after rounding
+  Expected standing: 5,920
+  Actual standing: 5,260, 660 less than expected
+  The addon counts more than you got. Turn-in checks show which quests pay less.
+  By zone: Teldrassil 55, +5,075; Darnassus 5, +345
+  Turn-in checks: 2 matched, 1 off.
+    Encroaching Gnolls (244): Darnassus +0, expected +6 · Gnomeregan Exiles +0, expected +6 · Ironforge +0, expected +6
+
+> /expat audit
+Exalted Expat: Darnassus audit
+  Starting rep: 500 (Skyborne, from Wowcalc)
+  Completed quests: 60, +5,420 after rounding
+  Expected standing: 5,920
+  Actual standing: 3,000, 2,920 less than expected
+  The addon counts more than you got. Turn-in checks show which quests pay less.
+  By zone: Teldrassil 55, +5,075; Darnassus 5, +345
+  Turn-in checks: 2 matched, 1 off.
+    Encroaching Gnolls (244): Darnassus +0, expected +6 · Gnomeregan Exiles +0, expected +6 · Ironforge +0, expected +6
+
+> /expat faction storm
+Exalted Expat: now tracking Stormwind.
+
 > /expat ui
 
 > ui: Current tab in Durotar, a zone with no Stormwind quests
@@ -670,7 +747,25 @@ Exalted Expat: showing quest-giver coordinates.
   tip: |cff55dd55On track:|r Exalted around level 50 if you do each quest as it unlocks.
   tip: Click to open or close the window. Right-click for settings.
 > ui: window shown after compartment click: true
-> ui: settings registered: Tracked faction; Show quest-giver coordinates; Show minimap button
+> ui: audit button: Audit rep
+> /expat faction darn
+Exalted Expat: now tracking Darnassus.
+
+> ui: audit button clicked
+Exalted Expat: Darnassus audit
+  Starting rep: 500 (Skyborne, from Wowcalc)
+  Completed quests: 60, +5,420 after rounding
+  Expected standing: 5,920
+  Actual standing: 5,260, 660 less than expected
+  The addon counts more than you got. Turn-in checks show which quests pay less.
+  By zone: Teldrassil 55, +5,075; Darnassus 5, +345
+  Turn-in checks: 2 matched, 1 off.
+    Encroaching Gnolls (244): Darnassus +0, expected +6 · Gnomeregan Exiles +0, expected +6 · Ironforge +0, expected +6
+
+> /expat faction storm
+Exalted Expat: now tracking Stormwind.
+
+> ui: settings registered: Tracked faction; Show quest-giver coordinates; Check rep after each turn-in; Show minimap button
 > ui: settings opened at Exalted Expat
 > /expat options
 

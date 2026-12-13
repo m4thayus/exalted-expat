@@ -322,6 +322,17 @@ return function(ns, run, enterZone)
   ExaltedExpat_OnAddonCompartmentClick()
   print("> ui: window shown after compartment click: " .. tostring(_G.ExaltedExpatFrame:IsShown()))
 
+  print("> ui: audit button: " .. tostring(_G.ExaltedExpatFrame.AuditButton.__text))
+  run "faction darn"
+  print "> ui: audit button clicked"
+  local chat = DEFAULT_CHAT_FRAME.AddMessage
+  DEFAULT_CHAT_FRAME.AddMessage = function(_, message)
+    print(strip(message))
+  end
+  UI.Audit()
+  DEFAULT_CHAT_FRAME.AddMessage = chat
+  print()
+  run "faction storm"
   ns.E.changed "login"
   print("> ui: settings registered: " .. table.concat(settingNames, "; "))
   run "options"

@@ -10,6 +10,8 @@ local OTHER_ZONE = -1
 local UNSORTED_ZONE = 0
 local MAX_ZONE_NESTING = 5
 local QUEST_FLAG_DELAY_SECONDS = 0.5
+local REP_SETTLE_SECONDS = 1
+local MAX_LOGGED_MISMATCHES = 20
 E.SOON_WITHIN_LEVELS = 2
 
 function E.fmtRep(n)
@@ -153,12 +155,13 @@ function E.factionDisplayName(id)
 end
 
 local function loadPlayer()
-  local _, _, raceId = UnitRace "player"
+  local raceName, _, raceId = UnitRace "player"
   local _, classFile, classId = UnitClass "player"
   player.raceMask = questie.Enum.raceMaskById[raceId]
   player.classMask = questie.Enum.classKeys[classFile] or (classId and 2 ^ (classId - 1))
   player.level = UnitLevel "player"
   player.raceId = raceId
+  player.raceName = raceName
 end
 
 function E.refreshLevel()
@@ -663,6 +666,220 @@ function E.starter(id, homeZone)
   return { name = "unknown starter" }
 end
 
+local RACE = { HUMAN = 1, DWARF = 3, NIGHT_ELF = 4, GNOME = 7, SKYBORNE = 95 }
+local STARTING_REP_BY_RACE = {
+  darnassus = { [RACE.HUMAN] = 3100, [RACE.DWARF] = 3100, [RACE.NIGHT_ELF] = 4000, [RACE.GNOME] = 3100, [RACE.SKYBORNE] = 500 },
+  stormwind = { [RACE.HUMAN] = 4000, [RACE.DWARF] = 3100, [RACE.NIGHT_ELF] = 3100, [RACE.GNOME] = 3100, [RACE.SKYBORNE] = 3100 },
+  ironforge = { [RACE.HUMAN] = 3100, [RACE.DWARF] = 4000, [RACE.NIGHT_ELF] = 3100, [RACE.GNOME] = 3100, [RACE.SKYBORNE] = 2000 },
+  gnomereganexiles = { [RACE.HUMAN] = 3100, [RACE.DWARF] = 3100, [RACE.NIGHT_ELF] = 3100, [RACE.GNOME] = 4000, [RACE.SKYBORNE] = 2000 },
+}
+
+local function roundRep(rep)
+  return math.floor(rep + 0.5)
+end
+E.roundRep = roundRep
+
+local function enumKeyOf(factionId)
+  for key, id in pairs(factionIdByEnumKey) do
+    if id == factionId then
+      return key
+    end
+  end
+end
+
+function E.startingRep(factionId)
+  local set = charDB.startRep and charDB.startRep[factionId]
+  if set then
+    return set, "set"
+  end
+  local byRace = STARTING_REP_BY_RACE[enumKeyOf(factionId) or ""]
+  local fromRace = byRace and byRace[player.raceId]
+  if fromRace then
+    return fromRace, "race"
+  end
+end
+
+function E.setStartingRep(factionId, value)
+  charDB.startRep = charDB.startRep or {}
+  charDB.startRep[factionId] = value
+end
+
+local function byRepDescending(a, b)
+  if a.rep ~= b.rep then
+    return a.rep > b.rep
+  end
+  return a.name < b.name
+end
+
+function E.audit(factionId)
+  local byZone, zones = {}, {}
+  local counted, earned = 0, 0
+  for _, entry in ipairs(factionIndex(factionId)) do
+    if isDone(entry.id) then
+      local gain = roundRep(entry.rep)
+      local zoneId = rollUp(quests.zoneOrSort(entry.id))
+      local z = byZone[zoneId]
+      if not z then
+        z = { id = zoneId, name = zoneName(zoneId), quests = 0, rep = 0 }
+        byZone[zoneId] = z
+        zones[#zones + 1] = z
+      end
+      z.quests = z.quests + 1
+      z.rep = z.rep + gain
+      counted = counted + 1
+      earned = earned + gain
+    end
+  end
+  table.sort(zones, byRepDescending)
+  local standing = E.standing(factionId)
+  local start, startSource = E.startingRep(factionId)
+  local actual = standing and standing.current
+  local result = {
+    quests = counted,
+    earned = earned,
+    zones = zones,
+    start = start,
+    startSource = startSource,
+    raceName = player.raceName,
+    actual = actual,
+    checks = charDB.repChecks,
+  }
+  if actual then
+    result.impliedStart = actual - earned
+    if start then
+      result.expected = start + earned
+      result.difference = actual - result.expected
+    end
+  end
+  return result
+end
+
+local function expectedGains(questId)
+  local gains = {}
+  for _, rep in ipairs(E.questInfo(questId).reps) do
+    gains[rep.faction] = roundRep(rep.amount)
+  end
+  return gains
+end
+
+local function watchedFactions(gains)
+  local watched = allianceCapitalIds()
+  for factionId in pairs(gains) do
+    watched[factionId] = true
+  end
+  if charDB.faction then
+    watched[charDB.faction] = true
+  end
+  return watched
+end
+
+local repCheckListeners = {}
+local pendingTurnIn
+
+function E.onRepCheck(fn)
+  repCheckListeners[#repCheckListeners + 1] = fn
+end
+
+function E.repCheckOn()
+  return accountDB.repCheck ~= false
+end
+
+function E.setRepCheck(on)
+  accountDB.repCheck = on and true or false
+  E.changed "settings"
+end
+
+local function rememberStandings(questId)
+  if not (questId and questId > 0 and quests.Exists(questId)) then
+    pendingTurnIn = nil
+    return
+  end
+  local gains = expectedGains(questId)
+  local before = {}
+  for factionId in pairs(watchedFactions(gains)) do
+    local standing = E.standing(factionId)
+    if standing then
+      before[factionId] = standing.current
+    end
+  end
+  pendingTurnIn = { id = questId, gains = gains, before = before }
+end
+
+local function byFactionName(a, b)
+  return a.name < b.name
+end
+
+local function compareStandings(pending)
+  local lines = {}
+  local matched = true
+  for factionId, before in pairs(pending.before) do
+    local standing = E.standing(factionId)
+    local expected = pending.gains[factionId] or 0
+    local got = standing and (standing.current - before)
+    if got and before < EXALTED_STANDING and (got ~= 0 or expected ~= 0) then
+      local ok = got == expected
+      matched = matched and ok
+      lines[#lines + 1] = { faction = factionId, name = E.factionDisplayName(factionId), got = got, expected = expected, ok = ok }
+    end
+  end
+  table.sort(lines, byFactionName)
+  return lines, matched
+end
+
+local function logCheck(result)
+  local log = charDB.repChecks or { matched = 0, off = 0, mismatches = {} }
+  charDB.repChecks = log
+  if result.matched then
+    log.matched = log.matched + 1
+    return
+  end
+  log.off = log.off + 1
+  local off = {}
+  for _, line in ipairs(result.factions) do
+    if not line.ok then
+      off[#off + 1] = { faction = line.faction, got = line.got, expected = line.expected }
+    end
+  end
+  table.insert(log.mismatches, 1, { id = result.id, factions = off })
+  while #log.mismatches > MAX_LOGGED_MISMATCHES do
+    table.remove(log.mismatches)
+  end
+end
+
+local function finishRepCheck(questId)
+  local pending = pendingTurnIn
+  pendingTurnIn = nil
+  local result = { id = questId, name = questName(questId) }
+  if not (pending and pending.id == questId) then
+    result.unchecked = next(expectedGains(questId)) ~= nil
+  else
+    result.factions, result.matched = compareStandings(pending)
+    if #result.factions == 0 then
+      return
+    end
+    logCheck(result)
+  end
+  if result.unchecked or result.factions then
+    for _, fn in ipairs(repCheckListeners) do
+      fn(result)
+    end
+  end
+end
+
+local function checkTurnIn(questId)
+  if not (E.repCheckOn() and questId and quests.Exists(questId)) then
+    pendingTurnIn = nil
+    return
+  end
+  if C_Timer and C_Timer.After then
+    C_Timer.After(REP_SETTLE_SECONDS, function()
+      finishRepCheck(questId)
+    end)
+  else
+    finishRepCheck(questId)
+  end
+end
+
 function E.questInfo(id)
   if not quests.Exists(id) then
     return nil
@@ -727,6 +944,7 @@ events:RegisterEvent "ADDON_LOADED"
 events:RegisterEvent "PLAYER_LOGIN"
 events:RegisterEvent "PLAYER_LEVEL_UP"
 events:RegisterEvent "QUEST_TURNED_IN"
+events:RegisterEvent "QUEST_COMPLETE"
 events:RegisterEvent "QUEST_ACCEPTED"
 events:RegisterEvent "QUEST_REMOVED"
 events:RegisterEvent "ZONE_CHANGED_NEW_AREA"
@@ -764,7 +982,12 @@ events:SetScript("OnEvent", function(_, event, arg1)
     E.changed "level"
   elseif event == "ZONE_CHANGED_NEW_AREA" then
     E.changed "zone"
+  elseif event == "QUEST_COMPLETE" then
+    rememberStandings(GetQuestID and GetQuestID())
   else
+    if event == "QUEST_TURNED_IN" then
+      checkTurnIn(tonumber(arg1))
+    end
     changedOnceQuestFlagsUpdate()
   end
 end)

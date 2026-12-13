@@ -638,6 +638,21 @@ local function buildList()
   window.ScrollBox = scrollBox
 end
 
+local function buildAuditButton()
+  local button = CreateFrame("Button", nil, window, "UIPanelButtonTemplate")
+  button:SetSize(110, 22)
+  button:SetPoint("BOTTOMRIGHT", window, "BOTTOMRIGHT", -8, 3)
+  button:SetText "Audit rep"
+  button:SetScript("OnClick", UI.Audit)
+  window.AuditButton = button
+end
+
+function UI.Audit()
+  if ns.Chat and ns.Chat.PrintAudit then
+    ns.Chat.PrintAudit()
+  end
+end
+
 local function build()
   window = CreateFrame("Frame", FRAME_NAME, UIParent, "ButtonFrameTemplate")
   window:SetSize(400, 540)
@@ -659,6 +674,7 @@ local function build()
   buildCaptionAndZonePicker()
   buildList()
   buildTabs()
+  buildAuditButton()
   window:SetScript("OnShow", function()
     if state.dirty then
       UI.Refresh()

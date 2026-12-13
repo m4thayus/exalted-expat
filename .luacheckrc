@@ -14,6 +14,7 @@ local client = {
   "GameTooltip",
   "LibStub",
   "GetQuestDifficultyColor",
+  "GetQuestID",
   "GetZoneText",
   "MenuUtil",
   "MinimalSliderWithSteppersMixin",
