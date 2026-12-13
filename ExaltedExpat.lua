@@ -15,10 +15,10 @@ local MAX_LOGGED_MISMATCHES = 20
 E.SOON_WITHIN_LEVELS = 2
 
 function E.fmtRep(n)
-  local s = string.format("%.2f", n):gsub("0+$", ""):gsub("%.$", "")
+  local s = string.format("%.2f", math.abs(n)):gsub("0+$", ""):gsub("%.$", "")
   local int, frac = s:match "^(%d+)(.*)$"
   int = int:reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", "")
-  return int .. frac
+  return (n < 0 and "-" or "") .. int .. frac
 end
 
 function E.normalize(s)
