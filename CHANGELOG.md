@@ -2,6 +2,27 @@
 
 Each `## X.Y.Z` section becomes the notes of the GitHub release tagged `vX.Y.Z`.
 
+## 0.6.0
+
+Needs a full client restart: the TOC loads a new file, `Report.lua`.
+
+- `/expat audit` and the window's Audit button compare your standing with your starting
+  rep plus every completed quest. Starting rep for the four Alliance capitals comes from
+  Wowcalc's race tables. `/expat audit start <n>` sets your own value.
+- `/expat report` and the Audit button open the full audit, quest by quest, in a window you
+  can copy from. Each audit also stores the report in the saved variables file.
+- After each turn-in, the addon prints the rep each Alliance capital and your tracked faction
+  gained next to what it expected. Mismatches are logged and shown in the audit. Turn it off
+  with `/expat check off` or in the settings. A fractional share such as 12.5 passes as 12 or
+  13, because the game keeps the fraction and shows whole points.
+
+- Shared city rep follows three in-game findings. Quests below level 11 pay no share. On a
+  quest that names two cities, only one shares, and the other named city also gets the
+  quarter. Quests whose QuestieDB data lists every capital keep their listed amounts. The
+  starter-valley exception is gone, because the level rule covers it.
+- The audit skips blacklisted quests. Crown of the Earth (934) shows as done but never pays.
+- `/expat quest` shows an inferred share on a named city as "(+25 shared)".
+
 ## 0.5.0
 
 - Shared city rep: when QuestieDB lists no rep for your Alliance faction on a quest that

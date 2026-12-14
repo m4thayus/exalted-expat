@@ -55,6 +55,14 @@ local function register()
   addFactionDropdown()
   addCheckbox("COORDS", "Show quest-giver coordinates", true, E.showCoords, E.setCoords, "Adds where each quest starts to the lists, as map coordinates.")
   addCheckbox(
+    "REP_CHECK",
+    "Check rep after each turn-in",
+    true,
+    E.repCheckOn,
+    E.setRepCheck,
+    "After you turn in a quest, prints the rep each Alliance city and your tracked faction gained, and flags amounts that differ from the addon's numbers."
+  )
+  addCheckbox(
     "MINIMAP",
     "Show minimap button",
     true,

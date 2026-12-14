@@ -66,11 +66,16 @@ C_Map = {
   end,
 }
 local reputation = 5260
+local standings = {}
 C_Reputation = {
   GetFactionDataByID = function(id)
-    return { name = id == 69 and "Darnassus" or nil, currentStanding = reputation, reaction = 5 }
+    return { name = id == 69 and "Darnassus" or nil, currentStanding = standings[id] or reputation, reaction = 5 }
   end,
 }
+local questOnScreen
+GetQuestID = function()
+  return questOnScreen
+end
 FACTION_STANDING_LABEL4 = "Neutral"
 FACTION_STANDING_LABEL5 = "Friendly"
 FACTION_STANDING_LABEL6 = "Honored"
@@ -170,9 +175,64 @@ run "faction"
 run "faction darn"
 run "redridge"
 run "quest 125"
+run "quest 2040"
+run "quest 109"
 run "northshire"
 run "faction storm"
 run "redridge"
+
+local function turnIn(id, gains, label, rewardWindowSeen)
+  lines = {}
+  questOnScreen = id
+  if rewardWindowSeen ~= false then
+    handlers[1](nil, "QUEST_COMPLETE")
+  end
+  for factionId, gain in pairs(gains) do
+    standings[factionId] = (standings[factionId] or reputation) + gain
+  end
+  handlers[1](nil, "QUEST_TURNED_IN", id)
+  print("> turn in " .. id .. ": " .. label)
+  for _, l in ipairs(lines) do
+    print(l)
+  end
+  print()
+  standings, questOnScreen = {}, nil
+end
+
+run "faction darn"
+run "audit"
+run "audit start 1000"
+run "audit"
+run "audit start reset"
+local saved = ExaltedExpatCharDB.auditReport
+print(
+  string.format(
+    "> saved report: %s, %d quests, first %d %s (%s, counted %d)",
+    saved.factionName,
+    #saved.rows,
+    saved.rows[1].id,
+    saved.rows[1].name,
+    saved.rows[1].zone,
+    saved.rows[1].counted
+  )
+)
+print()
+run "audit start lots"
+turnIn(121, { [69] = 6, [72] = 25, [47] = 6, [54] = 6 }, "every city paid what the addon expects")
+turnIn(93, { [72] = 50, [69] = 12, [47] = 13, [54] = 12 }, "a 12.5 share shows as 12 or 13")
+turnIn(2040, { [72] = 100, [54] = 125, [47] = 25, [69] = 25 }, "two named cities, only the first shares")
+turnIn(109, { [72] = 75 }, "level 10 quest, no shares expected")
+turnIn(244, { [72] = 25 }, "only Stormwind paid")
+turnIn(244, { [72] = 25 }, "no reward window before the turn-in", false)
+turnIn(7, { [72] = 100 }, "level 2 quest, no shares expected")
+run "check off"
+turnIn(244, { [72] = 25 }, "checks off")
+run "check"
+run "audit"
+reputation = 3000
+run "audit"
+reputation = 5260
+run "faction storm"
 
 local function enterZone(name)
   zoneText = name

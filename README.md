@@ -38,7 +38,7 @@ with the other minimap buttons. Drag it around the minimap's edge to move it.
 ## Settings
 
 Options → AddOns → Exalted Expat (or `/expat options`) has the tracked faction, quest-giver
-coordinates and the minimap button. The faction is per character. The rest apply to the whole
+coordinates, the turn-in rep check and the minimap button. The faction is per character. The rest apply to the whole
 account.
 
 ## Install
@@ -80,6 +80,10 @@ To check QuestieDB loaded: `/run print(QuestDB and QuestDB.name(938))` should pr
 | `/expat faction <name>` | Track a faction. Prefix match, shortest name wins (`storm` → Stormwind) |
 | `/expat quest <id>` | Why one quest is or isn't listed |
 | `/expat skip <id>` / `unskip <id>` / `skips` | Your own skip list, for anything the data gets wrong |
+| `/expat audit` | Compare your standing with your starting rep plus every completed quest (also the window's Audit button) |
+| `/expat report` | The full audit, quest by quest, in a window you can copy from |
+| `/expat audit start <n>` / `start reset` | Set your starting rep for the tracked faction, or go back to the race default |
+| `/expat check [on, off]` | Check the rep from each turn-in against the addon's numbers (on by default; no arg toggles) |
 
 ## What counts
 
@@ -104,9 +108,68 @@ only some of these shares. When it lists no rep for your faction, the addon adds
 largest Alliance capital rep the quest lists. When QuestieDB does list rep for your faction,
 the addon uses that number.
 
-Quests that start in Northshire Valley, Coldridge Valley or Shadowglen pay no share, so the
-addon adds none there. In game, Redridge quests paying Stormwind 25, 50, 75 and 100 paid
-Darnassus 6, 13, 19 and 25. Horde cities get no inferred share.
+Three rules decide when the addon adds a share:
+
+1. **Quest level 11 and up.** Quests below level 11 pay no share. In game, six Elwynn quests
+   (levels 2 to 5) and Report to Gryan Stoutmantle (level 10) paid Stormwind only.
+2. **One city shares.** When a quest names two cities, only the larger one shares, or the one
+   QuestieDB lists first when they tie. The other named city also gets the quarter. In game,
+   Underground Assault (Stormwind 100, Gnomeregan 100) paid Gnomeregan 125 and 25 to each
+   other city.
+3. **QuestieDB's own shares win.** A quest whose QuestieDB data lists every capital already
+   carries its shares, at any level, and the addon adds nothing.
+
+Horde cities get no inferred share.
+
+## Checking the numbers
+
+Two tools test the addon's rep numbers against the game.
+
+**Audit** (`/expat audit` or the window's Audit button) adds up:
+
+1. your starting rep for the tracked faction,
+2. the rep of every completed quest the addon lists for it,
+
+and compares the sum with your standing. More rep than expected usually means sources the
+addon can't see, such as repeatable turn-ins and mob kills. Less rep than expected means the
+addon counts quests too high. The audit also shows rep by zone and the logged turn-in checks.
+
+The game keeps fractional rep, so the audit adds exact amounts such as 12.5. Your standing
+shows only whole points, and the chat line for a gain shows the change in whole points. A
+12.5 share therefore shows as 12 or 13, depending on the fraction left over from earlier gains.
+The turn-in check accepts either.
+
+The full audit lists every counted quest with its ID, level, zone, name and rep, and marks
+inferred shares. Two places hold it:
+
+- **Report window** (`/expat report`, or the Audit button): select all, then Ctrl+C.
+- **Saved variables**: each audit stores the report in `ExaltedExpatCharDB.auditReport`. WoW
+  writes it to `WTF\Account\<account>\<realm>\<character>\SavedVariables\ExaltedExpat.lua`
+  on `/reload` or logout, ready to compare with Wowhead, Wowcalc or other quest databases.
+
+Starting rep comes from Wowcalc's race tables for the four Alliance capitals:
+
+| Race | Stormwind | Ironforge | Gnomeregan Exiles | Darnassus |
+| --- | --- | --- | --- | --- |
+| Human | 4,000 | 3,100 | 3,100 | 3,100 |
+| Dwarf | 3,100 | 4,000 | 3,100 | 3,100 |
+| Gnome | 3,100 | 3,100 | 4,000 | 3,100 |
+| Night Elf | 3,100 | 3,100 | 3,100 | 4,000 |
+| High Order Skyborne | 3,100 | 2,000 | 2,000 | 500 |
+
+Values count from the start of Neutral, so 3,100 is Friendly 100. For other races and
+factions the audit shows the implied starting rep: your standing minus the completed quests.
+`/expat audit start <n>` sets a known value.
+
+Every race earns rep at the same rate, so the audit and the turn-in check apply no racial
+bonus. WoW Forever humans do not get a reputation gain bonus: the racial Diplomacy bonus was
+removed in the racial overhaul, so humans earn faction reputation at the same base rate as
+other races.
+
+**Turn-in check** (`/expat check`, on by default) records your standing with each Alliance
+capital and the tracked faction when the quest reward window opens. One second after the
+turn-in it prints what each faction gained next to what the addon expected, and logs any
+mismatch for the audit. A quest turned in without the reward window gets no check.
 
 ## Out-leveled quests
 
@@ -122,6 +185,7 @@ quest's listed value, whatever your level.
 | `ExaltedExpat.lua` | Core: saved variables, QuestieDB access, quest classification and the model functions (`ns.E`) that return plain tables |
 | `Chat.lua` | Slash commands and chat output, built on the core |
 | `UI.lua` | The window and the addon-menu entry, built on the core |
+| `Report.lua` | The audit report window, with text you can select and copy |
 | `Minimap.lua` | The minimap button, registered with LibDBIcon |
 | `libs/` | Bundled copies of LibStub, CallbackHandler-1.0, LibDataBroker-1.1 and LibDBIcon-1.0, under their own licenses |
 | `Options.lua` | The settings page under Options → AddOns |

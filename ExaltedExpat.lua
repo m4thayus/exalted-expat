@@ -10,13 +10,15 @@ local OTHER_ZONE = -1
 local UNSORTED_ZONE = 0
 local MAX_ZONE_NESTING = 5
 local QUEST_FLAG_DELAY_SECONDS = 0.5
+local REP_SETTLE_SECONDS = 1
+local MAX_LOGGED_MISMATCHES = 20
 E.SOON_WITHIN_LEVELS = 2
 
 function E.fmtRep(n)
-  local s = string.format("%.2f", n):gsub("0+$", ""):gsub("%.$", "")
+  local s = string.format("%.2f", math.abs(n)):gsub("0+$", ""):gsub("%.$", "")
   local int, frac = s:match "^(%d+)(.*)$"
   int = int:reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", "")
-  return int .. frac
+  return (n < 0 and "-" or "") .. int .. frac
 end
 
 function E.normalize(s)
@@ -153,12 +155,13 @@ function E.factionDisplayName(id)
 end
 
 local function loadPlayer()
-  local _, _, raceId = UnitRace "player"
+  local raceName, _, raceId = UnitRace "player"
   local _, classFile, classId = UnitClass "player"
   player.raceMask = questie.Enum.raceMaskById[raceId]
   player.classMask = questie.Enum.classKeys[classFile] or (classId and 2 ^ (classId - 1))
   player.level = UnitLevel "player"
   player.raceId = raceId
+  player.raceName = raceName
 end
 
 function E.refreshLevel()
@@ -215,8 +218,8 @@ function E.setCoords(on)
 end
 
 local ALLIANCE_CAPITAL_KEYS = { "stormwind", "ironforge", "gnomereganexiles", "darnassus" }
-local STARTER_ZONE_IDS = { [9] = true, [132] = true, [188] = true }
 local SHARED_REP_FRACTION = 0.25
+local MIN_SHARE_LEVEL = 11
 
 local function allianceCapitalIds()
   local ids = {}
@@ -237,17 +240,52 @@ local function listedRep(rewards, factionId)
   end
 end
 
-local function sharedRep(id, rewards, capitals)
-  if STARTER_ZONE_IDS[quests.zoneOrSort(id)] then
-    return nil
-  end
-  local largest
+local function shareSource(rewards, capitals)
+  local faction, amount
   for _, pair in ipairs(rewards) do
-    if capitals[pair[1]] and pair[2] > 0 and (not largest or pair[2] > largest) then
-      largest = pair[2]
+    if capitals[pair[1]] and pair[2] > 0 and (not amount or pair[2] > amount) then
+      faction, amount = pair[1], pair[2]
     end
   end
-  return largest and largest * SHARED_REP_FRACTION
+  return faction, amount
+end
+
+local function everyCapitalListed(rewards, capitals)
+  for capital in pairs(capitals) do
+    if not listedRep(rewards, capital) then
+      return false
+    end
+  end
+  return true
+end
+
+local function isListedShare(amount, share)
+  return math.abs(amount - share) < 0.001
+end
+
+function E.sharedLabel(amount, shared)
+  if not shared then
+    return ""
+  elseif isListedShare(amount, shared) then
+    return " (shared)"
+  end
+  return " (+" .. E.fmtRep(shared) .. " shared)"
+end
+
+local function inferredShares(id, rewards, capitals)
+  local sourceFaction, sourceRep = shareSource(rewards, capitals)
+  if not sourceFaction or quests.questLevel(id) < MIN_SHARE_LEVEL or everyCapitalListed(rewards, capitals) then
+    return nil
+  end
+  local share = sourceRep * SHARED_REP_FRACTION
+  local shares = {}
+  for capital in pairs(capitals) do
+    local listed = listedRep(rewards, capital)
+    if capital ~= sourceFaction and not (listed and isListedShare(listed, share)) then
+      shares[capital] = share
+    end
+  end
+  return shares
 end
 
 local function factionIndex(factionId)
@@ -255,15 +293,16 @@ local function factionIndex(factionId)
     return questsByFaction[factionId]
   end
   local capitals = allianceCapitalIds()
-  local shares = capitals[factionId]
+  local isCapital = capitals[factionId]
   local list = {}
   for _, id in ipairs(quests.GetAllIds()) do
     local rewards = quests.reputationReward(id)
     if rewards then
-      local rep = listedRep(rewards, factionId)
-      local shared = shares and not rep and sharedRep(id, rewards, capitals)
-      if rep or shared then
-        list[#list + 1] = { id = id, rep = rep or shared }
+      local listed = listedRep(rewards, factionId)
+      local inferred = isCapital and inferredShares(id, rewards, capitals)
+      local rep = (listed or 0) + (inferred and inferred[factionId] or 0)
+      if rep > 0 then
+        list[#list + 1] = { id = id, rep = rep }
       end
     end
   end
@@ -663,6 +702,259 @@ function E.starter(id, homeZone)
   return { name = "unknown starter" }
 end
 
+local RACE = { HUMAN = 1, DWARF = 3, NIGHT_ELF = 4, GNOME = 7, SKYBORNE = 95 }
+local STARTING_REP_BY_RACE = {
+  darnassus = { [RACE.HUMAN] = 3100, [RACE.DWARF] = 3100, [RACE.NIGHT_ELF] = 4000, [RACE.GNOME] = 3100, [RACE.SKYBORNE] = 500 },
+  stormwind = { [RACE.HUMAN] = 4000, [RACE.DWARF] = 3100, [RACE.NIGHT_ELF] = 3100, [RACE.GNOME] = 3100, [RACE.SKYBORNE] = 3100 },
+  ironforge = { [RACE.HUMAN] = 3100, [RACE.DWARF] = 4000, [RACE.NIGHT_ELF] = 3100, [RACE.GNOME] = 3100, [RACE.SKYBORNE] = 2000 },
+  gnomereganexiles = { [RACE.HUMAN] = 3100, [RACE.DWARF] = 3100, [RACE.NIGHT_ELF] = 3100, [RACE.GNOME] = 4000, [RACE.SKYBORNE] = 2000 },
+}
+
+local function enumKeyOf(factionId)
+  for key, id in pairs(factionIdByEnumKey) do
+    if id == factionId then
+      return key
+    end
+  end
+end
+
+function E.startingRep(factionId)
+  local set = charDB.startRep and charDB.startRep[factionId]
+  if set then
+    return set, "set"
+  end
+  local byRace = STARTING_REP_BY_RACE[enumKeyOf(factionId) or ""]
+  local fromRace = byRace and byRace[player.raceId]
+  if fromRace then
+    return fromRace, "race"
+  end
+end
+
+function E.setStartingRep(factionId, value)
+  charDB.startRep = charDB.startRep or {}
+  charDB.startRep[factionId] = value
+end
+
+local function byRepDescending(a, b)
+  if a.rep ~= b.rep then
+    return a.rep > b.rep
+  end
+  return a.name < b.name
+end
+
+local function byZoneLevelId(a, b)
+  if a.zone ~= b.zone then
+    return a.zone < b.zone
+  end
+  if a.level ~= b.level then
+    return a.level < b.level
+  end
+  return a.id < b.id
+end
+
+local function auditRow(id, factionId, rep)
+  local listed = listedRep(quests.reputationReward(id), factionId)
+  local inferred = rep - (listed or 0)
+  return {
+    id = id,
+    name = questName(id),
+    level = quests.questLevel(id),
+    zone = zoneName(rollUp(quests.zoneOrSort(id))),
+    listed = listed,
+    shared = inferred > 0 and inferred or nil,
+    counted = rep,
+  }
+end
+
+function E.audit(factionId)
+  local byZone, zones, rows = {}, {}, {}
+  local earned = 0
+  for _, entry in ipairs(factionIndex(factionId)) do
+    if isDone(entry.id) and not ns.blacklist[entry.id] then
+      local row = auditRow(entry.id, factionId, entry.rep)
+      local z = byZone[row.zone]
+      if not z then
+        z = { name = row.zone, quests = 0, rep = 0 }
+        byZone[row.zone] = z
+        zones[#zones + 1] = z
+      end
+      z.quests = z.quests + 1
+      z.rep = z.rep + row.counted
+      rows[#rows + 1] = row
+      earned = earned + row.counted
+    end
+  end
+  table.sort(zones, byRepDescending)
+  table.sort(rows, byZoneLevelId)
+  local standing = E.standing(factionId)
+  local start, startSource = E.startingRep(factionId)
+  local actual = standing and standing.current
+  local result = {
+    faction = factionId,
+    factionName = E.factionDisplayName(factionId),
+    quests = #rows,
+    rows = rows,
+    earned = earned,
+    zones = zones,
+    start = start,
+    startSource = startSource,
+    raceName = player.raceName,
+    level = player.level,
+    actual = actual,
+    checks = charDB.repChecks,
+  }
+  if actual then
+    result.impliedStart = actual - earned
+    if start then
+      result.expected = start + earned
+      result.difference = actual - result.expected
+    end
+  end
+  return result
+end
+
+function E.saveAuditReport(audit)
+  local report = {}
+  for key, value in pairs(audit) do
+    if key ~= "zones" and key ~= "checks" then
+      report[key] = value
+    end
+  end
+  report.savedAt = date and date "%Y-%m-%d %H:%M"
+  charDB.auditReport = report
+  return report
+end
+
+function E.auditReport()
+  return charDB.auditReport
+end
+
+local function expectedGains(questId)
+  local gains = {}
+  for _, rep in ipairs(E.questInfo(questId).reps) do
+    gains[rep.faction] = rep.amount
+  end
+  return gains
+end
+
+local function watchedFactions(gains)
+  local watched = allianceCapitalIds()
+  for factionId in pairs(gains) do
+    watched[factionId] = true
+  end
+  if charDB.faction then
+    watched[charDB.faction] = true
+  end
+  return watched
+end
+
+local repCheckListeners = {}
+local pendingTurnIn
+
+function E.onRepCheck(fn)
+  repCheckListeners[#repCheckListeners + 1] = fn
+end
+
+function E.repCheckOn()
+  return accountDB.repCheck ~= false
+end
+
+function E.setRepCheck(on)
+  accountDB.repCheck = on and true or false
+  E.changed "settings"
+end
+
+local function rememberStandings(questId)
+  if not (questId and questId > 0 and quests.Exists(questId)) then
+    pendingTurnIn = nil
+    return
+  end
+  local gains = expectedGains(questId)
+  local before = {}
+  for factionId in pairs(watchedFactions(gains)) do
+    local standing = E.standing(factionId)
+    if standing then
+      before[factionId] = standing.current
+    end
+  end
+  pendingTurnIn = { id = questId, gains = gains, before = before }
+end
+
+local function byFactionName(a, b)
+  return a.name < b.name
+end
+
+local function compareStandings(pending)
+  local lines = {}
+  local matched = true
+  for factionId, before in pairs(pending.before) do
+    local standing = E.standing(factionId)
+    local expected = pending.gains[factionId] or 0
+    local got = standing and (standing.current - before)
+    if got and before < EXALTED_STANDING and (got ~= 0 or expected ~= 0) then
+      local ok = got == math.floor(expected) or got == math.ceil(expected)
+      matched = matched and ok
+      lines[#lines + 1] = { faction = factionId, name = E.factionDisplayName(factionId), got = got, expected = expected, ok = ok }
+    end
+  end
+  table.sort(lines, byFactionName)
+  return lines, matched
+end
+
+local function logCheck(result)
+  local log = charDB.repChecks or { matched = 0, off = 0, mismatches = {} }
+  charDB.repChecks = log
+  if result.matched then
+    log.matched = log.matched + 1
+    return
+  end
+  log.off = log.off + 1
+  local off = {}
+  for _, line in ipairs(result.factions) do
+    if not line.ok then
+      off[#off + 1] = { faction = line.faction, got = line.got, expected = line.expected }
+    end
+  end
+  table.insert(log.mismatches, 1, { id = result.id, factions = off })
+  while #log.mismatches > MAX_LOGGED_MISMATCHES do
+    table.remove(log.mismatches)
+  end
+end
+
+local function finishRepCheck(questId)
+  local pending = pendingTurnIn
+  pendingTurnIn = nil
+  local result = { id = questId, name = questName(questId) }
+  if not (pending and pending.id == questId) then
+    result.unchecked = next(expectedGains(questId)) ~= nil
+  else
+    result.factions, result.matched = compareStandings(pending)
+    if #result.factions == 0 then
+      return
+    end
+    logCheck(result)
+  end
+  if result.unchecked or result.factions then
+    for _, fn in ipairs(repCheckListeners) do
+      fn(result)
+    end
+  end
+end
+
+local function checkTurnIn(questId)
+  if not (E.repCheckOn() and questId and quests.Exists(questId)) then
+    pendingTurnIn = nil
+    return
+  end
+  if C_Timer and C_Timer.After then
+    C_Timer.After(REP_SETTLE_SECONDS, function()
+      finishRepCheck(questId)
+    end)
+  else
+    finishRepCheck(questId)
+  end
+end
+
 function E.questInfo(id)
   if not quests.Exists(id) then
     return nil
@@ -673,12 +965,20 @@ function E.questInfo(id)
   for _, pair in ipairs(rewards) do
     reps[#reps + 1] = { faction = pair[1], amount = pair[2] }
   end
-  local capitals = allianceCapitalIds()
-  local shared = sharedRep(id, rewards, capitals)
-  if shared then
-    for capital in pairs(capitals) do
-      if not listedRep(rewards, capital) then
-        reps[#reps + 1] = { faction = capital, amount = shared, shared = true }
+  local inferred = inferredShares(id, rewards, allianceCapitalIds())
+  if inferred then
+    for capital, share in pairs(inferred) do
+      local listed
+      for _, rep in ipairs(reps) do
+        if rep.faction == capital and rep.amount > 0 then
+          listed = rep
+        end
+      end
+      if listed then
+        listed.amount = listed.amount + share
+        listed.shared = share
+      else
+        reps[#reps + 1] = { faction = capital, amount = share, shared = share }
       end
     end
     table.sort(reps, function(a, b)
@@ -727,6 +1027,7 @@ events:RegisterEvent "ADDON_LOADED"
 events:RegisterEvent "PLAYER_LOGIN"
 events:RegisterEvent "PLAYER_LEVEL_UP"
 events:RegisterEvent "QUEST_TURNED_IN"
+events:RegisterEvent "QUEST_COMPLETE"
 events:RegisterEvent "QUEST_ACCEPTED"
 events:RegisterEvent "QUEST_REMOVED"
 events:RegisterEvent "ZONE_CHANGED_NEW_AREA"
@@ -764,7 +1065,12 @@ events:SetScript("OnEvent", function(_, event, arg1)
     E.changed "level"
   elseif event == "ZONE_CHANGED_NEW_AREA" then
     E.changed "zone"
+  elseif event == "QUEST_COMPLETE" then
+    rememberStandings(GetQuestID and GetQuestID())
   else
+    if event == "QUEST_TURNED_IN" then
+      checkTurnIn(tonumber(arg1))
+    end
     changedOnceQuestFlagsUpdate()
   end
 end)

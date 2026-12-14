@@ -103,7 +103,8 @@ comments, issue replies) before it's posted.
 - `ExaltedExpat.lua` is the core (`ns.E`): state, QuestieDB access, classification and model
   functions that return plain tables. It never formats output.
 - `Chat.lua` turns model results into chat lines and owns the slash commands.
-- `UI.lua` is the window, `Minimap.lua` the minimap button, and `Options.lua` the settings page
+- `UI.lua` is the window, `Report.lua` the copyable audit report, `Minimap.lua` the minimap
+  button, and `Options.lua` the settings page
   (Blizzard's Settings API, with proxy settings that call the core's setters).
 - New views (the window) read the same model functions. Don't duplicate quest logic in them.
 - Call `E.changed(reason)` after changing saved state so open views refresh.
@@ -121,8 +122,12 @@ comments, issue replies) before it's posted.
   - LibDataBroker-1.1: `github.com/tekkub/libdatabroker-1-1`.
   - LibDBIcon-1.0: the latest tag in `repos.curseforge.com/wow/libdbicon-1-0`.
   Update a library by copying a newer release, never by editing it.
-- Saved variables: `ExaltedExpatCharDB` (per character: tracked faction, skip list) and
-  `ExaltedExpatDB` (account: display preferences like `coords`, `minimap` and `window`).
+- `STARTING_REP_BY_RACE` in `ExaltedExpat.lua` holds starting rep for the four Alliance
+  capitals, from Wowcalc's Forever reputation pages. The owner's Skyborne started Darnassus
+  at Neutral, which matches Wowcalc's 500.
+- Saved variables: `ExaltedExpatCharDB` (per character: tracked faction, skip list, starting
+  rep overrides in `startRep`, turn-in check log in `repChecks`, last audit in `auditReport`) and `ExaltedExpatDB`
+  (account: display preferences like `coords`, `minimap`, `window` and `repCheck`).
   A setting that's the same for every character belongs in the account table.
 
 ## Scope decisions
@@ -132,11 +137,27 @@ comments, issue replies) before it's posted.
   no rep for the tracked faction. QuestieDB records only some of Forever's city shares. In game,
   Redridge quests paying Stormwind 25, 50, 75 and 100 paid Darnassus 6, 13, 19 and 25, and
   Nibbled-On Book paid Stormwind 50 and the other cities 12 or 13, matching QuestieDB's 12.5.
-- Quests in the starter valleys pay no share. Kobold Camp Cleanup paid Stormwind 100 and
-  Darnassus 0. `STARTER_ZONE_IDS` in `ExaltedExpat.lua` holds Northshire Valley, Coldridge
-  Valley and Shadowglen.
+- Quests below level 11 (`MIN_SHARE_LEVEL`) pay no inferred share. Two Skyborne alts showed
+  it: Umbraphage's standing was 500 plus the 12.5 that QuestieDB lists for Nibbled-On Book,
+  with nothing from six Elwynn quests at levels 2 to 5. Aetherphage's was 500 plus Exploring
+  the Alliance, with nothing from Report to Gryan Stoutmantle (level 10). Kobold Camp Cleanup
+  (Stormwind 100, Darnassus 0) fits the same rule. RepForever's notes say the same.
+- One city per quest shares. The source is the largest capital amount, and on a tie the one
+  QuestieDB lists first. Every other capital gets a quarter of the source, including a second
+  named city. Underground Assault (QuestieDB: Stormwind 100, Gnomeregan 100) paid Stormwind
+  100, Gnomeregan 125, and Ironforge, Darnassus and Alliance 25 each.
+- A quest that lists every capital already carries its shares, and the addon infers none.
+  A listed amount equal to a quarter of the source is a share, not a second source.
+- The audit skips quests in `Blacklist.lua`. The game flags Crown of the Earth (934) done
+  alongside 7383, but 934 isn't in the game and never pays. Marrowphage's audit counted it
+  until this rule.
 - Horde factions get no inferred share. No in-game test covers them.
 - Rep figures are a planning aid, not an exact count.
+- The game keeps fractional rep and shows the change in whole points. In game, a 12.5 share
+  showed as 13 on Messenger to Westfall and as 12 on Dusky Crab Cakes. So the audit adds exact
+  amounts, and the turn-in check accepts the whole number below or above a fractional share.
+- No race gets a rep bonus. Forever removed the Human Diplomacy bonus (10% more rep in
+  Classic) in its racial overhaul, so the audit and the turn-in check apply none.
 - Forever gives full rep for out-leveled quests. The owner turned in A Threat Within (level 1,
   +50 Stormwind) at level 25 and got the full 50, where Classic's rule would pay 5. So the
   addon has no out-level rule, and every figure is the listed rep.
