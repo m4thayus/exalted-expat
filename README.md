@@ -108,9 +108,18 @@ only some of these shares. When it lists no rep for your faction, the addon adds
 largest Alliance capital rep the quest lists. When QuestieDB does list rep for your faction,
 the addon uses that number.
 
-Quests that start in Northshire Valley, Coldridge Valley or Shadowglen pay no share, so the
-addon adds none there. In game, Redridge quests paying Stormwind 25, 50, 75 and 100 paid
-Darnassus 6, 13, 19 and 25. Horde cities get no inferred share.
+Three rules decide when the addon adds a share:
+
+1. **Quest level 11 and up.** Quests below level 11 pay no share. In game, six Elwynn quests
+   (levels 2 to 5) and Report to Gryan Stoutmantle (level 10) paid Stormwind only.
+2. **One city shares.** When a quest names two cities, only the larger one shares, or the one
+   QuestieDB lists first when they tie. The other named city also gets the quarter. In game,
+   Underground Assault (Stormwind 100, Gnomeregan 100) paid Gnomeregan 125 and 25 to each
+   other city.
+3. **QuestieDB's own shares win.** A quest whose QuestieDB data lists every capital already
+   carries its shares, at any level, and the addon adds nothing.
+
+Horde cities get no inferred share.
 
 ## Checking the numbers
 

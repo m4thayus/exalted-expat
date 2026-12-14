@@ -137,9 +137,20 @@ comments, issue replies) before it's posted.
   no rep for the tracked faction. QuestieDB records only some of Forever's city shares. In game,
   Redridge quests paying Stormwind 25, 50, 75 and 100 paid Darnassus 6, 13, 19 and 25, and
   Nibbled-On Book paid Stormwind 50 and the other cities 12 or 13, matching QuestieDB's 12.5.
-- Quests in the starter valleys pay no share. Kobold Camp Cleanup paid Stormwind 100 and
-  Darnassus 0. `STARTER_ZONE_IDS` in `ExaltedExpat.lua` holds Northshire Valley, Coldridge
-  Valley and Shadowglen.
+- Quests below level 11 (`MIN_SHARE_LEVEL`) pay no inferred share. Two Skyborne alts showed
+  it: Umbraphage's standing was 500 plus the 12.5 that QuestieDB lists for Nibbled-On Book,
+  with nothing from six Elwynn quests at levels 2 to 5. Aetherphage's was 500 plus Exploring
+  the Alliance, with nothing from Report to Gryan Stoutmantle (level 10). Kobold Camp Cleanup
+  (Stormwind 100, Darnassus 0) fits the same rule. RepForever's notes say the same.
+- One city per quest shares. The source is the largest capital amount, and on a tie the one
+  QuestieDB lists first. Every other capital gets a quarter of the source, including a second
+  named city. Underground Assault (QuestieDB: Stormwind 100, Gnomeregan 100) paid Stormwind
+  100, Gnomeregan 125, and Ironforge, Darnassus and Alliance 25 each.
+- A quest that lists every capital already carries its shares, and the addon infers none.
+  A listed amount equal to a quarter of the source is a share, not a second source.
+- The audit skips quests in `Blacklist.lua`. The game flags Crown of the Earth (934) done
+  alongside 7383, but 934 isn't in the game and never pays. Marrowphage's audit counted it
+  until this rule.
 - Horde factions get no inferred share. No in-game test covers them.
 - Rep figures are a planning aid, not an exact count.
 - The game keeps fractional rep and shows the change in whole points. In game, a 12.5 share
