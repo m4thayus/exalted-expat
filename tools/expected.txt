@@ -6,15 +6,15 @@ Exalted Expat: now tracking Darnassus.
 
 > /expat 
 Exalted Expat: Darnassus — Friendly, 36,740 to Exalted
-  Class, profession and other: 9 left (+512.5)
+  Class, profession and other: 8 left (+487.5)
   Darnassus: 1 left (+150), 11 at higher level (+705)
-  Dun Morogh: 38 left (+754.5), 11 at higher level (+242.5)
-  Elwynn Forest: 50 left (+885)
-  Stormwind City: 7 left (+312.5), 45 at higher level (+1,417.5)
+  Elwynn Forest: 4 left (+87.5)
   Teldrassil: 4 at higher level (+260)
-  Darkshore: 60 left (+4,672.5), 13 at higher level (+862.5)
+  Dun Morogh: 10 left (+237), 11 at higher level (+242.5)
+  Darkshore: 59 left (+4,647.5), 13 at higher level (+862.5)
   Loch Modan: 25 left (+515), 13 at higher level (+306.25)
-  Area 40: 25 left (+436.25), 6 at higher level (+118.75)
+  Stormwind City: 4 left (+262.5), 45 at higher level (+1,417.5)
+  Area 40: 23 left (+405), 6 at higher level (+118.75)
   Area 1581: 1 left (+25), 5 at higher level (+150)
   Area 16919: 2 left (+50)
   Redridge Mountains: 6 left (+112.5), 30 at higher level (+712.5)
@@ -62,8 +62,8 @@ Exalted Expat: Darnassus — Friendly, 36,740 to Exalted
   Area 1583: 7 at higher level (+221.25)
   Area 16667: 3 at higher level (+106)
   Area 139: 1 at higher level (+50)
-  Now: 227 quests, +8,507. Later: 590, +22,647. Listed total 31,154 of 36,740 needed.
-  Shortfall: every quest left adds +31,154, 5,586 short of Exalted. That's about 447 Additional Runecloth turn-ins (8,940 Runecloth) from level 50.
+  Now: 146 quests, +7,060.75. Later: 590, +22,647. Listed total 29,707.75 of 36,740 needed.
+  Shortfall: every quest left adds +29,707.75, 7,032.25 short of Exalted. That's about 563 Additional Runecloth turn-ins (11,260 Runecloth) from level 50.
   /expat next ranks zones, /expat <zone> for details.
 
 > /expat teldrassil all
@@ -71,8 +71,7 @@ Exalted Expat: Teldrassil — Darnassus: 55 done, 0 left, 4 later
   Later: Favored of Elune? (42, +100); Moontouched Wildkin (52, +100); Starfall (53, +10); Find Ranshalla (52, +50)
 
 > /expat darkshore
-Exalted Expat: Darkshore — Darnassus: 0 done, 60 left, 13 later
-  [10] Buzzbox 827 (983) +25 — Wizbang Cranktoggle (37, 44.1)
+Exalted Expat: Darkshore — Darnassus: 0 done, 59 left, 13 later
   [12] The Fall of Ameth'Aran (953) +100 — Sentinel Tysha Moonblade (40.3, 59.7)
   [12] Bashal'Aran (954) +75 — Thundris Windweaver (37.4, 40.1)
   [12] Bashal'Aran (955) +100 — Asterion (44.2, 36.3)
@@ -199,7 +198,7 @@ Exalted Expat: showing quest-giver coordinates.
 > /expat quest 6344
 Exalted Expat: Nessa Shadowsong (6344): ineligible — race
   level 10 (requires 10), Darnassus, from Mydrannul (70.7, 45.4)
-  rewards: Ironforge +6.25 (shared), Gnomeregan Exiles +6.25 (shared), Darnassus +25, Stormwind +6.25 (shared)
+  rewards: Darnassus +25
 
 > /expat quest 934
 Exalted Expat: Crown of the Earth (934): done
@@ -225,27 +224,26 @@ Exalted Expat: Teldrassil — Darnassus: 55 done, 0 left, 4 later
 
 > /expat next
 Exalted Expat: where to go next for Darnassus at level 13
-  1. Darkshore: +4,672.5 from 60 quests, levels 10-31; +612.5 more within 2 levels
-  2. Elwynn Forest: +885 from 50 quests, levels 2-12
-  3. Dun Morogh: +754.5 from 38 quests, levels 5-16
-  4. Loch Modan: +515 from 25 quests, levels 10-20; +62.5 more within 2 levels
-  5. Area 40: +436.25 from 25 quests, levels 9-18; +118.75 more within 2 levels
+  1. Darkshore: +4,647.5 from 59 quests, levels 12-31; +612.5 more within 2 levels
+  2. Loch Modan: +515 from 25 quests, levels 10-20; +62.5 more within 2 levels
+  3. Area 40: +405 from 23 quests, levels 12-18; +118.75 more within 2 levels
+  4. Stormwind City: +262.5 from 4 quests, levels 13-60
+  5. Dun Morogh: +237 from 10 quests, levels 6-16
   8 more zones. /expat next 13 to see them.
-  Plus +512.5 from class, profession and other quests (/expat class).
+  Plus +487.5 from class, profession and other quests (/expat class).
   /expat <zone> for the quests.
 
 > /expat next 3
 Exalted Expat: where to go next for Darnassus at level 22
-  1. Darkshore [you're here]: +5,535 from 73 quests, levels 10-31
+  1. Darkshore [you're here]: +5,510 from 72 quests, levels 12-31
   2. Ashenvale: +2,731.25 from 30 quests, levels 18-30; +325 more within 2 levels
-  3. Elwynn Forest: +885 from 50 quests, levels 2-12
+  3. Redridge Mountains: +825 from 36 quests, levels 14-27
   17 more zones. /expat next 20 to see them.
-  Plus +512.5 from class, profession and other quests (/expat class).
+  Plus +487.5 from class, profession and other quests (/expat class).
   /expat <zone> for the quests.
 
 > /expat darkshore
-Exalted Expat: Darkshore — Darnassus: 0 done, 73 left, 0 later
-  [10] Buzzbox 827 (983) +25 — Wizbang Cranktoggle (37, 44.1)
+Exalted Expat: Darkshore — Darnassus: 0 done, 72 left, 0 later
   [12] The Fall of Ameth'Aran (953) +100 — Sentinel Tysha Moonblade (40.3, 59.7)
   [12] Bashal'Aran (954) +75 — Thundris Windweaver (37.4, 40.1)
   [12] Bashal'Aran (955) +100 — Asterion (44.2, 36.3)
@@ -377,15 +375,15 @@ Exalted Expat: no Darnassus quests found in a zone matching "expiring".
 
 > /expat 
 Exalted Expat: Darnassus — Friendly, 12,000 to Exalted
-  Class, profession and other: 9 left (+512.5)
+  Class, profession and other: 8 left (+487.5)
   Darnassus: 1 left (+150), 11 at higher level (+705)
-  Dun Morogh: 38 left (+754.5), 11 at higher level (+242.5)
-  Elwynn Forest: 50 left (+885)
-  Stormwind City: 7 left (+312.5), 45 at higher level (+1,417.5)
+  Elwynn Forest: 4 left (+87.5)
   Teldrassil: 4 at higher level (+260)
-  Darkshore: 60 left (+4,672.5), 13 at higher level (+862.5)
+  Dun Morogh: 10 left (+237), 11 at higher level (+242.5)
+  Darkshore: 59 left (+4,647.5), 13 at higher level (+862.5)
   Loch Modan: 25 left (+515), 13 at higher level (+306.25)
-  Area 40: 25 left (+436.25), 6 at higher level (+118.75)
+  Stormwind City: 4 left (+262.5), 45 at higher level (+1,417.5)
+  Area 40: 23 left (+405), 6 at higher level (+118.75)
   Area 1581: 1 left (+25), 5 at higher level (+150)
   Area 16919: 2 left (+50)
   Redridge Mountains: 6 left (+112.5), 30 at higher level (+712.5)
@@ -433,21 +431,21 @@ Exalted Expat: Darnassus — Friendly, 12,000 to Exalted
   Area 1583: 7 at higher level (+221.25)
   Area 16667: 3 at higher level (+106)
   Area 139: 1 at higher level (+50)
-  Now: 227 quests, +8,507. Later: 590, +22,647. Listed total 31,154 of 12,000 needed.
-  On track: Exalted around level 18 if you do each quest as it unlocks.
+  Now: 146 quests, +7,060.75. Later: 590, +22,647. Listed total 29,707.75 of 12,000 needed.
+  On track: Exalted around level 19 if you do each quest as it unlocks.
   /expat next ranks zones, /expat <zone> for details.
 
 > /expat 
 Exalted Expat: Darnassus — Friendly (done!)
-  Class, profession and other: 9 left (+512.5)
+  Class, profession and other: 8 left (+487.5)
   Darnassus: 1 left (+150), 11 at higher level (+705)
-  Dun Morogh: 38 left (+754.5), 11 at higher level (+242.5)
-  Elwynn Forest: 50 left (+885)
-  Stormwind City: 7 left (+312.5), 45 at higher level (+1,417.5)
+  Elwynn Forest: 4 left (+87.5)
   Teldrassil: 4 at higher level (+260)
-  Darkshore: 60 left (+4,672.5), 13 at higher level (+862.5)
+  Dun Morogh: 10 left (+237), 11 at higher level (+242.5)
+  Darkshore: 59 left (+4,647.5), 13 at higher level (+862.5)
   Loch Modan: 25 left (+515), 13 at higher level (+306.25)
-  Area 40: 25 left (+436.25), 6 at higher level (+118.75)
+  Stormwind City: 4 left (+262.5), 45 at higher level (+1,417.5)
+  Area 40: 23 left (+405), 6 at higher level (+118.75)
   Area 1581: 1 left (+25), 5 at higher level (+150)
   Area 16919: 2 left (+50)
   Redridge Mountains: 6 left (+112.5), 30 at higher level (+712.5)
@@ -495,7 +493,7 @@ Exalted Expat: Darnassus — Friendly (done!)
   Area 1583: 7 at higher level (+221.25)
   Area 16667: 3 at higher level (+106)
   Area 139: 1 at higher level (+50)
-  Now: 227 quests, +8,507. Later: 590, +22,647.
+  Now: 146 quests, +7,060.75. Later: 590, +22,647.
   Exalted.
   /expat next ranks zones, /expat <zone> for details.
 
@@ -526,6 +524,16 @@ Exalted Expat: The Lost Tools (125): later — level 15
   level 16 (requires 15), Redridge Mountains, from Foreman Oslow (27.1, 48.6)
   rewards: Ironforge +18.75 (shared), Gnomeregan Exiles +18.75 (shared), Darnassus +18.75 (shared), Stormwind +75
 
+> /expat quest 2040
+Exalted Expat: Underground Assault (2040): later — level 15
+  level 20 (requires 15), Area 1581, from Shoni the Shilent (Stormwind City 62.6, 34.1)
+  rewards: Ironforge +25 (shared), Gnomeregan Exiles +125 (+25 shared), Darnassus +25 (shared), Stormwind +100
+
+> /expat quest 109
+Exalted Expat: Report to Gryan Stoutmantle (109): available
+  level 10 (requires 9), Elwynn Forest, from Farmer Saldean (Area 40 56, 31.2)
+  rewards: Stormwind +75
+
 > /expat northshire
 Exalted Expat: no Darnassus quests found in a zone matching "northshire".
 
@@ -551,11 +559,11 @@ Exalted Expat: now tracking Darnassus.
 > /expat audit
 Exalted Expat: Darnassus audit
   Starting rep: 500 (Skyborne, from Wowcalc)
-  Completed quests: 60, +5,420
-  Expected standing: 5,920
-  Actual standing: 5,260, 660 less than expected
+  Completed quests: 59, +5,345
+  Expected standing: 5,845
+  Actual standing: 5,260, 585 less than expected
   The addon counts more than you got. Turn-in checks show which quests pay less.
-  By zone: Teldrassil 55, +5,075; Darnassus 5, +345
+  By zone: Teldrassil 54, +5,000; Darnassus 5, +345
   Turn-in checks: none yet. They run after each turn-in while /expat check is on.
   Full report: /expat report. It reaches the saved variables file on /reload or logout.
 
@@ -565,18 +573,18 @@ Exalted Expat: starting rep for Darnassus set to 1,000.
 > /expat audit
 Exalted Expat: Darnassus audit
   Starting rep: 1,000 (set with /expat audit start)
-  Completed quests: 60, +5,420
-  Expected standing: 6,420
-  Actual standing: 5,260, 1,160 less than expected
+  Completed quests: 59, +5,345
+  Expected standing: 6,345
+  Actual standing: 5,260, 1,085 less than expected
   The addon counts more than you got. Turn-in checks show which quests pay less.
-  By zone: Teldrassil 55, +5,075; Darnassus 5, +345
+  By zone: Teldrassil 54, +5,000; Darnassus 5, +345
   Turn-in checks: none yet. They run after each turn-in while /expat check is on.
   Full report: /expat report. It reaches the saved variables file on /reload or logout.
 
 > /expat audit start reset
 Exalted Expat: starting rep for Darnassus follows your race again.
 
-> saved report: Darnassus, 60 quests, first 2519 The Temple of the Moon (Darnassus, counted 10)
+> saved report: Darnassus, 59 quests, first 2519 The Temple of the Moon (Darnassus, counted 10)
 
 > /expat audit start lots
 Exalted Expat: usage: /expat audit, /expat audit start <n>, /expat audit start reset
@@ -587,13 +595,19 @@ Exalted Expat: rep check, Messenger to Stormwind (121): Darnassus +6 ok · Gnome
 > turn in 93: a 12.5 share shows as 12 or 13
 Exalted Expat: rep check, Dusky Crab Cakes (93): Darnassus +12 ok · Gnomeregan Exiles +12 ok · Ironforge +13 ok · Stormwind +50 ok
 
+> turn in 2040: two named cities, only the first shares
+Exalted Expat: rep check, Underground Assault (2040): Darnassus +25 ok · Gnomeregan Exiles +125 ok · Ironforge +25 ok · Stormwind +100 ok
+
+> turn in 109: level 10 quest, no shares expected
+Exalted Expat: rep check, Report to Gryan Stoutmantle (109): Stormwind +75 ok
+
 > turn in 244: only Stormwind paid
 Exalted Expat: rep check, Encroaching Gnolls (244): Darnassus +0, expected +6.25 · Gnomeregan Exiles +0, expected +6.25 · Ironforge +0, expected +6.25 · Stormwind +25 ok
 
 > turn in 244: no reward window before the turn-in
 Exalted Expat: rep check, Encroaching Gnolls (244): no reward window seen, so nothing to compare.
 
-> turn in 7: starter valley quest, no shares expected
+> turn in 7: level 2 quest, no shares expected
 Exalted Expat: rep check, Kobold Camp Cleanup (7): Stormwind +100 ok
 
 > /expat check off
@@ -607,24 +621,24 @@ Exalted Expat: checking rep after each turn-in.
 > /expat audit
 Exalted Expat: Darnassus audit
   Starting rep: 500 (Skyborne, from Wowcalc)
-  Completed quests: 60, +5,420
-  Expected standing: 5,920
-  Actual standing: 5,260, 660 less than expected
+  Completed quests: 59, +5,345
+  Expected standing: 5,845
+  Actual standing: 5,260, 585 less than expected
   The addon counts more than you got. Turn-in checks show which quests pay less.
-  By zone: Teldrassil 55, +5,075; Darnassus 5, +345
-  Turn-in checks: 3 matched, 1 off.
+  By zone: Teldrassil 54, +5,000; Darnassus 5, +345
+  Turn-in checks: 5 matched, 1 off.
     Encroaching Gnolls (244): Darnassus +0, expected +6.25 · Gnomeregan Exiles +0, expected +6.25 · Ironforge +0, expected +6.25
   Full report: /expat report. It reaches the saved variables file on /reload or logout.
 
 > /expat audit
 Exalted Expat: Darnassus audit
   Starting rep: 500 (Skyborne, from Wowcalc)
-  Completed quests: 60, +5,420
-  Expected standing: 5,920
-  Actual standing: 3,000, 2,920 less than expected
+  Completed quests: 59, +5,345
+  Expected standing: 5,845
+  Actual standing: 3,000, 2,845 less than expected
   The addon counts more than you got. Turn-in checks show which quests pay less.
-  By zone: Teldrassil 55, +5,075; Darnassus 5, +345
-  Turn-in checks: 3 matched, 1 off.
+  By zone: Teldrassil 54, +5,000; Darnassus 5, +345
+  Turn-in checks: 5 matched, 1 off.
     Encroaching Gnolls (244): Darnassus +0, expected +6.25 · Gnomeregan Exiles +0, expected +6.25 · Ironforge +0, expected +6.25
   Full report: /expat report. It reaches the saved variables file on /reload or logout.
 
@@ -661,10 +675,10 @@ Exalted Expat: now tracking Stormwind.
   [header] Where to go next at level 13 | rep available now | 
   [zone] 1. Elwynn Forest  you're here | +4,425 | 62 quests, levels 1-12
   [zone] 2. Area 40 | +1,632.5 | 25 quests, levels 9-18  ·  +475 within 2 levels
-  [zone] 3. Darkshore | +1,271.25 | 60 quests, levels 10-31  ·  +312.5 within 2 levels
-  [zone] 4. Dun Morogh | +754.5 | 38 quests, levels 5-16
-  [zone] 5. Stormwind City | +650 | 7 quests, levels 2-60
-  [zone] 6. Loch Modan | +515 | 25 quests, levels 10-20  ·  +62.5 within 2 levels
+  [zone] 3. Darkshore | +1,246.25 | 59 quests, levels 12-31  ·  +312.5 within 2 levels
+  [zone] 4. Stormwind City | +650 | 7 quests, levels 2-60
+  [zone] 5. Loch Modan | +515 | 25 quests, levels 10-20  ·  +62.5 within 2 levels
+  [zone] 6. Redridge Mountains | +400 | 5 quests, levels 15-17  ·  +1,300 within 2 levels
   ... 8 more rows
 
 > ui: By Zone tab (current zone)
@@ -763,23 +777,23 @@ Exalted Expat: now tracking Darnassus.
 > ui: audit button clicked
 Exalted Expat: Darnassus audit
   Starting rep: 500 (Skyborne, from Wowcalc)
-  Completed quests: 60, +5,420
-  Expected standing: 5,920
-  Actual standing: 5,260, 660 less than expected
+  Completed quests: 59, +5,345
+  Expected standing: 5,845
+  Actual standing: 5,260, 585 less than expected
   The addon counts more than you got. Turn-in checks show which quests pay less.
-  By zone: Teldrassil 55, +5,075; Darnassus 5, +345
-  Turn-in checks: 3 matched, 1 off.
+  By zone: Teldrassil 54, +5,000; Darnassus 5, +345
+  Turn-in checks: 5 matched, 1 off.
     Encroaching Gnolls (244): Darnassus +0, expected +6.25 · Gnomeregan Exiles +0, expected +6.25 · Ironforge +0, expected +6.25
   Full report: /expat report. It reaches the saved variables file on /reload or logout.
 
-> ui: report window shown: true, 72 lines
+> ui: report window shown: true, 71 lines
   Exalted Expat audit: Darnassus
   Character: Skyborne, level 13
   Starting rep: 500 (Skyborne, from Wowcalc)
-  Completed quests: 60, +5,420
-  Expected standing: 5,920
+  Completed quests: 59, +5,345
+  Expected standing: 5,845
   Actual standing: 5,260
-  Difference: -660
+  Difference: -585
   
   Quests (ID, level, zone, name, rep counted)
   2519 · level 10 · Darnassus · The Temple of the Moon · +10
@@ -791,7 +805,7 @@ Exalted Expat: Darnassus audit
   941 · level 12 · Teldrassil · Planting the Heart · +100
   98403 · level 12 · Teldrassil · Twisted Hatred · +150
   
-  Turn-in checks: 3 matched, 1 off
+  Turn-in checks: 5 matched, 1 off
   244 · Encroaching Gnolls · Darnassus +0, expected +6.25, Gnomeregan Exiles +0, expected +6.25, Ironforge +0, expected +6.25
 
 > /expat faction storm

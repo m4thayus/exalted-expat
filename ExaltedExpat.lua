@@ -218,8 +218,8 @@ function E.setCoords(on)
 end
 
 local ALLIANCE_CAPITAL_KEYS = { "stormwind", "ironforge", "gnomereganexiles", "darnassus" }
-local STARTER_ZONE_IDS = { [9] = true, [132] = true, [188] = true }
 local SHARED_REP_FRACTION = 0.25
+local MIN_SHARE_LEVEL = 11
 
 local function allianceCapitalIds()
   local ids = {}
@@ -240,17 +240,52 @@ local function listedRep(rewards, factionId)
   end
 end
 
-local function sharedRep(id, rewards, capitals)
-  if STARTER_ZONE_IDS[quests.zoneOrSort(id)] then
-    return nil
-  end
-  local largest
+local function shareSource(rewards, capitals)
+  local faction, amount
   for _, pair in ipairs(rewards) do
-    if capitals[pair[1]] and pair[2] > 0 and (not largest or pair[2] > largest) then
-      largest = pair[2]
+    if capitals[pair[1]] and pair[2] > 0 and (not amount or pair[2] > amount) then
+      faction, amount = pair[1], pair[2]
     end
   end
-  return largest and largest * SHARED_REP_FRACTION
+  return faction, amount
+end
+
+local function everyCapitalListed(rewards, capitals)
+  for capital in pairs(capitals) do
+    if not listedRep(rewards, capital) then
+      return false
+    end
+  end
+  return true
+end
+
+local function isListedShare(amount, share)
+  return math.abs(amount - share) < 0.001
+end
+
+function E.sharedLabel(amount, shared)
+  if not shared then
+    return ""
+  elseif isListedShare(amount, shared) then
+    return " (shared)"
+  end
+  return " (+" .. E.fmtRep(shared) .. " shared)"
+end
+
+local function inferredShares(id, rewards, capitals)
+  local sourceFaction, sourceRep = shareSource(rewards, capitals)
+  if not sourceFaction or quests.questLevel(id) < MIN_SHARE_LEVEL or everyCapitalListed(rewards, capitals) then
+    return nil
+  end
+  local share = sourceRep * SHARED_REP_FRACTION
+  local shares = {}
+  for capital in pairs(capitals) do
+    local listed = listedRep(rewards, capital)
+    if capital ~= sourceFaction and not (listed and isListedShare(listed, share)) then
+      shares[capital] = share
+    end
+  end
+  return shares
 end
 
 local function factionIndex(factionId)
@@ -258,15 +293,16 @@ local function factionIndex(factionId)
     return questsByFaction[factionId]
   end
   local capitals = allianceCapitalIds()
-  local shares = capitals[factionId]
+  local isCapital = capitals[factionId]
   local list = {}
   for _, id in ipairs(quests.GetAllIds()) do
     local rewards = quests.reputationReward(id)
     if rewards then
-      local rep = listedRep(rewards, factionId)
-      local shared = shares and not rep and sharedRep(id, rewards, capitals)
-      if rep or shared then
-        list[#list + 1] = { id = id, rep = rep or shared }
+      local listed = listedRep(rewards, factionId)
+      local inferred = isCapital and inferredShares(id, rewards, capitals)
+      local rep = (listed or 0) + (inferred and inferred[factionId] or 0)
+      if rep > 0 then
+        list[#list + 1] = { id = id, rep = rep }
       end
     end
   end
@@ -718,13 +754,14 @@ end
 
 local function auditRow(id, factionId, rep)
   local listed = listedRep(quests.reputationReward(id), factionId)
+  local inferred = rep - (listed or 0)
   return {
     id = id,
     name = questName(id),
     level = quests.questLevel(id),
     zone = zoneName(rollUp(quests.zoneOrSort(id))),
     listed = listed,
-    shared = not listed and rep or nil,
+    shared = inferred > 0 and inferred or nil,
     counted = rep,
   }
 end
@@ -928,12 +965,20 @@ function E.questInfo(id)
   for _, pair in ipairs(rewards) do
     reps[#reps + 1] = { faction = pair[1], amount = pair[2] }
   end
-  local capitals = allianceCapitalIds()
-  local shared = sharedRep(id, rewards, capitals)
-  if shared then
-    for capital in pairs(capitals) do
-      if not listedRep(rewards, capital) then
-        reps[#reps + 1] = { faction = capital, amount = shared, shared = true }
+  local inferred = inferredShares(id, rewards, allianceCapitalIds())
+  if inferred then
+    for capital, share in pairs(inferred) do
+      local listed
+      for _, rep in ipairs(reps) do
+        if rep.faction == capital and rep.amount > 0 then
+          listed = rep
+        end
+      end
+      if listed then
+        listed.amount = listed.amount + share
+        listed.shared = share
+      else
+        reps[#reps + 1] = { faction = capital, amount = share, shared = share }
       end
     end
     table.sort(reps, function(a, b)

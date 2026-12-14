@@ -19,7 +19,7 @@ local function signed(n)
 end
 
 local function repText(row)
-  return signed(row.counted) .. (row.shared and " (shared)" or "")
+  return signed(row.counted) .. E.sharedLabel(row.counted, row.shared)
 end
 
 local function startText(r)

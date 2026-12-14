@@ -175,6 +175,8 @@ run "faction"
 run "faction darn"
 run "redridge"
 run "quest 125"
+run "quest 2040"
+run "quest 109"
 run "northshire"
 run "faction storm"
 run "redridge"
@@ -218,9 +220,11 @@ print()
 run "audit start lots"
 turnIn(121, { [69] = 6, [72] = 25, [47] = 6, [54] = 6 }, "every city paid what the addon expects")
 turnIn(93, { [72] = 50, [69] = 12, [47] = 13, [54] = 12 }, "a 12.5 share shows as 12 or 13")
+turnIn(2040, { [72] = 100, [54] = 125, [47] = 25, [69] = 25 }, "two named cities, only the first shares")
+turnIn(109, { [72] = 75 }, "level 10 quest, no shares expected")
 turnIn(244, { [72] = 25 }, "only Stormwind paid")
 turnIn(244, { [72] = 25 }, "no reward window before the turn-in", false)
-turnIn(7, { [72] = 100 }, "starter valley quest, no shares expected")
+turnIn(7, { [72] = 100 }, "level 2 quest, no shares expected")
 run "check off"
 turnIn(244, { [72] = 25 }, "checks off")
 run "check"
