@@ -770,7 +770,7 @@ function E.audit(factionId)
   local byZone, zones, rows = {}, {}, {}
   local earned = 0
   for _, entry in ipairs(factionIndex(factionId)) do
-    if isDone(entry.id) then
+    if isDone(entry.id) and not ns.blacklist[entry.id] then
       local row = auditRow(entry.id, factionId, entry.rep)
       local z = byZone[row.zone]
       if not z then
